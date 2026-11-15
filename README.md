@@ -10,6 +10,7 @@ Darmowe quizy i materiały do nauki, robione przy okazji własnej nauki do szko�
 |---|---|---|
 | Geografia | Rzeki Polski (48 rzek): nauka, klikanie, wpisywanie; sekcje regionalne + wszystkie naraz | [`geografia/rzeki/`](geografia/rzeki/) |
 | Biologia | Zmienność i mutacje: ściąga + quiz (26 pytań, błędne wracają) | [`biologia/mutacje/`](biologia/mutacje/) |
+| Chemia | Fluorowcopochodne, alkohole, fenole: 6 lekcji, 346 fiszek z powtórkami rozłożonymi w czasie (183 ważne, reszta oznaczona jako mniej ważna), test próbny, atlas 64 związków | [`chemia/pochodne-weglowodorow/`](chemia/pochodne-weglowodorow/) |
 
 ## Zasady
 
@@ -45,3 +46,4 @@ Typy zdarzeń: `answer`, `reveal` (pokazanie dobrej odpowiedzi po 3 pomyłkach),
 
 - Rzeki: © współtwórcy [OpenStreetMap](https://www.openstreetmap.org/copyright), licencja ODbL. Pobrane przez Overpass API, zrzutowane do układu PUWG 1992 i uproszczone. Krótkie przerwy (odcinki przez jeziora i zbiorniki) połączone prostymi odcinkami.
 - Granice państw i jeziora: [Natural Earth](https://www.naturalearthdata.com/) (domena publiczna).
+- Chemia (pochodne węglowodorów): treść, wzory i rysunki własne; zakres i numeracja doświadczeń jak w podręczniku „To jest chemia 2”, zakres podstawowy, rozdz. 7–10.

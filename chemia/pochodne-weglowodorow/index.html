@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fluorowcopochodne, alkohole, fenole · Nauka</title>
+<meta name="description" content="Darmowe lekcje, fiszki i test próbny: fluorowcopochodne węglowodorów, alkohole, fenole. Chemia, liceum i technikum, zakres podstawowy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<style>
+/* Layout: zeszyt w kratkę – treść leży na kratce, interaktywne karty na białych kartkach; wzory „długopisem” */
+:root{
+  --paper:#F6F8F5; --grid:rgba(52,92,150,.075); --surface:#FFFFFF; --surface-2:#EEF2EF;
+  --ink:#1A222B; --muted:#58636F; --line:#D6DDE3;
+  --pen:#1E4FB5; --on-pen:#FFFFFF; --hl:#E6F174; --note-bg:#FAFCE3;
+  --ok:#1A7A45; --ok-bg:#E1F2E7; --bad:#B8372D; --bad-bg:#FAE5E2; --warn:#9A5800; --warn-bg:#FFF0D6;
+  --t-fl:#12806A; --t-am:#2D5FCB; --t-ap:#7446BE; --t-fe:#B4621A; --t-mix:#56616E; --on-t:#FFFFFF;
+  --f-disp:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --shadow:0 1px 0 rgba(20,40,80,.04),0 12px 32px -20px rgba(20,40,80,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10151A; --grid:rgba(150,180,220,.055); --surface:#182028; --surface-2:#1F2832;
+    --ink:#E5E9EE; --muted:#9AA5B1; --line:#2A3440;
+    --pen:#93B4FF; --on-pen:#0C1320; --hl:rgba(214,232,80,.32); --note-bg:rgba(214,232,80,.07);
+    --ok:#5CC98D; --ok-bg:rgba(92,201,141,.13); --bad:#F27C70; --bad-bg:rgba(242,124,112,.13); --warn:#F0B45C; --warn-bg:rgba(240,180,92,.11);
+    --t-fl:#3FC4A6; --t-am:#80A4FF; --t-ap:#B697F2; --t-fe:#EDA45E; --t-mix:#9AA5B1; --on-t:#0C1320;
+    --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10151A; --grid:rgba(150,180,220,.055); --surface:#182028; --surface-2:#1F2832;
+  --ink:#E5E9EE; --muted:#9AA5B1; --line:#2A3440;
+  --pen:#93B4FF; --on-pen:#0C1320; --hl:rgba(214,232,80,.32); --note-bg:rgba(214,232,80,.07);
+  --ok:#5CC98D; --ok-bg:rgba(92,201,141,.13); --bad:#F27C70; --bad-bg:rgba(242,124,112,.13); --warn:#F0B45C; --warn-bg:rgba(240,180,92,.11);
+  --t-fl:#3FC4A6; --t-am:#80A4FF; --t-ap:#B697F2; --t-fe:#EDA45E; --t-mix:#9AA5B1; --on-t:#0C1320;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;letter-spacing:-.01em;line-height:1.2}
+mark{background:linear-gradient(transparent 56%,var(--hl) 56%);color:inherit;padding:0 .1em}
+b{font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--pen);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:10px;flex-wrap:wrap}
+.brand{min-width:0}
+.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.brand h1{font-weight:800;font-size:1.28rem;margin:0}
+.back{color:var(--pen);text-decoration:none;font-weight:700;letter-spacing:.02em}
+.back:hover{text-decoration:underline}
+details.lo{margin:20px 0;border:1.5px dashed var(--line);border-radius:12px}
+details.lo>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-disp);font-weight:600;font-size:1.08rem;color:var(--muted)}
+details.lo>summary::-webkit-details-marker{display:none}
+details.lo>summary::after{content:"pokaż";margin-left:auto;font-family:var(--f-body);font-size:.8rem;font-weight:700;color:var(--pen)}
+details.lo[open]>summary::after{content:"zwiń"}
+details.lo>.lob{padding:0 14px 8px}
+details.lo[open]{background:var(--surface)}
+.lopill{font-family:var(--f-body);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.foot a{color:var(--pen)}
+.chk{display:inline-flex;gap:6px;align-items:center}
+.tabs{display:flex;gap:3px;background:var(--surface-2);padding:4px;border-radius:11px}
+.tab{border:0;background:transparent;font-family:var(--f-disp);font-weight:600;font-size:.98rem;color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.tab .cnt[hidden]{display:none}
+.tab .cnt{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--pen);color:var(--on-pen);font-family:var(--f-body);font-size:.75rem;font-weight:700;line-height:1.5}
+@media (max-width:720px){.top .wrap{flex-direction:column;align-items:stretch;gap:8px}.brand h1{font-size:1.1rem}.tabs{width:100%}.tab{flex:1;padding:8px 4px;font-size:.92rem}}
+
+main{padding-block:26px 40px;min-height:60vh}
+.foot{padding-block:18px 28px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid var(--line)}
+.foot .sp{flex:1}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font-size:.85rem}
+.linkbtn.danger{color:var(--bad)}
+
+/* buttons */
+.btn{font-weight:700;font-size:1rem;border-radius:10px;padding:11px 18px;border:1.5px solid var(--pen);background:var(--pen);color:var(--on-pen);cursor:pointer;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--pen)}
+.btn.small{padding:7px 12px;font-size:.92rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.kbd{font-size:.72rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.7}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* chemistry */
+.fx{font-family:var(--f-body);color:var(--pen);white-space:nowrap}
+.fx sub,.eq sub,.chem sub,.at sub{font-size:.72em;line-height:0}
+.fx sup,.eq sup{font-size:.7em;line-height:0}
+.chem{display:inline-grid;align-items:center;color:var(--pen);font-size:1.12rem;line-height:1.15;font-family:var(--f-body)}
+.chem .at{justify-self:stretch;display:flex;align-items:center;white-space:nowrap}
+.chem .lab{justify-self:start;white-space:nowrap}
+.chem .fill{flex:1 1 0;min-width:0;margin-left:.12em}
+.chem .hb{justify-self:stretch;min-width:.95em;margin-right:.12em}
+.l1{height:0;border-top:1.6px solid currentColor}
+.l2{height:5px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor}
+.l3{height:8px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat}
+.chem .fill.l1:empty,.chem .hb.l1{align-self:center}
+.chem .vb{justify-self:start;width:0;height:.8em;border-left:1.6px solid currentColor;margin-left:.31em}
+.chem .br{align-self:stretch;width:.32em;border:1.6px solid currentColor;min-height:1.5em}
+.chem .brl{border-right:0;margin-right:.1em}
+.chem .brr{border-left:0;margin-left:.1em}
+.chem .brn{align-self:end;font-size:.75em;padding-left:.1em}
+.ring{color:var(--pen);overflow:visible;max-width:100%;height:auto}
+.ring .rg{fill:none;stroke:currentColor;stroke-width:1.6}
+.ring text{fill:currentColor;font-family:var(--f-body);font-size:13px}
+.ring .rn{fill:var(--muted);font-size:8px}
+.eq{font-family:var(--f-body);color:var(--pen);white-space:nowrap;font-size:1.06rem}
+.arr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .4em;line-height:1;position:relative;top:-.15em}
+.arr-l{font-size:.64em;color:var(--muted);white-space:nowrap;min-height:1.05em;padding:0 .2em}
+.arr-a{font-size:1.15em}
+.eqb{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 14px;overflow-x:auto;margin:10px 0}
+.eqb .eqh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:4px;font-weight:700;letter-spacing:.02em}
+.eqb .eqn{font-size:.85rem;color:var(--muted);margin-top:3px}
+
+/* molecules */
+.gal{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.mol{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-width:0;max-width:100%}
+.mol .ms{display:flex;align-items:center;justify-content:center;min-height:56px;max-width:100%;overflow-x:auto}
+.mol figcaption{text-align:center;font-size:.92rem;font-weight:700;line-height:1.25}
+.mol figcaption small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.degb{display:inline-block;margin-top:3px;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.solo{display:inline-flex;margin:12px 0}
+
+/* learn */
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;align-items:start}
+.lnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px);display:flex;flex-direction:column;gap:4px}
+.lnav h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 6px;font-family:var(--f-body)}
+.litem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;padding:9px 10px;border-radius:9px;cursor:pointer;color:var(--ink)}
+.litem:hover{background:var(--surface)}
+.litem[aria-current="true"]{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+.litem .num{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--on-t);background:var(--tc)}
+.litem .lt{font-weight:700;font-size:.93rem;line-height:1.25}
+.litem .ls{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.litem .done{font-size:.78rem;font-weight:700;color:var(--ok)}
+.planbox{margin-top:14px;padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.planbox b{color:var(--ink)}
+.planbox ol{margin:6px 0 0;padding-left:18px}
+@media (max-width:860px){
+  .learn{grid-template-columns:minmax(0,1fr);gap:18px}
+  .lnav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;gap:6px}
+  .lnav h2,.planbox{display:none}
+  .litem{min-width:210px}
+}
+.lesson{max-width:760px;min-width:0}
+.lesson .lh{margin-bottom:6px;color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lesson h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 14px;font-weight:800}
+.lesson h3{font-size:1.22rem;margin:30px 0 8px;display:flex;align-items:center;gap:10px}
+.lesson h3::before{content:"";width:12px;height:12px;flex:0 0 12px;background:var(--tc);border-radius:2px}
+.lesson p,.lesson li{max-width:68ch}
+.lesson ul{padding-left:20px}
+.lesson li{margin:4px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.6px solid var(--pen);color:var(--pen);display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-top:1px}
+.note,.warn{border-radius:9px;padding:10px 16px 12px;margin:14px 0;max-width:68ch}
+.note{background:var(--note-bg);border:1px solid var(--line)}
+.note::before,.warn::before{content:"Zapamiętaj!";display:block;font-family:var(--f-hand);font-size:1.45rem;line-height:1.1;color:var(--pen);margin-bottom:2px}
+.warn{background:var(--warn-bg);border:1px solid transparent}
+.warn::before{content:"Uwaga!";color:var(--warn)}
+.warn.trap::before{content:"Pułapka!"}
+.cap{font-size:.86rem;color:var(--muted);margin-top:-6px}
+.tblw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tblw table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tblw th,.tblw td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tblw tr:last-child td{border-bottom:0}
+.tblw th{background:var(--surface-2);font-weight:700;font-size:.85rem}
+.tblw td:first-child{font-weight:700}
+.tblw .num{font-variant-numeric:tabular-nums}
+.exp{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.exp .eh{padding:10px 16px;background:var(--surface-2);font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.exp .eh span{font-family:var(--f-hand);font-size:1.35rem;color:var(--pen);font-weight:600;line-height:1}
+.exp dl{margin:0;padding:12px 16px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 14px}
+.exp dt{font-weight:700;font-size:.85rem;color:var(--muted);padding-top:2px}
+.exp dd{margin:0;min-width:0}
+@media (max-width:560px){.exp dl{grid-template-columns:minmax(0,1fr)}.exp dt{padding-top:6px}}
+.lend{margin:30px 0 0;padding:18px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lend h3{margin-top:0}
+.lq{border-top:1px dashed var(--line);padding:14px 0}
+.lq:first-of-type{border-top:0}
+.lq .qq{font-weight:700;margin-bottom:8px}
+
+/* review */
+.rv{max-width:760px;margin:0 auto}
+.rv h2{font-size:1.8rem;margin:0 0 4px;font-weight:800}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h3{margin:0 0 10px;font-size:1rem;font-family:var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.trow:first-of-type{border-top:0}
+.tgl{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}
+.tgl input{width:20px;height:20px;accent-color:var(--pen);margin:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--tc);flex:0 0 10px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.bar .m{background:var(--tc)}
+.bar .s{background:var(--tc);opacity:.35}
+.tnums{font-size:.82rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tdesc{grid-column:2/4;font-size:.82rem;color:var(--muted);margin-top:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--pen);color:var(--pen);background:var(--note-bg)}
+.big-stats{display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 16px}
+.big-stats div{font-size:.82rem;color:var(--muted)}
+.big-stats b{display:block;font-family:var(--f-disp);font-size:1.7rem;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+
+.sbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sbar .bar{flex:1}
+.sbar .bar span{background:var(--pen)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,4vw,30px) 20px;box-shadow:var(--shadow)}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.kind{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.tchip{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;font-weight:700;color:var(--tc)}
+.tchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.ask{color:var(--muted);margin:0 0 6px}
+.target{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.35rem,4.5vw,1.9rem);margin:0;line-height:1.2;overflow-wrap:anywhere}
+.target-sub{color:var(--muted);margin:2px 0 0}
+.qtext{font-size:1.15rem;font-weight:700;margin:0 0 4px;line-height:1.4}
+.show-struct{display:flex;justify-content:center;padding:18px 0 8px;overflow-x:auto}
+.show-struct .chem{font-size:1.45rem}
+.ans{margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line)}
+.ans .lbl{font-family:var(--f-hand);font-size:1.4rem;color:var(--pen);line-height:1;margin-bottom:6px}
+.ans p{margin:6px 0}
+.ans dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}
+.ans dt{font-weight:700;color:var(--muted);font-size:.85rem;padding-top:2px}
+.ans dd{margin:0;min-width:0}
+@media (max-width:560px){.ans dl{grid-template-columns:minmax(0,1fr)}}
+.cfoot{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.grade{border-radius:10px;padding:11px 8px;font-weight:700;cursor:pointer;border:1.5px solid;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.grade small{font-weight:400;font-size:.75rem;opacity:.8}
+.g0{border-color:var(--bad);color:var(--bad)} .g0:hover{background:var(--bad-bg)}
+.g1{border-color:var(--warn);color:var(--warn)} .g1:hover{background:var(--warn-bg)}
+.g2{border-color:var(--ok);color:var(--ok)} .g2:hover{background:var(--ok-bg)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.35}
+.opt:hover:not([disabled]){border-color:var(--pen)}
+.opt .k{width:24px;height:24px;border-radius:6px;background:var(--surface-2);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.chosen{border-color:var(--pen);background:var(--note-bg)}
+.popts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.popt{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:16px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;overflow:hidden}
+.popt:hover:not([disabled]){border-color:var(--pen)}
+.popt .k{align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--muted)}
+.popt .ps{display:flex;justify-content:center;align-items:center;min-height:70px;max-width:100%;overflow-x:auto}
+.popt.right{border-color:var(--ok);background:var(--ok-bg)}
+.popt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.popt.chosen{border-color:var(--pen);background:var(--note-bg)}
+.popt[disabled]{cursor:default}
+.tfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tfo .opt{grid-template-columns:28px minmax(0,1fr);justify-content:center;font-weight:700}
+.typed{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.typed input{flex:1 1 220px;min-width:0;font:inherit;font-size:1.1rem;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.typed input:focus{outline:none;border-color:var(--pen)}
+.verdict{border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:700}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.verdict.mid{background:var(--warn-bg);color:var(--warn)}
+.verdict span{display:block;font-weight:400;color:var(--ink);margin-top:3px}
+.hint{font-size:.8rem;color:var(--muted);margin-left:auto}
+@media (max-width:560px){.hint{display:none}}
+.empty{text-align:center;padding:30px 10px}
+.empty .big{font-family:var(--f-hand);font-size:2rem;color:var(--pen);line-height:1.1}
+.reslist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.res{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:10px 14px;background:var(--surface)}
+.res.ok{border-left-color:var(--ok)} .res.bad{border-left-color:var(--bad)}
+.res .rq{font-weight:700}
+.res .ra{font-size:.9rem;color:var(--muted);margin-top:3px}
+.score{font-family:var(--f-disp);font-weight:800;font-size:3rem;line-height:1;margin:6px 0}
+.select{font:inherit;padding:8px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+
+/* atlas */
+.atl{display:flex;flex-direction:column;gap:14px}
+.atl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.atl-tools input{flex:1 1 220px;min-width:0;font:inherit;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.acard .ms{display:flex;justify-content:center;align-items:center;min-height:84px;overflow-x:auto;padding:4px 0}
+.acard h4{margin:0;font-size:1rem;font-family:var(--f-disp);overflow-wrap:anywhere}
+.acard .alt{font-size:.85rem;color:var(--muted)}
+.acard .inf{font-size:.86rem;line-height:1.45}
+.acard .sum{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:rise .22s ease-out}
+  @keyframes rise{from{transform:translateY(6px)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="eyebrow"><a class="back" href="../../">← Nauka</a> · Chemia, zakres podstawowy</div>
+      <h1>Fluorowcopochodne, alkohole, fenole</h1>
+    </div>
+    <nav class="tabs" aria-label="Sekcje">
+      <button class="tab" data-route="nauka" id="tab-nauka">Nauka</button>
+      <button class="tab" data-route="powtorki" id="tab-powtorki">Powtórki<span class="cnt" id="due-cnt" hidden></span></button>
+      <button class="tab" data-route="test" id="tab-test">Test</button>
+      <button class="tab" data-route="zwiazki" id="tab-zwiazki">Związki</button>
+    </nav>
+  </div>
+</header>
+<main id="view" class="wrap"></main>
+<footer class="foot wrap">
+  <span>Treść własna; zakres i numeracja doświadczeń jak w podręczniku „To jest chemia 2” (zakres podstawowy), rozdz. 7–10. Znalazłeś błąd? Napisz w <a href="https://github.com/VegeSalmon/nauka/issues">zgłoszeniach na GitHubie</a>. <a href="../../prywatnosc/">Prywatność</a>.</span>
+  <span id="store-status">Postępy zapisują się w tej przeglądarce.</span>
+  <span class="chk" id="consent-wrap" hidden><label class="chk"><input type="checkbox" id="consent"> zapisuj anonimowo moje postępy</label> <a href="../../prywatnosc/">jak to działa</a></span>
+  <span class="sp"></span>
+  <span id="reset-area"><button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button></span>
+</footer>
+
+<script src="../../track.js"></script>
+<script>
+'use strict';
+/* Anonimowe zdarzenia dla strony Nauka (track.js); bez track.js wszystko działa tak samo */
+const NT = window.NaukaTrack || {init(){}, log(){}, enabled(){ return false; }, consent(){ return false; }, setConsent(){}};
+NT.init('chem/pochodne');
+const rid = () => Math.random().toString(36).slice(2, 10);
+const modeOf = () => S.mode === 'weak' ? 'slabe' : 'powt';
+function respOf(st, q){
+  const k = st.c.kind;
+  if (k === 'name') return String(st.typed || '').slice(0, 60);
+  if (k === 'pick') return String(st.picked || '');
+  if (k === 'deg' || k === 'mc' || k === 'tf') return st.picked === null ? '' : String(st.picked);
+  return 'self:' + q;
+}
+/* =========================================================
+   DANE – na podstawie „To jest chemia 2”, zakres podstawowy, s. 95–139
+   ========================================================= */
+const TOPICS = {
+  fl:{name:'Fluorowcopochodne węglowodorów', short:'Fluorowcopochodne'},
+  am:{name:'Alkohole monohydroksylowe', short:'Alkohole mono'},
+  ap:{name:'Alkohole polihydroksylowe', short:'Alkohole poli'},
+  fe:{name:'Fenole', short:'Fenole'},
+  mix:{name:'Porównania i obliczenia', short:'Porównania'}
+};
+const TORDER = ['fl','am','ap','fe','mix'];
+
+/* Związki. s.a – łańcuch główny, s.b – wiązania (- = #), s.u / s.d – podstawniki nad / pod atomem (indeks od 0), s.r – pierścień (pozycje 1–6) */
+const C = [
+ // ---------- fluorowcopochodne
+ {id:'chlorometan',t:'fl',n:'chlorometan',sum:'CH3Cl',s:{a:['H','C','Cl'],u:{1:'H'},d:{1:'H'}},g:'clmet',info:'Gaz. Najwięcej zastosowań: półprodukt do produkcji silikonów. Powstaje w substytucji metanu chlorem (światło).'},
+ {id:'dichlorometan',t:'fl',n:'dichlorometan',sum:'CH2Cl2',s:{a:['H','C','Cl'],u:{1:'H'},d:{1:'Cl'}},g:'clmet'},
+ {id:'trichlorometan',t:'fl',n:'trichlorometan',alt:['chloroform'],sum:'CHCl3',s:{a:['Cl','C','Cl'],u:{1:'H'},d:{1:'Cl'}},g:'clmet',info:'Chloroform – lotna, bezbarwna ciecz; drażni skórę, oczy i drogi oddechowe, może spowodować utratę przytomności. Powstaje m.in. po zmieszaniu wybielacza (NaClO) z płynem zawierającym etanol.'},
+ {id:'tetrachlorometan',t:'fl',n:'tetrachlorometan',sum:'CCl4',s:{a:['Cl','C','Cl'],u:{1:'Cl'},d:{1:'Cl'}},g:'clmet'},
+ {id:'chloroetan',t:'fl',n:'chloroetan',sum:'C2H5Cl',s:{a:['CH3','CH2','Cl']},g:'c2x',info:'Gaz (t. wrz. 12,3 °C) – łagodny środek znieczulający miejscowo. Powstaje z etanolu i HCl; z wodnym roztworem NaOH daje etanol.'},
+ {id:'1-bromopropan',t:'fl',n:'1-bromopropan',sum:'C3H7Br',s:{a:['CH3','CH2','CH2','Br']},g:'c3x'},
+ {id:'2-chloropropan',t:'fl',n:'2-chloropropan',sum:'C3H7Cl',s:{a:['CH3','CH','CH3'],d:{1:'Cl'}},g:'c3x'},
+ {id:'chloroeten',t:'fl',n:'chloroeten',alt:['chlorek winylu'],sum:'C2H3Cl',s:{a:['CH2','CH','Cl'],b:['=','-']},g:'c2x',info:'Chlorek winylu – związek rakotwórczy! Monomer, z którego w polimeryzacji powstaje PVC.'},
+ {id:'tetrafluoroeten',t:'fl',n:'tetrafluoroeten',sum:'C2F4',s:{a:['CF2','CF2'],b:['=']},g:'c2x',info:'Monomer teflonu (PTFE).'},
+ {id:'bromometan',t:'fl',n:'bromometan',sum:'CH3Br',s:{a:['CH3','Br']},g:'xmet',k:'dp'},
+ {id:'jodometan',t:'fl',n:'jodometan',sum:'CH3I',s:{a:['CH3','I']},g:'xmet',k:'dp',info:'Z trójki CH3Cl, CH3Br, CH3I ma najwyższą temperaturę wrzenia (najcięższy fluorowiec), czyli najmniejszą lotność.'},
+ {id:'1-chloro-3-jodopropan',t:'fl',n:'1-chloro-3-jodopropan',sum:'C3H6ClI',s:{a:['CH2','CH2','CH2'],d:{0:'Cl',2:'I'}},g:'c3x',k:'dn',info:'Różne podstawniki wymienia się alfabetycznie: chloro przed jodo.'},
+ {id:'1-chloropropen',t:'fl',n:'1-chloropropen',alt:['1-chloroprop-1-en'],sum:'C3H5Cl',s:{a:['CH3','CH','CH','Cl'],b:['-','=','-']},k:'dn'},
+ {id:'12-dichloroeten',t:'fl',n:'1,2-dichloroeten',sum:'C2H2Cl2',s:{a:['CH','CH'],b:['='],d:{0:'Cl',1:'Cl'}},g:'c2x',k:'dn',info:'Powstaje w addycji chloru do etynu.'},
+ {id:'bromoeten',t:'fl',n:'bromoeten',sum:'C2H3Br',s:{a:['CH2','CH','Br'],b:['=','-']},g:'c2x',k:'dn',info:'Powstaje w addycji bromowodoru do etynu.'},
+ {id:'12-dibromoetan',t:'fl',n:'1,2-dibromoetan',sum:'C2H4Br2',s:{a:['CH2','CH2'],d:{0:'Br',1:'Br'}},g:'c2x',k:'dn',info:'Z wodnym roztworem NaOH daje etano-1,2-diol (glikol etylenowy).'},
+ {id:'2-bromo-3-chlorobutan',t:'fl',n:'2-bromo-3-chlorobutan',sum:'C4H8BrCl',s:{a:['CH3','CH','CH','CH3'],d:{1:'Br',2:'Cl'}},k:'dn',info:'Bromo przed chloro – alfabetycznie.'},
+ {id:'2-chloro-2-metylopropan',t:'fl',n:'2-chloro-2-metylopropan',sum:'C4H9Cl',s:{a:['CH3','C','CH3'],u:{1:'CH3'},d:{1:'Cl'}},k:'dn'},
+ {id:'freon-12',t:'fl',n:'dichlorodifluorometan',alt:['freon R-12'],sum:'CCl2F2',s:{a:['F','C','F'],u:{1:'Cl'},d:{1:'Cl'}},g:'clmet',k:'dn',info:'Freon R-12 – dawniej chłodziwo w lodówkach i gaz nośny w aerozolach. Freony niszczą warstwę ozonową.'},
+ {id:'heksachloroetan',t:'fl',n:'heksachloroetan',sum:'C2Cl6',s:{a:['CCl3','CCl3']},k:'d',info:'Stosowany do produkcji granatów dymnych.'},
+ {id:'chlorobenzen',t:'fl',n:'chlorobenzen',sum:'C6H5Cl',s:{r:{1:'Cl'}},g:'arx',info:'Surowiec do dwuetapowej syntezy fenolu.'},
+ {id:'bromobenzen',t:'fl',n:'bromobenzen',sum:'C6H5Br',s:{r:{1:'Br'}},g:'arx',info:'Powstaje w substytucji: benzen + brom, katalizator FeBr3.'},
+ {id:'14-dichlorobenzen',t:'fl',n:'1,4-dichlorobenzen',sum:'C6H4Cl2',s:{r:{1:'Cl',4:'Cl'}},g:'arx',info:'Składnik preparatów chroniących uprawy przed pleśnią i szkodnikami.'},
+ {id:'pvc',t:'fl',n:'poli(chlorek winylu)',alt:['PVC'],sum:'(C2H3Cl)n',s:{a:['CH2','CH'],d:{1:'Cl'},poly:1},g:'poly',k:'dp',info:'Termoplast; niepalny; odporny na kwasy i tłuszcze, nieodporny na zasady i rozpuszczalniki organiczne; mięknie w 130–150 °C; powyżej 130 °C wydziela toksyczny chlorowodór.'},
+ {id:'ptfe',t:'fl',n:'politetrafluoroetylen',alt:['teflon','PTFE'],sum:'(C2F4)n',s:{a:['CF2','CF2'],poly:1},g:'poly',k:'dp',info:'Teflon – niepalny (atomy fluoru), pracuje do 250 °C; powłoki patelni i garnków.'},
+ // ---------- alkohole monohydroksylowe
+ {id:'metanol',t:'am',n:'metanol',alt:['alkohol metylowy'],sum:'CH3OH',s:{a:['CH3','OH']},g:'c12',info:'Silna trucizna! Otrzymywany z gazu syntezowego (CO + H2). Paliwo do motocykli żużlowych.'},
+ {id:'etanol',t:'am',n:'etanol',alt:['alkohol etylowy'],sum:'C2H5OH',s:{a:['CH3','CH2','OH']},g:'c12',deg:1,info:'Bezbarwna, łatwopalna ciecz o charakterystycznym zapachu, lżejsza od wody, miesza się z nią (kontrakcja objętości). Odczyn obojętny. Otrzymywany przez fermentację alkoholową.'},
+ {id:'propan-1-ol',t:'am',n:'propan-1-ol',alt:['alkohol propylowy'],sum:'C3H7OH',s:{a:['CH3','CH2','CH2','OH']},g:'c3ol',deg:1},
+ {id:'propan-2-ol',t:'am',n:'propan-2-ol',alt:['izopropanol'],sum:'C3H7OH',s:{a:['CH3','CH','CH3'],d:{1:'OH'}},g:'c3ol',deg:2,info:'Izopropanol – składnik preparatów do dezynfekcji.'},
+ {id:'butan-1-ol',t:'am',n:'butan-1-ol',alt:['alkohol butylowy'],sum:'C4H9OH',s:{a:['CH3','CH2','CH2','CH2','OH']},g:'c4ol',deg:1,info:'Nierozgałęziony, więc ma najwyższą temperaturę wrzenia spośród izomerów C4H9OH (118 °C).'},
+ {id:'butan-2-ol',t:'am',n:'butan-2-ol',sum:'C4H9OH',s:{a:['CH3','CH','CH2','CH3'],d:{1:'OH'}},g:'c4ol',deg:2,info:'Przy dehydratacji daje głównie but-2-en.'},
+ {id:'2-metylopropan-1-ol',t:'am',n:'2-metylopropan-1-ol',sum:'C4H9OH',s:{a:['CH2','CH','CH3'],d:{0:'OH',1:'CH3'}},g:'c4ol',deg:1},
+ {id:'2-metylopropan-2-ol',t:'am',n:'2-metylopropan-2-ol',sum:'C4H9OH',s:{a:['CH3','C','CH3'],u:{1:'CH3'},d:{1:'OH'}},g:'c4ol',deg:3,info:'Alkohol III-rzędowy. Najbardziej rozgałęziony izomer C4H9OH – najniższa temperatura wrzenia (82 °C).'},
+ {id:'pentan-2-ol',t:'am',n:'pentan-2-ol',sum:'C5H11OH',s:{a:['CH3','CH','CH2','CH2','CH3'],d:{1:'OH'}},g:'c5ol',deg:2},
+ {id:'pentan-3-ol',t:'am',n:'pentan-3-ol',sum:'C5H11OH',s:{a:['CH3','CH2','CH','CH2','CH3'],d:{2:'OH'}},g:'c5ol',deg:2},
+ {id:'3-metylobutan-2-ol',t:'am',n:'3-metylobutan-2-ol',sum:'C5H11OH',s:{a:['CH3','CH','CH','CH3'],u:{1:'OH',2:'CH3'}},g:'c5ol',deg:2,k:'dn',info:'Numeruje się tak, by węgiel z grupą –OH miał najmniejszy lokant.'},
+ {id:'2-metylobutan-2-ol',t:'am',n:'2-metylobutan-2-ol',sum:'C5H11OH',s:{a:['CH3','C','CH2','CH3'],u:{1:'CH3'},d:{1:'OH'}},g:'c5ol',deg:3},
+ {id:'22-dimetylopropan-1-ol',t:'am',n:'2,2-dimetylopropan-1-ol',sum:'C5H11OH',s:{a:['CH2','C','CH3'],u:{1:'CH3'},d:{0:'OH',1:'CH3'}},g:'c5ol',deg:1,k:'dn'},
+ {id:'2-metyloheksan-2-ol',t:'am',n:'2-metyloheksan-2-ol',sum:'C7H15OH',s:{a:['CH3','C','CH2','CH2','CH2','CH3'],u:{1:'CH3'},d:{1:'OH'}},deg:3,k:'dn'},
+ {id:'fenylometanol',t:'am',n:'fenylometanol',alt:['alkohol benzylowy'],sum:'C6H5CH2OH',s:{r:{1:'CH2–OH'}},g:'c7o',info:'To ALKOHOL aromatyczny, nie fenol: grupa –OH jest w łańcuchu bocznym, a nie bezpośrednio przy pierścieniu. Ciecz. Izomer metylofenolu (C7H8O).'},
+ {id:'etanolan-sodu',t:'am',n:'etanolan sodu',sum:'C2H5ONa',s:{a:['CH3','CH2','ONa']},k:'dn',info:'Alkoholan – związek o charakterze soli, powstaje z etanolu i sodu. Roztwór wodny ma odczyn zasadowy.'},
+ // ---------- alkohole polihydroksylowe
+ {id:'glikol-etylenowy',t:'ap',n:'etano-1,2-diol',alt:['glikol etylenowy'],sum:'C2H4(OH)2',s:{a:['CH2','CH2'],d:{0:'OH',1:'OH'}},g:'poli',info:'Gęsta, bezbarwna, bezwonna ciecz, słodka i TOKSYCZNA. Płyny do chłodnic, instalacji grzewczych i klimatyzacyjnych; rozpuszczalnik lakierów, klejów, farb drukarskich.'},
+ {id:'glikol-propylenowy',t:'ap',n:'propano-1,2-diol',alt:['glikol propylenowy'],sum:'C3H6(OH)2',s:{a:['CH2','CH','CH3'],d:{0:'OH',1:'OH'}},g:'poli',info:'Nietoksyczny, słodki. Żele łagodzące ból ząbkowania; zapobiega wysychaniu kremów i maści.'},
+ {id:'glicerol',t:'ap',n:'propano-1,2,3-triol',alt:['glicerol','gliceryna'],sum:'C3H5(OH)3',s:{a:['CH2','CH','CH2'],d:{0:'OH',1:'OH',2:'OH'}},g:'poli',info:'Bezbarwna, syropowata, bezwonna ciecz, gęstsza od wody, słodka, nietoksyczna, higroskopijna. Pali się kopcącym płomieniem. Kremy i maści, garbarstwo, bańki mydlane.'},
+ {id:'propano-13-diol',t:'ap',n:'propano-1,3-diol',sum:'C3H6(OH)2',s:{a:['CH2','CH2','CH2'],d:{0:'OH',2:'OH'}},g:'poli',info:'To NIE jest glikol – grupy –OH nie są przy sąsiednich atomach węgla.'},
+ {id:'butano-14-diol',t:'ap',n:'butano-1,4-diol',sum:'C4H8(OH)2',s:{a:['CH2','CH2','CH2','CH2'],d:{0:'OH',3:'OH'}},g:'poli4'},
+ {id:'butano-13-diol',t:'ap',n:'butano-1,3-diol',sum:'C4H8(OH)2',s:{a:['CH2','CH2','CH','CH3'],d:{0:'OH',2:'OH'}},g:'poli4'},
+ {id:'butano-123-triol',t:'ap',n:'butano-1,2,3-triol',sum:'C4H7(OH)3',s:{a:['CH2','CH','CH','CH3'],d:{0:'OH',1:'OH',2:'OH'}},g:'poli4'},
+ {id:'ksylitol',t:'ap',n:'pentano-1,2,3,4,5-pentaol',alt:['ksylitol'],sum:'C5H7(OH)5',s:{a:['CH2','CH','CH','CH','CH2'],d:{0:'OH',1:'OH',2:'OH',3:'OH',4:'OH'}},k:'dn',info:'Słodzik (gumy do żucia, cukierki, żywność dla diabetyków). Rozpuszczanie ksylitolu jest endotermiczne – stąd chłód na języku.'},
+ {id:'3-metylopentano-135-triol',t:'ap',n:'3-metylopentano-1,3,5-triol',sum:'C6H11(OH)3',s:{a:['CH2','CH2','C','CH2','CH2'],u:{2:'CH3'},d:{0:'OH',2:'OH',4:'OH'}},k:'dn'},
+ {id:'glicerolan-sodu',t:'ap',n:'glicerolan sodu',sum:'C3H5(ONa)3',s:{a:['CH2','CH','CH2'],d:{0:'ONa',1:'ONa',2:'ONa'}},k:'d',info:'Produkt reakcji glicerolu z sodem; roztwór wodny ma odczyn zasadowy.'},
+ // ---------- fenole
+ {id:'fenol',t:'fe',n:'benzenol',alt:['fenol','hydroksybenzen'],sum:'C6H5OH',s:{r:{1:'OH'}},g:'fen',info:'Bezbarwne kryształy o charakterystycznym zapachu, na powietrzu różowieją. Słabo rozpuszczalny w zimnej wodzie, dobrze w gorącej. Odczyn kwasowy. Toksyczny i żrący.'},
+ {id:'o-krezol',t:'fe',n:'2-metylobenzenol',alt:['2-metylofenol','o-krezol'],sum:'C7H7OH',s:{r:{1:'OH',2:'CH3'}},g:'krez',info:'orto = podstawniki w pozycjach 1,2.'},
+ {id:'m-krezol',t:'fe',n:'3-metylobenzenol',alt:['3-metylofenol','m-krezol'],sum:'C7H7OH',s:{r:{1:'OH',3:'CH3'}},g:'krez',info:'meta = podstawniki w pozycjach 1,3.'},
+ {id:'p-krezol',t:'fe',n:'4-metylobenzenol',alt:['4-metylofenol','p-krezol'],sum:'C7H7OH',s:{r:{1:'OH',4:'CH3'}},g:'krez',info:'para = podstawniki w pozycjach 1,4.'},
+ {id:'pirokatechina',t:'fe',n:'benzeno-1,2-diol',alt:['pirokatechina'],sum:'C6H4(OH)2',s:{r:{1:'OH',2:'OH'}},g:'difen'},
+ {id:'rezorcyna',t:'fe',n:'benzeno-1,3-diol',alt:['rezorcyna'],sum:'C6H4(OH)2',s:{r:{1:'OH',3:'OH'}},g:'difen'},
+ {id:'hydrochinon',t:'fe',n:'benzeno-1,4-diol',alt:['hydrochinon'],sum:'C6H4(OH)2',s:{r:{1:'OH',4:'OH'}},g:'difen'},
+ {id:'2-nitrofenol',t:'fe',n:'2-nitrofenol',alt:['2-nitrobenzenol'],sum:'C6H4(NO2)OH',s:{r:{1:'OH',2:'NO2'}},g:'nitro',info:'Powstaje (razem z 4-nitrofenolem) w reakcji fenolu z rozcieńczonym HNO3 w obecności stężonego H2SO4.'},
+ {id:'4-nitrofenol',t:'fe',n:'4-nitrofenol',alt:['4-nitrobenzenol'],sum:'C6H4(NO2)OH',s:{r:{1:'OH',4:'NO2'}},g:'nitro'},
+ {id:'kwas-pikrynowy',t:'fe',n:'2,4,6-trinitrofenol',alt:['kwas pikrynowy','2,4,6-trinitrobenzenol'],sum:'C6H2(NO2)3OH',s:{r:{1:'OH',2:'NO2',4:'NO2',6:'NO2'}},g:'nitro',info:'Kwas pikrynowy – powstaje ze stężonym HNO3; w I i II wojnie światowej materiał wybuchowy do pocisków.'},
+ {id:'4-etylo-2-metylobenzenol',t:'fe',n:'4-etylo-2-metylobenzenol',alt:['4-etylo-2-metylofenol'],sum:'C9H11OH',s:{r:{1:'OH',2:'CH3',4:'CH2–CH3'}},k:'dn',info:'Numerujemy od węgla z –OH; podstawniki alfabetycznie (etylo przed metylo).'},
+ {id:'fenolan-sodu',t:'fe',n:'fenolan sodu',sum:'C6H5ONa',s:{r:{1:'ONa'}},k:'dn',info:'Sól słabego kwasu (fenolu) i mocnej zasady; powstaje z fenolu i NaOH albo Na.'},
+ {id:'tribromofenol',t:'fe',n:'2,4,6-tribromofenol',alt:['2,4,6-tribromobenzenol'],sum:'C6H2Br3OH',s:{r:{1:'OH',2:'Br',4:'Br',6:'Br'}},g:'nitro',k:'d',info:'Biały osad – powstaje w reakcji fenolu z wodą bromową (zadania ze zbioru).'}
+];
+
+/* Pytania: qa – otwarte (samoocena), mc – wybór, tf – prawda/fałsz */
+const F = [
+ // fluorowcopochodne
+ {id:'fl01',t:'fl',ty:'qa',q:'Co to są fluorowcopochodne węglowodorów? Podaj wzór ogólny monofluorowcopochodnych.',a:'Jednofunkcyjne pochodne węglowodorów, w których cząsteczkach występuje atom (lub atomy) fluorowca. Wzór ogólny: <f>R–X</f>, gdzie R – grupa alkilowa lub arylowa, X – atom fluorowca (F, Cl, Br, I), czyli grupa funkcyjna.'},
+ {id:'fl02',t:'fl',ty:'qa',q:'Co to jest grupa funkcyjna?',a:'Atom lub grupa atomów, która nadaje związkowi organicznemu charakterystyczne właściwości (np. –X, –OH).'},
+ {id:'fl03',t:'fl',ty:'tf',q:'W nazwach monofluorowcopochodnych metanu i etanu pomija się lokant (piszemy „chloroetan”, a nie „1-chloroetan”).',c:true,e:'Tak – w metanie i etanie każda pozycja jest równoważna, więc lokant jest zbędny.'},
+ {id:'fl04',t:'fl',ty:'mc',q:'Jak poprawnie nazwać związek <f>CH2Cl–CH2–CH2I</f>?',o:['1-chloro-3-jodopropan','3-jodo-1-chloropropan','1-jodo-3-chloropropan','chlorojodopropan'],c:0,e:'Różne podstawniki wymienia się alfabetycznie (c przed j), a lokanty mają być jak najmniejsze.'},
+ {id:'fl05',t:'fl',ty:'mc',q:'Jaką reakcją z metanu otrzymasz chlorometan?',o:['substytucji z <f>Cl2</f> w obecności światła','addycji <f>HCl</f>','eliminacji','polimeryzacji'],c:0,e:'Węglowodory nasycone i aromatyczne → substytucja. Nienasycone → addycja.'},
+ {id:'fl06',t:'fl',ty:'mc',q:'Co jest katalizatorem reakcji benzenu z bromem (powstaje bromobenzen)?',o:['<f>FeBr3</f>','światło','stężony <f>H2SO4</f>','drożdże'],c:0},
+ {id:'fl07',t:'fl',ty:'mc',q:'Jaki produkt powstaje w addycji <f>HBr</f> do etynu <f>CH≡CH</f>?',o:['bromoeten','1,2-dibromoeten','bromoetan','bromometan'],c:0,e:'Przyłącza się jedna cząsteczka HBr, więc zostaje wiązanie podwójne: <f>CH2=CHBr</f>.'},
+ {id:'fl08',t:'fl',ty:'tf',q:'W temperaturze pokojowej większość fluorowcopochodnych to gazy dobrze rozpuszczalne w wodzie.',c:false,e:'Gazami są tylko niektóre (np. chlorometan, chloroetan). Większość to ciecze NIErozpuszczalne w wodzie.'},
+ {id:'fl09',t:'fl',ty:'tf',q:'Im więcej atomów fluorowca w cząsteczce, tym mniejsza palność związku.',c:true,e:'Dlatego np. PVC i teflon są niepalne.'},
+ {id:'fl10',t:'fl',ty:'tf',q:'Fluorowcopochodne węglowodorów są dobrymi rozpuszczalnikami, np. tłuszczów.',c:true},
+ {id:'fl11',t:'fl',ty:'mc',q:'Uszereguj według rosnącej temperatury wrzenia.',o:['<f>CH3Cl &lt; CH3Br &lt; CH3I</f>','<f>CH3I &lt; CH3Br &lt; CH3Cl</f>','<f>CH3Br &lt; CH3Cl &lt; CH3I</f>','wszystkie wrą w tej samej temperaturze'],c:0,e:'Im cięższy fluorowiec, tym wyższa temperatura wrzenia. Rośnie ona też z długością łańcucha.'},
+ {id:'fl12',t:'fl',ty:'tf',q:'Chlorometan ma mniejszą lotność od jodometanu.',c:false,e:'Chlorometan ma niższą temperaturę wrzenia, więc jest BARDZIEJ lotny.'},
+ {id:'fl13',t:'fl',ty:'mc',q:'Jakim reakcjom ulegają fluorowcopochodne węglowodorów?',o:['eliminacji, substytucji i polimeryzacji (gdy mają wiązanie wielokrotne)','tylko spalaniu','fermentacji i dehydratacji','dysocjacji jonowej'],c:0},
+ {id:'fl14',t:'fl',ty:'qa',q:'Co powstaje w reakcji chloroetanu z wodnym roztworem NaOH? Jaki to typ reakcji?',a:'Etanol i chlorek sodu – substytucja: <eq>CH3CH2Cl + NaOH →[H2O] CH3CH2OH + NaCl</eq>'},
+ {id:'fl15',t:'fl',ty:'qa',q:'Co to są freony i dlaczego je wycofano?',a:'Pochodne metanu i etanu zawierające atomy fluoru i chloru, np. freon R-12 = dichlorodifluorometan <f>CCl2F2</f>. Używano ich w lodówkach (chłodziwo) i aerozolach. Niszczą warstwę ozonową – zastąpiono je m.in. izobutanem.'},
+ {id:'fl16',t:'fl',ty:'mc',q:'Z jakiego monomeru powstaje PVC?',o:['chloroetenu (chlorku winylu)','tetrafluoroetenu','etenu','chloroetanu'],c:0,e:'PVC = poli(chlorek winylu). Chlorek winylu jest rakotwórczy!'},
+ {id:'fl17',t:'fl',ty:'mc',q:'Teflon (PTFE) to produkt polimeryzacji:',o:['tetrafluoroetenu','chloroetenu','tetrachlorometanu','dichlorodifluorometanu'],c:0,e:'Dzięki atomom fluoru teflon jest niepalny; można go stosować do 250 °C.'},
+ {id:'fl18',t:'fl',ty:'qa',q:'Podaj właściwości poli(chlorku winylu).',a:'Odporny na kwasy i tłuszcze; nieodporny na zasady i rozpuszczalniki organiczne; niepalny (dzięki atomom chloru); mięknie w 130–150 °C; termoplast. Ogrzany powyżej 130 °C wydziela toksyczny chlorowodór.'},
+ {id:'fl19',t:'fl',ty:'qa',q:'Czym różnią się termoplasty od duroplastów? Podaj przykłady.',a:'<b>Termoplasty</b> w podwyższonej temperaturze miękną i topią się, a po ochłodzeniu twardnieją – można je przetwarzać wielokrotnie (łańcuchy niepołączone), np. PE, PP, PS, PVC, PET, PTFE. <b>Duroplasty</b> raz ukształtowane nie dają się ponownie stopić (łańcuchy połączone; w wysokiej temperaturze się rozkładają), np. poliuretany (PU), silikony, żywice poliestrowe.'},
+ {id:'fl20',t:'fl',ty:'mc',q:'Który materiał jest duroplastem?',o:['poliuretan (PU)','poli(chlorek winylu) (PVC)','polietylen (PE)','teflon (PTFE)'],c:0},
+ {id:'fl21',t:'fl',ty:'qa',q:'Z czego składają się tworzywa sztuczne?',a:'Głównie z polimerów oraz dodatków zmieniających ich właściwości: barwników (pigmentów), zmiękczaczy (plastyfikatorów) i wypełniaczy (np. sadza w gumie, kreda w farbach).'},
+ {id:'fl22',t:'fl',ty:'tf',q:'Polimery nie występują w przyrodzie – otrzymuje się je wyłącznie w reakcji polimeryzacji.',c:false,e:'MIT – np. nić pajęcza jest polimerem naturalnym.'},
+ {id:'fl23',t:'fl',ty:'mc',q:'Który związek stosuje się jako łagodny środek znieczulający miejscowo?',o:['chloroetan','chlorometan','heksachloroetan','1,4-dichlorobenzen'],c:0,e:'Temperatura wrzenia 12,3 °C – szybko paruje i schładza, bez dużego ryzyka odmrożeń.'},
+ {id:'fl24',t:'fl',ty:'mc',q:'Do czego stosuje się chlorometan?',o:['jako półprodukt do produkcji silikonów','do produkcji granatów dymnych','do ochrony upraw przed szkodnikami','do znieczulania miejscowego'],c:0},
+ {id:'fl25',t:'fl',ty:'qa',q:'Podaj zastosowania: heksachloroetanu, 1,4-dichlorobenzenu, teflonu i tribromometanu.',a:'Heksachloroetan – granaty dymne. 1,4-dichlorobenzen – preparaty chroniące uprawy przed pleśnią i szkodnikami. Teflon – powłoki patelni i garnków. Tribromometan – leczenie astmy (łagodzi nagły atak).'},
+ {id:'fl26',t:'fl',ty:'tf',q:'Zmieszanie wybielacza (zawiera NaClO) z płynem do dezynfekcji zawierającym etanol może wytworzyć chloroform.',c:true,e:'FAKT – chloroform (trichlorometan) może spowodować utratę przytomności.'},
+ {id:'fl27',t:'fl',ty:'qa',q:'Jakie wiązania występują w cząsteczkach nasyconych fluorowcopochodnych?',a:'Kowalencyjne, pojedyncze typu σ (sigma). Atom węgla tworzy 4 wiązania, a atomy wodoru i fluorowca – po jednym.'},
+ {id:'fl28',t:'fl',ty:'mc',q:'Jaki to typ reakcji: <f>CH≡CH + Cl2 → CHCl=CHCl</f>?',o:['addycja','substytucja','eliminacja','polimeryzacja'],c:0},
+ // alkohole mono
+ {id:'am01',t:'am',ty:'qa',q:'Co to są alkohole? Podaj wzór ogólny nasyconych alkoholi monohydroksylowych.',a:'Jednofunkcyjne pochodne węglowodorów z grupą hydroksylową –OH przy atomie węgla grupy alkilowej. <f>R–OH</f>, czyli <f>C_{n}H_{2n+1}OH</f> (n ≥ 1).'},
+ {id:'am02',t:'am',ty:'mc',q:'Wzór ogólny nasyconych alkoholi monohydroksylowych to:',o:['<f>C_{n}H_{2n+1}OH</f>','<f>C_{n}H_{2n+2}</f>','<f>C_{n}H_{2n}OH</f>','<f>C_{n}H_{2n−1}OH</f>'],c:0},
+ {id:'am03',t:'am',ty:'qa',q:'Od czego zależy rzędowość alkoholu? Dlaczego nie ma alkoholi IV-rzędowych?',a:'Od rzędowości atomu węgla, do którego przyłączona jest grupa –OH (I-, II-, III-rzędowy = C połączony z 1, 2, 3 innymi atomami węgla). Alkohol IV-rzędowy wymagałby, żeby węgiel utworzył aż 5 wiązań – a jest czterowartościowy.'},
+ {id:'am04',t:'am',ty:'tf',q:'Fenylometanol (alkohol benzylowy) należy do fenoli.',c:false,e:'To alkohol aromatyczny – grupa –OH jest przy grupie <f>CH2</f>, a nie bezpośrednio przy pierścieniu.'},
+ {id:'am05',t:'am',ty:'mc',q:'Nazwa zwyczajowa propan-1-olu to:',o:['alkohol propylowy','alkohol izopropylowy','alkohol propenowy','alkohol propanowy'],c:0,e:'Nazwa zwyczajowa: „alkohol” + nazwa grupy alkilowej z końcówką „-owy”.'},
+ {id:'am06',t:'am',ty:'tf',q:'Etanol jest alkoholem o najmniejszej masie cząsteczkowej.',c:false,e:'Pierwszy w szeregu homologicznym jest metanol (32 u); etanol ma 46 u.'},
+ {id:'am07',t:'am',ty:'qa',q:'Napisz wzory i nazwy wszystkich izomerów alkoholi o wzorze <f>C4H9OH</f>.',a:'<g>butan-1-ol,butan-2-ol,2-metylopropan-1-ol,2-metylopropan-2-ol</g>Butan-1-ol i butan-2-ol to izomery położenia grupy funkcyjnej; butan-1-ol i 2-metylopropan-1-ol – izomery szkieletowe.'},
+ {id:'am08',t:'am',ty:'mc',q:'Butan-1-ol i 2-metylopropan-1-ol to izomery:',o:['szkieletowe','położenia grupy funkcyjnej','funkcyjne','to ten sam związek'],c:0},
+ {id:'am09',t:'am',ty:'mc',q:'Propan-1-ol i propan-2-ol to izomery:',o:['położenia grupy funkcyjnej','szkieletowe','funkcyjne','to nie są izomery'],c:0},
+ {id:'am10',t:'am',ty:'qa',q:'Dlaczego alkohole mają wyższe temperatury wrzenia niż alkany o podobnej masie cząsteczkowej?',a:'Między cząsteczkami alkoholi tworzą się wiązania wodorowe (atom H grupy –OH jednej cząsteczki oddziałuje z atomem O drugiej). Cząsteczki ulegają asocjacji, więc alkohole są mniej lotne.'},
+ {id:'am11',t:'am',ty:'tf',q:'Im bardziej rozgałęziona cząsteczka izomeru alkoholu, tym wyższa jego temperatura wrzenia.',c:false,e:'Odwrotnie – rozgałęzienie obniża temperaturę wrzenia (2-metylopropan-2-ol: 82 °C, butan-1-ol: 118 °C).'},
+ {id:'am12',t:'am',ty:'mc',q:'Który izomer <f>C4H9OH</f> ma najniższą temperaturę wrzenia?',o:['2-metylopropan-2-ol','butan-1-ol','butan-2-ol','2-metylopropan-1-ol'],c:0,e:'Najbardziej rozgałęziony → najsłabiej oddziałuje z innymi cząsteczkami.'},
+ {id:'am13',t:'am',ty:'tf',q:'W szeregu homologicznym alkoholi wraz ze wzrostem liczby atomów węgla rosną temperatury wrzenia, a maleje rozpuszczalność w wodzie.',c:true},
+ {id:'am14',t:'am',ty:'mc',q:'Od którego nierozgałęzionego alkoholu w szeregu homologicznym w temperaturze pokojowej mamy substancje stałe?',o:['od dodekan-1-olu (12 C)','od butan-1-olu (4 C)','od pentan-1-olu (5 C)','wszystkie alkohole to ciecze'],c:0,e:'Pierwszych 11 alkoholi to ciecze.'},
+ {id:'am15',t:'am',ty:'qa',q:'Która część cząsteczki alkoholu jest hydrofilowa, a która hydrofobowa? Jak to wpływa na rozpuszczalność?',a:'Grupa –OH jest polarna, hydrofilowa („lubi wodę”). Łańcuch węglowodorowy jest niepolarny, hydrofobowy. Im dłuższy łańcuch, tym gorsza rozpuszczalność w wodzie. Metanol, etanol i propan-1-ol rozpuszczają się bardzo dobrze.'},
+ {id:'am16',t:'am',ty:'mc',q:'Który alkohol najsłabiej rozpuszcza się w wodzie?',o:['dekan-1-ol','metanol','etanol','propan-1-ol'],c:0,e:'Najdłuższy (hydrofobowy) łańcuch węglowodorowy.'},
+ {id:'am17',t:'am',ty:'qa',q:'Jak otrzymuje się metanol?',a:'Z gazu syntezowego (mieszaniny CO i H<sub>2</sub>) w obecności katalizatorów: <eq>CO + 2 H2 →[kat.] CH3OH</eq>'},
+ {id:'am18',t:'am',ty:'qa',q:'Podaj trzy sposoby otrzymywania etanolu.',a:'1) fermentacja alkoholowa glukozy: <eq>C6H12O6 →[drożdże] 2 CH3CH2OH + 2 CO2</eq>2) addycja wody do etenu: <eq>CH2=CH2 + H2O →[H2SO4] CH3CH2OH</eq>3) substytucja w chloroetanie: <eq>CH3CH2Cl + NaOH →[H2O] CH3CH2OH + NaCl</eq>'},
+ {id:'am19',t:'am',ty:'mc',q:'Jaki enzym drożdży katalizuje fermentację alkoholową?',o:['zymaza','amylaza','pepsyna','lipaza'],c:0},
+ {id:'am20',t:'am',ty:'tf',q:'Wino nie przekracza ok. 14% etanolu, bo przy wyższym stężeniu giną drożdże.',c:true},
+ {id:'am21',t:'am',ty:'mc',q:'Jaki odczyn ma wodny roztwór etanolu?',o:['obojętny','kwasowy','zasadowy','zależy od stężenia'],c:0,e:'Alkohole nie dysocjują – wiązanie O–H nie jest silnie spolaryzowane.'},
+ {id:'am22',t:'am',ty:'qa',q:'Co to jest kontrakcja objętości?',a:'Zmniejszenie objętości roztworu po zmieszaniu dwóch cieczy (np. etanolu i wody) w stosunku do sumy ich objętości. Zachodzi na skutek oddziaływań między cząsteczkami składników. To zjawisko fizyczne.'},
+ {id:'am23',t:'am',ty:'tf',q:'Etanol ma większą gęstość niż woda.',c:false,e:'Mniejszą – po wlaniu do wody etanol tworzy GÓRNĄ warstwę.'},
+ {id:'am24',t:'am',ty:'mc',q:'Produkty reakcji etanolu z sodem to:',o:['etanolan sodu i wodór','wodorotlenek sodu i eten','etanolan sodu i woda','chloroetan i wodór'],c:0},
+ {id:'am25',t:'am',ty:'qa',q:'Jak wykazać, że w reakcji etanolu z sodem wydziela się wodór?',a:'Zbliżyć zapalone łuczywo – gaz spala się z charakterystycznym dźwiękiem („szczeknięcie”).'},
+ {id:'am26',t:'am',ty:'qa',q:'Na czym polega dehydratacja alkoholi? Podaj warunki i przykład.',a:'Odłączenie cząsteczki wody od cząsteczki alkoholu (min. 2 atomy C) podczas ogrzewania ze środkiem odwadniającym: <f>Al2O3</f> lub stężonym <f>H2SO4</f>. Powstaje alken i woda – to reakcja eliminacji. <eq>CH3CH2OH →[Al2O3, T] CH2=CH2 + H2O</eq>'},
+ {id:'am27',t:'am',ty:'mc',q:'Jaki alken jest głównym produktem dehydratacji butan-2-olu?',o:['but-2-en','but-1-en','butan','2-metylopropen'],c:0,e:'Atom H odrywa się od tego sąsiedniego atomu C, który ma MNIEJ atomów wodoru.'},
+ {id:'am28',t:'am',ty:'qa',q:'Na czym polega reakcja eliminacji?',a:'Na oderwaniu od cząsteczki pojedynczych atomów lub grup atomów, w wyniku czego między atomami węgla powstaje wiązanie wielokrotne.'},
+ {id:'am29',t:'am',ty:'tf',q:'Metanol jest silną trucizną.',c:true},
+ {id:'am30',t:'am',ty:'mc',q:'Jakie stężenie musi mieć alkohol w preparatach do dezynfekcji?',o:['60–80%','10–20%','30–40%','96–100%'],c:0},
+ {id:'am31',t:'am',ty:'mc',q:'Który alkohol jest paliwem do motocykli żużlowych?',o:['metanol','etanol','propan-2-ol','glicerol'],c:0},
+ {id:'am32',t:'am',ty:'qa',q:'Do czego używa się etanolu i propan-2-olu?',a:'Środki dezynfekujące (spraye, chusteczki), kosmetyki, rozpuszczalniki. Etanol dodany do benzyny jest antydetonatorem (podwyższa liczbę oktanową).'},
+ {id:'am33',t:'am',ty:'tf',q:'Alkohol rozgrzewa, więc zimą chroni przed wychłodzeniem organizmu.',c:false,e:'Przyspiesza krążenie i daje uczucie ciepła, ale potem następuje niekontrolowana utrata ciepła – grozi zamarznięciem.'},
+ {id:'am34',t:'am',ty:'mc',q:'Według polskiego prawa dopuszczalna zawartość alkoholu we krwi kierowcy to:',o:['do 0,2‰','do 0,5‰','do 0,8‰','do 1‰'],c:0,e:'0,2–0,5‰ – stan po spożyciu alkoholu; powyżej 0,5‰ – stan upojenia alkoholowego.'},
+ {id:'am35',t:'am',ty:'qa',q:'Jak etanol działa na organizm?',a:'Ścina (denaturuje) białko. Szybko wchłania się do krwi, jest rozkładany w wątrobie. Nadużywanie: zmiany w mózgu, zaburzenia pamięci, uszkodzenie wątroby (marskość) i mięśnia sercowego, rak przełyku, owrzodzenie żołądka. Prowadzi do uzależnienia (alkoholizm).'},
+ {id:'am38',t:'am',ty:'qa',q:'Jak ustalić nazwę rozgałęzionego alkoholu?',a:'1) Znajdź najdłuższy łańcuch węglowy z atomem C, przy którym jest –OH. 2) Numeruj tak, by C z –OH miał najmniejszy lokant (–OH jest nadrzędna). 3) Nazwij podstawniki z lokantami (alfabetycznie). 4) Złóż: podstawniki + nazwa alkanu + lokant –OH + „ol”, np. 3-metylobutan-2-ol.'},
+ {id:'am39',t:'am',ty:'qa',q:'Ustal wzory: sumaryczny, półstrukturalny i grupowy butan-2-olu.',a:'n = 4 → sumaryczny <f>C4H9OH</f> (inaczej <f>C4H10O</f>); półstrukturalny: {{butan-2-ol}}grupowy: <f>CH3CH(OH)CH2CH3</f>'},
+ {id:'am40',t:'am',ty:'qa',q:'Co to jest dawka, tolerancja i uzależnienie?',a:'Dawka – ilość substancji, która decyduje, czy zadziała ona leczniczo, czy toksycznie. Tolerancja – zmniejszona wrażliwość organizmu na daną dawkę (potrzeba coraz większych dawek). Uzależnienie – silna potrzeba psychiczna lub przymus ciągłego zażywania substancji; uzależnienie od etanolu to alkoholizm.'},
+ // alkohole poli
+ {id:'ap01',t:'ap',ty:'qa',q:'Co to są alkohole polihydroksylowe? Dlaczego to pochodne JEDNOfunkcyjne, skoro mają kilka grup –OH?',a:'Alkohole z co najmniej dwiema grupami –OH, każdą przy innym atomie węgla (inaczej: wielowodorotlenowe). Są jednofunkcyjne, bo wszystkie ich grupy funkcyjne są tego samego rodzaju.'},
+ {id:'ap02',t:'ap',ty:'qa',q:'Jak tworzy się nazwy systematyczne alkoholi polihydroksylowych?',a:'Nazwa węglowodoru + łącznik „-o-” + lokanty grup –OH + liczebnik (di-, tri-…) + „ol”, np. etano-1,2-diol, propano-1,2,3-triol, butano-1,4-diol.'},
+ {id:'ap03',t:'ap',ty:'qa',q:'Co to jest glikol? Jak tworzy się nazwy glikoli?',a:'Alkohol dihydroksylowy z grupami –OH przy SĄSIEDNICH atomach węgla. Nazwa: „glikol” + nazwa zwyczajowa alkenu z końcówką „-owy”: glikol etylenowy (etano-1,2-diol), glikol propylenowy (propano-1,2-diol).'},
+ {id:'ap04',t:'ap',ty:'tf',q:'Glikole to alkohole trihydroksylowe z grupami –OH przy sąsiednich atomach węgla.',c:false,e:'Glikole są DIhydroksylowe (dwie grupy –OH).'},
+ {id:'ap05',t:'ap',ty:'tf',q:'Propano-1,3-diol to glikol propylenowy.',c:false,e:'Glikol propylenowy to propano-1,2-diol. W propano-1,3-diolu grupy –OH nie są przy sąsiednich atomach C.'},
+ {id:'ap06',t:'ap',ty:'mc',q:'Glicerol (gliceryna) to:',o:['propano-1,2,3-triol','propano-1,2-diol','etano-1,2-diol','propan-2-ol'],c:0},
+ {id:'ap07',t:'ap',ty:'qa',q:'Jak otrzymuje się etano-1,2-diol i glicerol?',a:'Etano-1,2-diol: z 1,2-dibromoetanu i wodnego roztworu NaOH. Glicerol: z propenu w trzech etapach (chlor, NaOH, nadtlenek wodoru z katalizatorem); powstaje też jako produkt uboczny zmydlania tłuszczów.'},
+ {id:'ap08',t:'ap',ty:'tf',q:'Alkohole polihydroksylowe mają wyższe temperatury wrzenia niż monohydroksylowe o tej samej liczbie atomów C.',c:true,e:'Więcej grup –OH → bardziej rozbudowana sieć wiązań wodorowych (glicerol 290 °C, propan-1-ol 98 °C).'},
+ {id:'ap09',t:'ap',ty:'mc',q:'Temperatura wrzenia glicerolu wynosi ok.:',o:['290 °C','78 °C','98 °C','197 °C'],c:0,e:'Etanol 78 °C, propan-1-ol 98 °C, etano-1,2-diol 197 °C.'},
+ {id:'ap10',t:'ap',ty:'tf',q:'Glicerol ma mniejszą gęstość niż woda.',c:false,e:'1,26 g/cm³ – po dodaniu wody glicerol tworzy DOLNĄ warstwę.'},
+ {id:'ap11',t:'ap',ty:'mc',q:'Który z tych alkoholi jest toksyczny?',o:['glikol etylenowy','glicerol','glikol propylenowy','ksylitol'],c:0,e:'Wszystkie są słodkie, ale toksyczny jest tylko glikol etylenowy (etano-1,2-diol).'},
+ {id:'ap12',t:'ap',ty:'qa',q:'Opisz właściwości fizyczne glicerolu.',a:'Bezbarwna, syropowata (gęsta), bezwonna ciecz o słodkim smaku; gęstsza od wody; bardzo dobrze rozpuszcza się w wodzie; higroskopijna; nietoksyczna; palna (kopcący płomień).'},
+ {id:'ap13',t:'ap',ty:'tf',q:'Wodny roztwór glicerolu ma odczyn zasadowy.',c:false,e:'Obojętny – alkohole nie dysocjują. Zasadowy jest dopiero roztwór glicerolanu sodu.'},
+ {id:'ap14',t:'ap',ty:'qa',q:'Jak doświadczalnie odróżnić etanol od glicerolu?',a:'<b>Chemicznie:</b> dodać świeżo strącony <f>Cu(OH)2</f> (z <f>CuSO4</f> i NaOH, bez nadmiaru). Glicerol: niebieski osad się roztwarza, powstaje klarowny SZAFIROWY roztwór. Etanol: brak zmian.<br><b>Fizycznie:</b> glicerol gęsty, bezwonny, cięższy od wody; etanol rzadki, ma zapach, lżejszy od wody, lotny i łatwopalny.'},
+ {id:'ap15',t:'ap',ty:'mc',q:'Który związek na zimno ze świeżo strąconym <f>Cu(OH)2</f> daje szafirowy roztwór?',o:['etano-1,2-diol','metanol','benzenol (fenol)','toluen'],c:0},
+ {id:'ap16',t:'ap',ty:'tf',q:'Reakcja z <f>Cu(OH)2</f> jest charakterystyczna dla alkoholi polihydroksylowych mających grupy –OH przy sąsiednich atomach węgla.',c:true},
+ {id:'ap17',t:'ap',ty:'mc',q:'Z czym reagują glicerol, glikol etylenowy i glikol propylenowy?',o:['z metalami aktywnymi, fluorowcowodorami i kwasami','tylko z sodem','z NaOH (powstają sole)','z <f>FeCl3</f> (fioletowe zabarwienie)'],c:0},
+ {id:'ap18',t:'ap',ty:'qa',q:'Podaj zastosowania glicerolu, glikolu etylenowego i glikolu propylenowego.',a:'Glicerol – kremy i maści (nawilża, konserwuje), garbarstwo, płyn do baniek mydlanych. Glikol etylenowy – płyny do chłodnic, instalacji grzewczych i klimatyzacyjnych; rozpuszczalnik lakierów, klejów, farb drukarskich. Glikol propylenowy – żele łagodzące ból ząbkowania; zapobiega wysychaniu kremów i maści.'},
+ {id:'ap19',t:'ap',ty:'tf',q:'Wszystkie kosmetyki zawierające alkohol wysuszają skórę.',c:false,e:'MIT – gliceryna nawilża, a alkohole cetylowy i stearylowy zmniejszają odparowywanie wody ze skóry.'},
+ {id:'ap20',t:'ap',ty:'mc',q:'Ksylitol to:',o:['alkohol polihydroksylowy używany jako słodzik','fenol o działaniu bakteriobójczym','fluorowcopochodna stosowana w lodówkach','trujący alkohol monohydroksylowy'],c:0,e:'Pentano-1,2,3,4,5-pentaol; jego rozpuszczanie jest endotermiczne, stąd chłód na języku.'},
+ {id:'ap21',t:'ap',ty:'qa',q:'Co obserwujemy podczas spalania glicerolu i dlaczego?',a:'Glicerol pali się kopcącym płomieniem – powstaje sadza (węgiel), czyli zachodzi też spalanie niecałkowite: <eq>2 C3H5(OH)3 + O2 → 6 C + 8 H2O</eq>'},
+ // fenole
+ {id:'fe01',t:'fe',ty:'qa',q:'Co to są fenole? Czym różnią się budową od alkoholi?',a:'Jednofunkcyjne pochodne węglowodorów, w których grupa –OH jest przyłączona BEZPOŚREDNIO do atomu węgla pierścienia aromatycznego. Wzór ogólny <f>R–OH</f>, gdzie R to grupa arylowa. W alkoholach R to grupa alkilowa.'},
+ {id:'fe02',t:'fe',ty:'mc',q:'Który związek jest fenolem?',o:['2-metylobenzenol','fenylometanol','etanol','propano-1,2,3-triol'],c:0},
+ {id:'fe04',t:'fe',ty:'qa',q:'Podaj trzy nazwy najprostszego fenolu.',a:'Benzenol (systematyczna), fenol (zwyczajowa), hydroksybenzen. Wzór <f>C6H5OH</f>.'},
+ {id:'fe05',t:'fe',ty:'qa',q:'Jak numeruje się atomy węgla w pierścieniu fenolu?',a:'Od atomu C, do którego przyłączona jest grupa –OH (lokant 1), dalej tak, by podstawniki miały jak najmniejsze lokanty. Podstawniki wymienia się alfabetycznie, np. 4-etylo-2-metylobenzenol.'},
+ {id:'fe06',t:'fe',ty:'qa',q:'Co oznaczają przedrostki orto-, meta-, para-?',a:'Położenie dwóch podstawników w pierścieniu: orto (o-) = 1,2; meta (m-) = 1,3; para (p-) = 1,4. Np. o-krezol = 2-metylobenzenol.'},
+ {id:'fe07',t:'fe',ty:'mc',q:'p-krezol to:',o:['4-metylobenzenol','2-metylobenzenol','3-metylobenzenol','fenylometanol'],c:0},
+ {id:'fe08',t:'fe',ty:'mc',q:'Hydrochinon to:',o:['benzeno-1,4-diol','benzeno-1,2-diol','benzeno-1,3-diol','benzenol'],c:0,e:'Pirokatechina = 1,2; rezorcyna = 1,3; hydrochinon = 1,4.'},
+ {id:'fe09',t:'fe',ty:'qa',q:'Skąd otrzymuje się fenol?',a:'Ze smoły węglowej (produkt pirolizy węgla kamiennego) albo w dwuetapowej syntezie z chlorobenzenu:<eq>C6H5Cl + 2 NaOH →[H2O, p, T] C6H5ONa + NaCl + H2O</eq><eq>C6H5ONa + CO2 + H2O → C6H5OH + NaHCO3</eq>'},
+ {id:'fe10',t:'fe',ty:'qa',q:'Opisz właściwości fizyczne fenolu.',a:'Bezbarwna substancja stała (kryształy) o charakterystycznym zapachu; pod wpływem powietrza różowieje, a nawet brunatnieje. W zimnej wodzie słabo rozpuszczalny (zawiesina), w gorącej bardzo dobrze (klarowny roztwór). Toksyczny i żrący – trudno gojące się oparzenia, trujące pary.'},
+ {id:'fe11',t:'fe',ty:'mc',q:'Jaki odczyn ma wodny roztwór fenolu?',o:['kwasowy','obojętny','zasadowy','fenol nie tworzy roztworów'],c:0,e:'Fenol dysocjuje – odszczepia kation H<sup>+</sup> z grupy –OH (uniwersalny papierek – czerwony).'},
+ {id:'fe12',t:'fe',ty:'tf',q:'Fenol reaguje z wodorotlenkiem sodu, a etanol nie.',c:true,e:'Fenol ma właściwości słabego kwasu – tworzy sól: fenolan sodu.'},
+ {id:'fe13',t:'fe',ty:'tf',q:'Fenol jest mocniejszym kwasem niż kwas węglowy.',c:false,e:'Słabszym – <f>CO2</f> i woda wypierają fenol z fenolanu sodu (etap II syntezy fenolu).'},
+ {id:'fe15',t:'fe',ty:'qa',q:'Jakie produkty daje nitrowanie fenolu rozcieńczonym, a jakie stężonym <f>HNO3</f>?',a:'Rozcieńczony <f>HNO3</f> (stężony <f>H2SO4</f> jako katalizator) → mieszanina 2-nitrofenolu i 4-nitrofenolu. Stężony <f>HNO3</f> → 2,4,6-trinitrofenol (kwas pikrynowy) – materiał wybuchowy.<g>2-nitrofenol,4-nitrofenol,kwas-pikrynowy</g>'},
+ {id:'fe16',t:'fe',ty:'mc',q:'Kwas pikrynowy to:',o:['2,4,6-trinitrofenol','2-nitrofenol','2,4,6-tribromofenol','kwas karboksylowy z pierścieniem'],c:0},
+ {id:'fe17',t:'fe',ty:'qa',q:'Jak wykryć fenol?',a:'Reakcją z chlorkiem żelaza(III) <f>FeCl3</f> – roztwór barwi się na FIOLETOWO. To reakcja charakterystyczna fenoli (wykrywa nawet śladowe ilości).'},
+ {id:'fe18',t:'fe',ty:'mc',q:'Który związek z <f>FeCl3</f> daje fioletowe zabarwienie?',o:['benzenol (fenol)','etano-1,2-diol','metanol','benzen'],c:0},
+ {id:'fe19',t:'fe',ty:'qa',q:'Podaj zastosowania fenoli.',a:'Fenol – leki (działa grzybobójczo i bakteriobójczo; produkcja aspiryny), fenoplasty (kondensacja z formaldehydem, np. kule bilardowe), detergenty, herbicydy, barwniki. Tymol – syropy na choroby dróg oddechowych, preparaty na roztocza u pszczół. Błękit bromofenolowy – wskaźnik pH. Triklosan – antyseptyk.'},
+ {id:'fe20',t:'fe',ty:'tf',q:'Fenol bardzo dobrze rozpuszcza się w zimnej wodzie.',c:false,e:'W zimnej tworzy zawiesinę; dobrze rozpuszcza się w gorącej.'},
+ {id:'fe21',t:'fe',ty:'tf',q:'Fenole mają charakter aromatyczny – ulegają np. nitrowaniu; alkohole nie.',c:true},
+ {id:'fe22',t:'fe',ty:'tf',q:'Fenole, podobnie jak alkohole, reagują z fluorowcowodorami i ulegają eliminacji wody.',c:false,e:'Według tabeli porównawczej fenole NIE reagują z fluorowcowodorami i NIE ulegają eliminacji wody.'},
+ {id:'fe23',t:'fe',ty:'qa',q:'Napisz równanie dysocjacji fenolu.',a:'<eq>C6H5OH ⇄[H2O] C6H5O^- + H^+</eq>Powstaje anion fenolanowy i kation wodoru.'},
+ {id:'fe24',t:'fe',ty:'mc',q:'Fenolan sodu to sól:',o:['słabego kwasu i mocnej zasady','mocnego kwasu i słabej zasady','mocnego kwasu i mocnej zasady','to nie jest sól'],c:0,e:'Dlatego mocniejszy kwas (HCl, a nawet kwas węglowy) wypiera z niej fenol.'},
+ {id:'fe25',t:'fe',ty:'mc',q:'(z zadań) Co powstaje w reakcji fenolu z wodą bromową?',o:['biały osad 2,4,6-tribromofenolu','bromobenzen','fioletowy roztwór','nic – fenol nie reaguje z bromem'],c:0,e:'<f>C6H5OH + 3 Br2 → C6H2Br3OH + 3 HBr</f>. Etanol z bromem nie reaguje.'},
+ // porównania i obliczenia
+ {id:'mx01',t:'mix',ty:'qa',q:'Podaj trzy sposoby odróżnienia etanolu od fenolu.',a:'1) <f>FeCl3</f> – fenol daje fioletowe zabarwienie, etanol nie. 2) NaOH – zawiesina fenolu roztwarza się (powstaje fenolan sodu), z etanolem nic widocznego. 3) Papierek wskaźnikowy – roztwór fenolu kwasowy, etanolu obojętny. Też: stan skupienia (fenol stały, etanol ciecz) i woda bromowa (biały osad z fenolem).'},
+ {id:'mx02',t:'mix',ty:'mc',q:'Który związek reaguje z wodnym roztworem NaOH?',o:['fenol','etanol','glicerol','metanol'],c:0},
+ {id:'mx03',t:'mix',ty:'mc',q:'Które związki reagują z sodem, wydzielając wodór?',o:['etanol, glicerol i fenol','tylko fenol','tylko etanol i glicerol','żaden z nich'],c:0,e:'Z metalami aktywnymi reagują alkohole mono- i polihydroksylowe oraz fenole (powstają alkoholany / fenolany).'},
+ {id:'mx04',t:'mix',ty:'tf',q:'Wodne roztwory alkoholanów i fenolanów mają odczyn zasadowy.',c:true,e:'Np. etanolan sodu barwi fenoloftaleinę na malinowo.'},
+ {id:'mx05',t:'mix',ty:'mc',q:'Który związek reaguje z chlorowodorem (powstaje chloropochodna)?',o:['etanol','fenol','benzen','żaden z nich'],c:0},
+ {id:'mx06',t:'mix',ty:'qa',q:'Metylofenol i fenylometanol mają ten sam wzór <f>C7H8O</f>. Jak je rozróżnić?',a:'To izomery konstytucyjne. Metylofenol to fenol (substancja stała, –OH przy pierścieniu) – reaguje z NaOH i daje fioletowe zabarwienie z <f>FeCl3</f>. Fenylometanol to alkohol (ciecz) – z NaOH i z <f>FeCl3</f> nie reaguje.<g>o-krezol,fenylometanol</g>'},
+ {id:'mx07',t:'mix',ty:'tf',q:'Alkohole i fenole mają tę samą grupę funkcyjną, a mimo to różne właściwości.',c:true,e:'Obie mają –OH; różni je grupa R (alkilowa vs arylowa).'},
+ {id:'mx08',t:'mix',ty:'qa',q:'Jak szybko uzgodnić równanie spalania całkowitego alkoholu monohydroksylowego?',a:'<f>C_{n}H_{2n+1}OH + 3n/2 O2 → n CO2 + (n+1) H2O</f>. Gdy 3n/2 wychodzi ułamkiem, pomnóż wszystko przez 2, np.:<eq>2 CH3OH + 3 O2 → 2 CO2 + 4 H2O</eq>'},
+ {id:'mx09',t:'mix',ty:'qa',q:'(obliczenia) Oblicz skład procentowy (% masowy) etano-1,2-diolu.',a:'<f>C2H6O2</f>, M = 2·12 + 6·1 + 2·16 = 62 u.<br>%C = 24/62 = 38,7%; %H = 6/62 = 9,7%; %O = 32/62 = 51,6%.'},
+ {id:'mx10',t:'mix',ty:'qa',q:'(obliczenia) Ile gramów fenolu przereaguje całkowicie z 200 cm³ 2-molowego roztworu NaOH?',a:'n(NaOH) = 0,2 dm³ · 2 mol/dm³ = 0,4 mol. <f>C6H5OH + NaOH → C6H5ONa + H2O</f> (1 : 1), więc n(fenolu) = 0,4 mol; M = 94 g/mol → m = 37,6 g.'},
+ {id:'mx11',t:'mix',ty:'qa',q:'(obliczenia) Ile moli glukozy uległo fermentacji, jeśli powstało 23 g etanolu?',a:'n(etanolu) = 23 g : 46 g/mol = 0,5 mol. Z równania <f>C6H12O6 → 2 C2H5OH + 2 CO2</f> glukozy jest 2 razy mniej → 0,25 mola.'},
+ {id:'mx12',t:'mix',ty:'qa',q:'(obliczenia) Jaką objętość metanolu (d = 0,792 g/cm³) zużyto, jeśli w reakcji z sodem wydzieliło się 5,6 dm³ wodoru (warunki normalne)?',a:'<f>2 CH3OH + 2 Na → 2 CH3ONa + H2</f>. n(H<sub>2</sub>) = 5,6 : 22,4 = 0,25 mol → n(CH<sub>3</sub>OH) = 0,5 mol → m = 0,5 · 32 = 16 g → V = 16 : 0,792 ≈ 20,2 cm³.'},
+ {id:'mx13',t:'mix',ty:'mc',q:'Czym odróżnisz glicerol od etanolu?',o:['świeżo strąconym <f>Cu(OH)2</f>','<f>FeCl3</f>','uniwersalnym papierkiem wskaźnikowym','sodem'],c:0,e:'Papierek: oba obojętne. Sód: oba reagują. <f>FeCl3</f>: żaden nie daje fioletu.'},
+ {id:'mx14',t:'mix',ty:'mc',q:'Uszereguj według rosnącej temperatury wrzenia: etanol, etano-1,2-diol, chloroetan.',o:['chloroetan &lt; etanol &lt; etano-1,2-diol','etanol &lt; chloroetan &lt; etano-1,2-diol','etano-1,2-diol &lt; etanol &lt; chloroetan','chloroetan &lt; etano-1,2-diol &lt; etanol'],c:0,e:'Chloroetan 12,3 °C (brak wiązań wodorowych), etanol 78 °C, etano-1,2-diol 197 °C (dwie grupy –OH).'},
+ {id:'mx15',t:'mix',ty:'tf',q:'W cząsteczce fenolu oprócz wiązań σ występują zdelokalizowane wiązania typu π.',c:true,e:'Pochodzą z pierścienia benzenowego.'},
+ {id:'mx16',t:'mix',ty:'qa',q:'(obliczenia) Jaka masa glukozy uległa fermentacji, jeśli powstało 100 cm³ etanolu (d = 0,7851 g/cm³)?',a:'m(etanolu) = 100 · 0,7851 = 78,51 g → n = 78,51 : 46 ≈ 1,707 mol. Glukozy 2 razy mniej: ≈ 0,853 mol → m = 0,853 · 180 ≈ 153,6 g.'}
+];
+
+/* Doświadczenia */
+const X = [
+ {id:'e13',t:'am',nr:'Doświadczenie 13.',n:'Fermentacja alkoholowa',odcz:'glukoza, drożdże spożywcze, ciepła woda destylowana, woda wapienna',ins:'Do kolby z roztworem glukozy dodaj drożdże, zamknij korkiem z rurką odprowadzającą, a jej koniec zanurz w wodzie wapiennej.',obs:'Powstają pęcherzyki gazu, który powoduje mętnienie wody wapiennej.',wn:'Wydziela się tlenek węgla(IV) – zachodzi fermentacja alkoholowa (katalizuje ją enzym zymaza z drożdży).',eq:['C6H12O6 →[drożdże] 2 CH3CH2OH + 2 CO2']},
+ {id:'e14',t:'am',nr:'Doświadczenie 14.',n:'Badanie właściwości etanolu',odcz:'etanol, woda; uniwersalny papierek wskaźnikowy, łuczywo',ins:'Oceń wygląd i zapach etanolu, zbliż zapalone łuczywo. Do probówki z wodą ostrożnie po ściance wlej tyle samo etanolu, zaznacz poziom, wymieszaj i zaznacz ponownie. Zbadaj odczyn papierkiem.',obs:'Bezbarwna ciecz o charakterystycznym zapachu, zapala się. Najpierw dwie warstwy, po wymieszaniu jedna, a poziom cieczy jest niższy. Papierek nie zmienia barwy.',wn:'Etanol jest łatwopalny, ma mniejszą gęstość od wody (górna warstwa) i miesza się z nią (mieszanina jednorodna). Zachodzi kontrakcja objętości. Odczyn obojętny – etanol nie dysocjuje.'},
+ {id:'e15',t:'am',nr:'Doświadczenie 15.',n:'Reakcja etanolu z sodem',odcz:'etanol, sód, roztwór fenoloftaleiny; łuczywo',ins:'Mały, osuszony kawałek sodu wrzuć do zlewki z etanolem i fenoloftaleiną. Zbliż zapalone łuczywo do wylotu zlewki.',obs:'Wydziela się bezbarwny gaz, który spala się z charakterystycznym dźwiękiem („szczeknięcie”). Roztwór barwi się na malinowo.',wn:'Etanol reaguje z sodem. Gaz to wodór, drugi produkt to etanolan sodu (alkoholan) – odczyn zasadowy.',eq:['2 CH3CH2OH + 2 Na → 2 CH3CH2ONa + H2']},
+ {id:'e16',t:'am',nr:'Doświadczenie 16.',n:'Reakcja etanolu z chlorowodorem',odcz:'etanol, chlorek sodu, stężony roztwór H2SO4',ins:'Do NaCl dodaj stężony H2SO4 i etanol, ogrzewaj w probówce z rurką odprowadzającą, zbliż zapalone łuczywo do wylotu.',obs:'Wydziela się gaz, który łatwo się spala.',wn:'NaCl z H2SO4 daje chlorowodór, który reaguje z etanolem – powstaje łatwopalny chloroetan.',eq:['2 NaCl + H2SO4 → Na2SO4 + 2 HCl','CH3CH2OH + HCl → CH3CH2Cl + H2O']},
+ {id:'e17',t:'ap',nr:'Doświadczenie 17.',n:'Badanie właściwości glicerolu',odcz:'glicerol, woda destylowana; uniwersalny papierek wskaźnikowy, łuczywo',ins:'Oceń wygląd i zapach glicerolu, dodaj tyle samo wody, wstrząśnij, zbadaj odczyn. Zbliż zapalone łuczywo do glicerolu w parownicy.',obs:'Bezbarwna, syropowata, bezwonna ciecz. Najpierw dwie warstwy, po wymieszaniu mieszanina jednorodna. Papierek nie zmienia barwy. Glicerol spala się kopcącym płomieniem.',wn:'Glicerol ma większą gęstość od wody (dolna warstwa) i rozpuszcza się w niej (obie substancje są polarne). Odczyn obojętny. Podczas spalania powstaje sadza.',eq:['2 C3H5(OH)3 + 7 O2 → 6 CO2 + 8 H2O','2 C3H5(OH)3 + O2 → 6 C + 8 H2O']},
+ {id:'e18',t:'ap',nr:'Doświadczenie 18.',n:'Reakcja glicerolu z sodem',odcz:'glicerol, sód, woda, roztwór fenoloftaleiny',ins:'Kawałek sodu wrzuć do glicerolu, ostrożnie dotknij dna probówki. Po reakcji odparuj kilka kropli na szkiełku, osad rozpuść w wodzie i dodaj fenoloftaleinę.',obs:'Reakcja gwałtowna, probówka się nagrzewa, wydziela się bezbarwny gaz. Osad rozpuszcza się w wodzie, a fenoloftaleina barwi roztwór na malinowo.',wn:'Reakcja silnie egzotermiczna (możliwy samozapłon). Powstaje wodór i glicerolan sodu – jego roztwór ma odczyn zasadowy.',eq:['2 C3H5(OH)3 + 6 Na → 2 C3H5(ONa)3 + 3 H2']},
+ {id:'e19',t:'ap',nr:'Doświadczenie 19.',n:'Odróżnianie alkoholi poli- od monohydroksylowych',odcz:'roztwór CuSO4, roztwór NaOH, etanol, glicerol',ins:'Do dwóch probówek z CuSO4 dodaj NaOH (bez nadmiaru). Do 1. dodaj etanol, do 2. glicerol i wstrząśnij.',obs:'Po dodaniu NaOH strąca się niebieski, galaretowaty osad. Z etanolem – brak zmian. Z glicerolem osad się roztwarza i powstaje klarowny, szafirowy roztwór.',wn:'Etanol (alkohol monohydroksylowy) nie reaguje z Cu(OH)2. Glicerol (polihydroksylowy, grupy –OH przy sąsiednich C) reaguje – powstaje związek o szafirowej barwie.',eq:['CuSO4 + 2 NaOH → Cu(OH)2 + Na2SO4']},
+ {id:'e20',t:'fe',nr:'Doświadczenie 20.',n:'Reakcja fenolu z wodorotlenkiem sodu',odcz:'fenol, woda destylowana, stężony NaOH z fenoloftaleiną, kwas chlorowodorowy',ins:'Do zawiesiny fenolu w wodzie wkraplaj NaOH z fenoloftaleiną, aż roztwór stanie się klarowny. Potem dodawaj kwas chlorowodorowy.',obs:'Zawiesina zmienia się w klarowny roztwór. Po dodaniu HCl roztwór odbarwia się i mętnieje.',wn:'Fenol reaguje z NaOH – powstaje rozpuszczalny fenolan sodu (sól słabego kwasu i mocnej zasady). Mocniejszy kwas (HCl) wypiera fenol, który wytrąca się jako zmętnienie.',eq:['C6H5OH + NaOH → C6H5ONa + H2O','C6H5ONa + HCl → C6H5OH + NaCl']},
+ {id:'e21',t:'fe',nr:'Doświadczenie 21.',n:'Wykrywanie fenolu – reakcja z FeCl3',odcz:'wodny roztwór fenolu, roztwór chlorku żelaza(III)',ins:'Do roztworu fenolu dodaj wkraplaczem roztwór FeCl3.',obs:'Roztwór przyjmuje barwę fioletową.',wn:'Fenol reaguje z jonami żelaza(III). To reakcja charakterystyczna fenoli – wykrywa nawet śladowe ilości.'},
+ {id:'e22',t:'fe',nr:'Z tekstu lekcji',n:'Fenol w zimnej i gorącej wodzie',odcz:'fenol, woda, uniwersalny papierek wskaźnikowy',ins:'Dodaj fenol do zimnej wody, potem ogrzej. Zbadaj odczyn papierkiem.',obs:'W zimnej wodzie powstaje zawiesina, w gorącej klarowny roztwór. Papierek barwi się na czerwono.',wn:'Fenol słabo rozpuszcza się w zimnej, a dobrze w gorącej wodzie. Ulega dysocjacji – roztwór ma odczyn kwasowy.',eq:['C6H5OH ⇄[H2O] C6H5O^- + H^+']}
+];
+
+/* Reakcje: q – lewa strona (zadanie), a – całe równanie */
+const R = [
+ {id:'r01',t:'fl',l:'Substytucja: metan + chlor',q:'CH4 + Cl2 →[światło]',a:'CH4 + Cl2 →[światło] CH3Cl + HCl',nm:'metan + chlor → chlorometan + chlorowodór',tag:'substytucja'},
+ {id:'r02',t:'fl',l:'Substytucja: benzen + brom',q:'C6H6 + Br2 →[FeBr3]',a:'C6H6 + Br2 →[FeBr3] C6H5Br + HBr',nm:'benzen + brom → bromobenzen + bromowodór',tag:'substytucja'},
+ {id:'r03',t:'fl',l:'Addycja chloru do etynu',q:'CH≡CH + Cl2 →',a:'CH≡CH + Cl2 → CHCl=CHCl',nm:'etyn + chlor → 1,2-dichloroeten',tag:'addycja'},
+ {id:'r04',t:'fl',l:'Addycja bromowodoru do etynu',q:'CH≡CH + HBr →',a:'CH≡CH + HBr → CH2=CHBr',nm:'etyn + bromowodór → bromoeten',tag:'addycja'},
+ {id:'r05',t:'fl',l:'Polimeryzacja chlorku winylu',q:'n CH2=CHCl →',a:'n CH2=CHCl → [–CH2–CHCl–]_{n}',nm:'chloroeten (chlorek winylu) → poli(chlorek winylu), PVC',tag:'polimeryzacja'},
+ {id:'r06',t:'fl',l:'Substytucja: chloroetan + NaOH',q:'CH3CH2Cl + NaOH →[H2O]',a:'CH3CH2Cl + NaOH →[H2O] CH3CH2OH + NaCl',nm:'chloroetan + wodorotlenek sodu → etanol + chlorek sodu',tag:'substytucja'},
+ {id:'r07',t:'am',l:'Otrzymywanie metanolu',q:'CO + H2 →[kat.]',a:'CO + 2 H2 →[kat.] CH3OH',nm:'tlenek węgla(II) + wodór → metanol'},
+ {id:'r08',t:'am',l:'Fermentacja alkoholowa',q:'C6H12O6 →[drożdże]',a:'C6H12O6 →[drożdże] 2 CH3CH2OH + 2 CO2',nm:'glukoza → etanol + tlenek węgla(IV)'},
+ {id:'r09',t:'am',l:'Addycja wody do etenu',q:'CH2=CH2 + H2O →[H2SO4]',a:'CH2=CH2 + H2O →[H2SO4] CH3CH2OH',nm:'eten + woda → etanol',tag:'addycja'},
+ {id:'r10',t:'am',l:'Etanol + sód',q:'CH3CH2OH + Na →',a:'2 CH3CH2OH + 2 Na → 2 CH3CH2ONa + H2',nm:'etanol + sód → etanolan sodu + wodór'},
+ {id:'r11',t:'am',l:'Etanol + chlorowodór',q:'CH3CH2OH + HCl →',a:'CH3CH2OH + HCl → CH3CH2Cl + H2O',nm:'etanol + chlorowodór → chloroetan + woda'},
+ {id:'r12',t:'am',l:'Dehydratacja etanolu',q:'CH3CH2OH →[Al2O3, T]',a:'CH3CH2OH →[Al2O3, T] CH2=CH2 + H2O',nm:'etanol → eten + woda',tag:'eliminacja'},
+ {id:'r13',t:'am',l:'Dehydratacja butan-2-olu',q:'CH3–CH(OH)–CH2–CH3 →[H2SO4, T]',a:'CH3–CH(OH)–CH2–CH3 →[H2SO4, T] CH3–CH=CH–CH3 + H2O',nm:'butan-2-ol → but-2-en + woda',tag:'eliminacja'},
+ {id:'r14',t:'am',l:'Spalanie całkowite etanolu',q:'CH3CH2OH + O2 → CO2 + H2O',a:'CH3CH2OH + 3 O2 → 2 CO2 + 3 H2O',nm:'etanol + tlen → tlenek węgla(IV) + woda'},
+ {id:'r15',t:'am',l:'Spalanie niecałkowite etanolu (do CO)',q:'CH3CH2OH + O2 → CO + H2O',a:'CH3CH2OH + 2 O2 → 2 CO + 3 H2O',nm:'etanol + tlen → tlenek węgla(II) + woda'},
+ {id:'r16',t:'am',l:'Spalanie niecałkowite etanolu (do sadzy)',q:'CH3CH2OH + O2 → C + H2O',a:'CH3CH2OH + O2 → 2 C + 3 H2O',nm:'etanol + tlen → węgiel + woda'},
+ {id:'r17',t:'am',l:'Metanol + sód',q:'CH3OH + Na →',a:'2 CH3OH + 2 Na → 2 CH3ONa + H2',nm:'metanol + sód → metanolan sodu + wodór'},
+ {id:'r18',t:'ap',l:'Glicerol + sód',q:'C3H5(OH)3 + Na →',a:'2 C3H5(OH)3 + 6 Na → 2 C3H5(ONa)3 + 3 H2',nm:'glicerol + sód → glicerolan sodu + wodór'},
+ {id:'r19',t:'ap',l:'Etano-1,2-diol + sód',q:'C2H4(OH)2 + Na →',a:'C2H4(OH)2 + 2 Na → C2H4(ONa)2 + H2',nm:'etano-1,2-diol + sód → etano-1,2-diolan sodu + wodór'},
+ {id:'r20',t:'ap',l:'Spalanie całkowite glicerolu',q:'C3H5(OH)3 + O2 → CO2 + H2O',a:'2 C3H5(OH)3 + 7 O2 → 6 CO2 + 8 H2O',nm:'glicerol + tlen → tlenek węgla(IV) + woda'},
+ {id:'r21',t:'ap',l:'Spalanie całkowite etano-1,2-diolu',q:'C2H4(OH)2 + O2 → CO2 + H2O',a:'2 C2H4(OH)2 + 5 O2 → 4 CO2 + 6 H2O',nm:'glikol etylenowy + tlen → tlenek węgla(IV) + woda'},
+ {id:'r22',t:'ap',l:'Otrzymywanie etano-1,2-diolu',q:'CH2Br–CH2Br + NaOH →[H2O]',a:'CH2Br–CH2Br + 2 NaOH →[H2O] CH2OH–CH2OH + 2 NaBr',nm:'1,2-dibromoetan + wodorotlenek sodu → etano-1,2-diol + bromek sodu',tag:'substytucja'},
+ {id:'r23',t:'fe',l:'Fenol z chlorobenzenu – etap I',q:'C6H5Cl + NaOH →[H2O, p, T]',a:'C6H5Cl + 2 NaOH →[H2O, p, T] C6H5ONa + NaCl + H2O',nm:'chlorobenzen + wodorotlenek sodu → fenolan sodu + chlorek sodu + woda'},
+ {id:'r24',t:'fe',l:'Fenol z chlorobenzenu – etap II',q:'C6H5ONa + CO2 + H2O →',a:'C6H5ONa + CO2 + H2O → C6H5OH + NaHCO3',nm:'fenolan sodu + tlenek węgla(IV) + woda → fenol + wodorowęglan sodu'},
+ {id:'r25',t:'fe',l:'Dysocjacja fenolu',q:'C6H5OH ⇄[H2O]',a:'C6H5OH ⇄[H2O] C6H5O^- + H^+',nm:'fenol ⇄ anion fenolanowy + kation wodoru'},
+ {id:'r26',t:'fe',l:'Fenol + NaOH',q:'C6H5OH + NaOH →',a:'C6H5OH + NaOH → C6H5ONa + H2O',nm:'fenol + wodorotlenek sodu → fenolan sodu + woda'},
+ {id:'r27',t:'fe',l:'Fenolan sodu + HCl',q:'C6H5ONa + HCl →',a:'C6H5ONa + HCl → C6H5OH + NaCl',nm:'fenolan sodu + kwas chlorowodorowy → fenol + chlorek sodu'},
+ {id:'r28',t:'fe',l:'Fenol + sód',q:'C6H5OH + Na →',a:'2 C6H5OH + 2 Na → 2 C6H5ONa + H2',nm:'fenol + sód → fenolan sodu + wodór'},
+ {id:'r29',t:'fe',l:'Nitrowanie fenolu stężonym HNO3',q:'C6H5OH + HNO3 →[H2SO4]',a:'C6H5OH + 3 HNO3 →[H2SO4] C6H2(NO2)3OH + 3 H2O',nm:'fenol + kwas azotowy(V) → 2,4,6-trinitrofenol (kwas pikrynowy) + woda'},
+ {id:'r30',t:'fe',l:'Nitrowanie fenolu rozcieńczonym HNO3',q:'C6H5OH + HNO3(rozc.) →[H2SO4]',a:'C6H5OH + HNO3 →[H2SO4] C6H4(NO2)OH + H2O',nm:'powstaje mieszanina 2-nitrofenolu i 4-nitrofenolu'},
+ {id:'r31',t:'fe',l:'(z zadań) Fenol + woda bromowa',q:'C6H5OH + Br2 →',a:'C6H5OH + 3 Br2 → C6H2Br3OH + 3 HBr',nm:'fenol + brom → 2,4,6-tribromofenol (biały osad) + bromowodór'}
+];
+
+/* Lekcje */
+const L = [
+ {id:'l1',t:'mix',title:'Zanim zaczniesz',sub:'pochodne, wzory, nazwy',pages:'s. 95–97',blocks:[
+  {p:'Wszystkie trzy działy na sprawdzian to <b>jednofunkcyjne pochodne węglowodorów</b>. Każda ich cząsteczka składa się z dwóch części: <mark>grupy węglowodorowej R</mark> i <mark>grupy funkcyjnej</mark>.'},
+  {note:'Grupa funkcyjna – atom lub grupa atomów, która nadaje związkowi organicznemu charakterystyczne właściwości.'},
+  {p:'Grupa R może być <b>alkilowa</b> (pochodzi od alkanu: metyl <f>CH3–</f>, etyl <f>CH3CH2–</f>, propyl <f>CH3CH2CH2–</f>) albo <b>arylowa</b>, czyli aromatyczna (fenyl <f>C6H5–</f>).'},
+  {p:'<b>Jednofunkcyjne</b> – grupy funkcyjne jednego rodzaju (może ich być kilka, np. trzy –OH w glicerolu). <b>Wielofunkcyjne</b> – różne grupy w jednej cząsteczce.'},
+  {tbl:{h:['Grupa związków','Grupa funkcyjna','Wzór ogólny','Przykład'],r:[
+   ['Fluorowcopochodne','–X (atom F, Cl, Br lub I)','<f>R–X</f>','chlorometan <f>CH3Cl</f>'],
+   ['Alkohole','–OH (hydroksylowa) przy C grupy alkilowej','<f>R–OH</f>, R = alkil','etanol <f>CH3CH2OH</f>'],
+   ['Fenole','–OH bezpośrednio przy pierścieniu aromatycznym','<f>R–OH</f>, R = aryl','benzenol <f>C6H5OH</f>']]}},
+  {h:'Rodzaje wzorów'},
+  {p:'Na sprawdzianie trzeba przechodzić od nazwy do wzoru i z powrotem. Najczęściej wymagany jest <b>wzór półstrukturalny</b>. Przykład – butan-2-ol:'},
+  {tbl:{h:['Rodzaj wzoru','Butan-2-ol'],r:[['sumaryczny','<f>C4H9OH</f> (lub <f>C4H10O</f>)'],['grupowy','<f>CH3CH(OH)CH2CH3</f>'],['strukturalny','widać WSZYSTKIE wiązania i atomy (pierwszy wzór niżej)'],['półstrukturalny','widać wiązania między atomami węgla i grupami, atomy H są zebrane przy węglach (drugi wzór niżej)']]}},
+  {s:{a:['H','C','C','C','C','H'],u:{1:'H',2:'H',3:'H',4:'H'},d:{1:'H',2:'OH',3:'H',4:'H'}},cap:'wzór strukturalny'},
+  {g:['butan-2-ol']},
+  {h:'Nazewnictwo w trzech krokach'},
+  {steps:['Znajdź najdłuższy łańcuch węglowy z grupą funkcyjną – to rdzeń nazwy: 1 C met-, 2 et-, 3 prop-, 4 but-, 5 pent-, 6 heks-, 7 hept-, 8 okt-, 9 non-, 10 dek-.','Ponumeruj atomy C tak, żeby grupa funkcyjna (a potem podstawniki) miała jak najmniejszy <b>lokant</b> – liczbę mówiącą, przy którym atomie C coś jest.','Takie same podstawniki zbierz przedrostkami di-, tri-, tetra-. Różne wymień alfabetycznie.']},
+  {note:'Lekcje 2–5 to po kolei rozdziały 7–10 podręcznika „To jest chemia 2”. Lekcja 6 zbiera to, o co najczęściej pytają sprawdziany. Po każdej lekcji kliknij „Przerobione” i przejdź do powtórek z tego działu.'},
+  {p:'Sekcje oznaczone <b>„mniej ważne”</b> są zwinięte: zastosowania, ciekawostki, polimery, nitrowanie. Na sprawdzianie dają najwyżej pojedyncze punkty, więc zajrzyj do nich, jeśli zostanie Ci czas. W powtórkach domyślnie są tylko karty ważne.'}
+ ],quiz:['mx07','am04','fe02']},
+ {id:'l2',t:'fl',title:'Fluorowcopochodne węglowodorów',sub:'rozdział 7',pages:'s. 96–104',blocks:[
+  {p:'Fluorowcopochodne to jednofunkcyjne pochodne węglowodorów, w których cząsteczkach są atomy <b>fluorowców</b>: fluoru, chloru, bromu lub jodu.'},
+  {note:'Wzór ogólny monofluorowcopochodnych: <f>R–X</f>. R – grupa alkilowa lub arylowa, X – atom fluorowca (F, Cl, Br, I), czyli grupa funkcyjna.'},
+  {p:'Jeden atom fluorowca – <b>mono</b>fluorowcopochodna; dwa, trzy, cztery – <b>di-, tri-, tetra</b>fluorowcopochodne. Chloropochodne metanu:'},
+  {g:['chlorometan','dichlorometan','trichlorometan','tetrachlorometan']},
+  {p:'Wiązania są kowalencyjne, pojedyncze typu σ (sigma). Węgiel tworzy 4 wiązania, a wodór i fluorowiec – po jednym.'},
+  {h:'Nazewnictwo'},
+  {steps:['Nazwa fluorowca + łącznik „-o-” + nazwa węglowodoru: chlor<b>o</b>metan, brom<b>o</b>metan, jod<b>o</b>metan.','Na początku lokant atomu C z fluorowcem: <b>1-</b>bromopropan, <b>2-</b>chloropropan. W pochodnych metanu i etanu lokant się pomija: chloroetan.','Kilka takich samych fluorowców – di-, tri-, tetra-: dichlorometan, 1,2-dibromoetan.','Różne podstawniki – alfabetycznie: 1-<b>c</b>hloro-3-<b>j</b>odopropan, 2-<b>b</b>romo-3-<b>c</b>hlorobutan.']},
+  {g:['1-bromopropan','2-chloropropan','1-chloro-3-jodopropan','1-chloropropen','2-bromo-3-chlorobutan']},
+  {h:'Otrzymywanie'},
+  {p:'<b>Substytucja</b> (podstawienie) – w węglowodorach nasyconych lub aromatycznych atom H zastępuje się fluorowcem:'},
+  {rx:'r01'},{rx:'r02'},
+  {p:'<b>Addycja</b> (przyłączenie) fluorowca albo fluorowcowodoru do węglowodorów nienasyconych:'},
+  {rx:'r03'},{rx:'r04'},
+  {note:'Nasycone i aromatyczne → substytucja. Nienasycone (wiązanie podwójne lub potrójne) → addycja.'},
+  {h:'Właściwości'},
+  {ul:['Gazami są tylko niektóre, np. chlorometan i chloroetan. Większość to <b>ciecze nierozpuszczalne w wodzie</b>.','Wszystkie są dobrymi rozpuszczalnikami, np. tłuszczów.','Im więcej atomów fluorowca w cząsteczce, tym <b>mniejsza palność</b>.','Temperatura wrzenia rośnie z masą fluorowca: <f>CH3Cl &lt; CH3Br &lt; CH3I</f>, a także z długością łańcucha.']},
+  {warn:'Nie mieszaj środków czystości. Wybielacz (NaClO) z płynem zawierającym etanol daje m.in. chloroform (trichlorometan), który może spowodować utratę przytomności.'},
+  {h:'Reakcje fluorowcopochodnych'},
+  {ul:['<b>Eliminacja</b> – powstają produkty z wiązaniami wielokrotnymi (np. alkeny).','<b>Substytucja</b> – w zależności od odczynnika powstają różne pochodne, np. z NaOH – alkohol.','<b>Polimeryzacja</b> – możliwa, gdy cząsteczka ma wiązanie wielokrotne (np. chlorek winylu).']},
+  {rx:'r06'},{rx:'r05'},
+  {g:['chloroeten','pvc','tetrafluoroeten','ptfe']},
+  {warn:'Chlorek winylu (chloroeten) jest związkiem rakotwórczym.'},
+  {lo:'PVC, teflon i tworzywa sztuczne',blocks:[
+  {ul:['<b>PVC</b>, poli(chlorek winylu) – tworzywo m.in. kart płatniczych. Odporny na kwasy i tłuszcze, nieodporny na zasady i rozpuszczalniki organiczne, niepalny (atomy Cl), mięknie w 130–150 °C. Ogrzany powyżej 130 °C wydziela toksyczny chlorowodór.','<b>Teflon</b> (PTFE) – polimer tetrafluoroetenu; dzięki atomom F niepalny, pracuje do 250 °C; powłoki patelni.','<b>Polimery syntetyczne</b> nie występują w przyrodzie – otrzymuje się je z małych cząsteczek. Są głównym składnikiem tworzyw sztucznych. Polimery naturalne też istnieją, np. nić pajęcza.','<b>Tworzywa sztuczne</b> (plastiki) = polimery + dodatki: barwniki (pigmenty), zmiękczacze (plastyfikatory), wypełniacze (np. sadza, kreda).']},
+  {tbl:{h:['','Termoplasty','Duroplasty'],r:[['Po ogrzaniu','miękną i topią się, po ochłodzeniu twardnieją','raz ukształtowane nie topią się ponownie (rozkładają się)'],['Przetwarzanie','wielokrotne','jednorazowe'],['Budowa','łańcuchy polimeru niepołączone','łańcuchy połączone ze sobą'],['Przykłady','PE, PP, PS, PVC, PET, PMMA, PTFE, PC, PA','poliuretany (PU, pianki PUR), silikony, żywice poliestrowe']]}}]},
+  {lo:'Freony',blocks:[
+  {p:'Pochodne metanu i etanu z atomami fluoru i chloru. Freon R-12 (dichlorodifluorometan <f>CCl2F2</f>) był chłodziwem w lodówkach i gazem nośnym w aerozolach. Freony niszczą warstwę ozonową – zastąpiono je m.in. izobutanem.'},
+  {g:['freon-12']}]},
+  {lo:'Zastosowania',blocks:[
+  {tbl:{h:['Związek','Zastosowanie'],r:[['chlorometan','półprodukt do produkcji silikonów (najwięcej zastosowań)'],['chloroetan','łagodne znieczulenie miejscowe (t. wrz. 12,3 °C)'],['tribromometan','leczenie astmy – wstrzyknięcie łagodzi nagły atak'],['heksachloroetan','granaty dymne'],['1,4-dichlorobenzen','ochrona upraw przed pleśnią i szkodnikami'],['teflon (PTFE)','powłoki patelni i garnków, elementy konstrukcyjne']]}}]}
+ ],quiz:['fl05','fl08','fl11','fl16']},
+ {id:'l3',t:'am',title:'Alkohole monohydroksylowe',sub:'rozdział 8',pages:'s. 105–122',blocks:[
+  {p:'Alkohole to jednofunkcyjne pochodne węglowodorów z <b>grupą hydroksylową –OH</b> połączoną z grupą alkilową.'},
+  {note:'Wzór ogólny: <f>R–OH</f>. Nasycone alkohole monohydroksylowe: <f>C_{n}H_{2n+1}OH</f>, n ≥ 1.'},
+  {p:'Gdy –OH jest przyłączona bezpośrednio do pierścienia aromatycznego, to już nie alkohol, tylko <b>fenol</b>. Wiązania w alkoholach: kowalencyjne pojedyncze σ; tlen tworzy 2 wiązania (z C i z H).'},
+  {h:'Podział alkoholi'},
+  {ul:['Według liczby grup –OH: <b>monohydroksylowe</b> (jedna) i <b>polihydroksylowe</b> (co najmniej dwie, np. glicerol).','Według <b>rzędowości</b> atomu C, przy którym jest –OH: I-, II- i III-rzędowe.']},
+  {g:['butan-1-ol','butan-2-ol','2-metylopropan-2-ol'],deg:1},
+  {note:'Nie ma alkoholi IV-rzędowych – węgiel musiałby utworzyć aż 5 wiązań.'},
+  {p:'Istnieją też <b>alkohole aromatyczne</b> – grupa –OH jest w łańcuchu bocznym połączonym z pierścieniem, np. fenylometanol (alkohol benzylowy). To nadal alkohol, nie fenol.'},
+  {g:['fenylometanol']},
+  {h:'Nazewnictwo'},
+  {steps:['Do nazwy węglowodoru dodaj końcówkę <b>-ol</b>: metan → metan<b>ol</b>, etan → etan<b>ol</b>.','Od 3 atomów C podaj lokant –OH przed końcówką, oddzielony kreskami: propan-<b>1</b>-ol, propan-<b>2</b>-ol.','Łańcuch rozgałęziony: najdłuższy łańcuch, numeracja tak, by C z –OH miał najmniejszy lokant (–OH jest nadrzędna), podstawniki z lokantami na początku: 2-metylopropan-2-ol.']},
+  {g:['metanol','etanol','propan-1-ol','propan-2-ol']},
+  {p:'<b>Nazwy zwyczajowe</b>: „alkohol” + nazwa grupy alkilowej z końcówką „-owy”.'},
+  {tbl:{h:['Wzór','Nazwa systematyczna','Grupa alkilowa','Nazwa zwyczajowa'],r:[['<f>CH3OH</f>','metanol','metyl','alkohol metylowy'],['<f>CH3CH2OH</f>','etanol','etyl','alkohol etylowy'],['<f>CH3CH2CH2OH</f>','propan-1-ol','propyl','alkohol propylowy'],['<f>CH3CH2CH2CH2OH</f>','butan-1-ol','butyl','alkohol butylowy']]}},
+  {h:'Krok po kroku: nazwa ze wzoru'},
+  {s:{a:['CH3','CH','CH','CH3'],u:{1:'OH',2:'CH3'}},cap:'Jak nazwać ten alkohol?'},
+  {steps:['Najdłuższy łańcuch ma 4 atomy C → butan.','Numeruj od strony bliższej –OH: grupa –OH jest przy C2.','Przy C3 jest podstawnik metylowy.','Nazwa: <b>3-metylobutan-2-ol</b>.']},
+  {h:'Szereg homologiczny'},
+  {p:'Każdy kolejny alkohol ma o jedną grupę <f>–CH2–</f> więcej. Pierwszy jest <b>metanol</b>.'},
+  {tbl:{h:['n','Nazwa','Wzór sumaryczny','Wzór półstrukturalny'],r:[['1','metanol','<f>CH4O</f>','<f>CH3–OH</f>'],['2','etanol','<f>C2H6O</f>','<f>CH3–CH2–OH</f>'],['3','propan-1-ol','<f>C3H8O</f>','<f>CH3–CH2–CH2–OH</f>'],['4','butan-1-ol','<f>C4H10O</f>','<f>CH3–(CH2)2–CH2–OH</f>'],['5','pentan-1-ol','<f>C5H12O</f>','<f>CH3–(CH2)3–CH2–OH</f>'],['10','dekan-1-ol','<f>C10H22O</f>','<f>CH3–(CH2)8–CH2–OH</f>']]}},
+  {p:'Wzory z nazwy, np. butan-2-ol: n = 4, więc <f>C4H9OH</f>; „-2-ol” oznacza –OH przy drugim atomie C. Wzór grupowy: <f>CH3CH(OH)CH2CH3</f>.'},
+  {h:'Izomeria'},
+  {p:'Alkohole tworzą izomery <b>szkieletowe</b> (inny łańcuch, np. butan-1-ol i 2-metylopropan-1-ol) i <b>położenia grupy funkcyjnej</b> (np. propan-1-ol i propan-2-ol). Wszystkie izomery <f>C4H9OH</f> to częste zadanie na sprawdzianach:'},
+  {g:['butan-1-ol','butan-2-ol','2-metylopropan-1-ol','2-metylopropan-2-ol'],deg:1},
+  {h:'Właściwości fizyczne'},
+  {ul:['Wraz z liczbą atomów C rosną temperatury topnienia i wrzenia, a maleje lotność. Pierwszych 11 alkoholi to ciecze, od dodekan-1-olu – ciała stałe.','Alkohole wrzą wyżej niż alkany o podobnej masie, bo między grupami –OH tworzą się <b>wiązania wodorowe</b> (asocjacja cząsteczek).','Im bardziej rozgałęziona cząsteczka, tym <b>niższa</b> temperatura wrzenia.','Grupa –OH jest polarna – <b>hydrofilowa</b>; łańcuch węglowodorowy – <b>hydrofobowy</b>. Im dłuższy łańcuch, tym gorsza rozpuszczalność w wodzie. Metanol, etanol i propan-1-ol rozpuszczają się bardzo dobrze.','Pierwsze alkohole są bezbarwne i mają gęstość mniejszą od wody.']},
+  {tbl:{h:['Izomer <f>C4H9OH</f>','Temperatura wrzenia'],r:[['butan-1-ol','118 °C'],['2-metylopropan-1-ol','108 °C'],['butan-2-ol','100 °C'],['2-metylopropan-2-ol','82 °C']]}},
+  {h:'Otrzymywanie'},
+  {rx:'r07'},
+  {warn:'Metanol jest silną trucizną!'},
+  {rx:'r08'},{x:'e13'},
+  {p:'Etanol powstaje też w addycji wody do etenu (katalizator: <f>H2SO4</f> lub <f>H3PO4</f>) oraz w substytucji chloroetanu:'},
+  {rx:'r09'},{rx:'r06'},
+  {h:'Właściwości etanolu'},
+  {x:'e14'},
+  {p:'Spalanie etanolu przy pełnym i ograniczonym dostępie tlenu:'},
+  {rx:'r14'},{rx:'r15'},{rx:'r16'},
+  {h:'Reakcje alkoholi'},
+  {x:'e15'},{x:'e16'},
+  {p:'<b>Dehydratacja</b> (eliminacja wody): alkohol z co najmniej 2 atomami C ogrzewany ze środkiem odwadniającym (<f>Al2O3</f> lub stężony <f>H2SO4</f>) daje alken i wodę.'},
+  {rx:'r12'},{rx:'r13'},
+  {note:'Przy eliminacji atom H odrywa się od tego sąsiedniego atomu C, który ma <b>mniej</b> atomów wodoru – dlatego z butan-2-olu powstaje głównie but-2-en.'},
+  {lo:'Zastosowania i wpływ na organizm',blocks:[
+  {ul:['Etanol i propan-2-ol – preparaty do dezynfekcji (stężenie 60–80%), kosmetyki, rozpuszczalniki.','Etanol dodany do benzyny – antydetonator, podwyższa liczbę oktanową.','Metanol – paliwo do motocykli żużlowych.','Mentol – miętowy smak i zapach, uczucie chłodu (kosmetyki, pasty do zębów).','Etanol ścina białko (denaturacja), uszkadza wątrobę, mózg i serce; uzależnia (alkoholizm). Każda ilość szkodzi rozwijającemu się organizmowi.','Kierowca: do 0,2‰ – dopuszczalne; 0,2–0,5‰ – stan po spożyciu; powyżej 0,5‰ – stan upojenia alkoholowego.']}]}
+ ],quiz:['am02','am09','am21','am27']},
+ {id:'l4',t:'ap',title:'Alkohole polihydroksylowe',sub:'rozdział 9',pages:'s. 123–130',blocks:[
+  {p:'Alkohole polihydroksylowe (wielowodorotlenowe) mają co najmniej <b>dwie grupy –OH</b>, każdą przy innym atomie węgla. Mimo to są <b>jednofunkcyjne</b> – wszystkie grupy funkcyjne są takie same.'},
+  {h:'Nazewnictwo'},
+  {steps:['Nazwa węglowodoru + łącznik <b>-o-</b>: butan → butan<b>o</b>-…','Lokanty wszystkich grup –OH: butano-<b>1,4</b>-…','Liczebnik + „ol”: butano-1,4-<b>diol</b>, butano-1,2,3-<b>triol</b>.']},
+  {g:['butano-14-diol','butano-123-triol']},
+  {p:'<b>Glikol</b> – alkohol dihydroksylowy z grupami –OH przy <b>sąsiednich</b> atomach węgla. Nazwa zwyczajowa: „glikol” + nazwa alkenu z końcówką „-owy” (etylen → glikol etylenowy). Najważniejsze związki działu:'},
+  {g:['glikol-etylenowy','glikol-propylenowy','glicerol']},
+  {trap:'Propano-1,3-diol NIE jest glikolem – jego grupy –OH nie są przy sąsiednich atomach C.'},
+  {g:['propano-13-diol']},
+  {h:'Otrzymywanie'},
+  {ul:['Etano-1,2-diol – z 1,2-dibromoetanu i wodnego roztworu NaOH.','Glicerol – z propenu w trzech etapach (chlor, NaOH, nadtlenek wodoru z katalizatorem); powstaje też jako produkt uboczny zmydlania tłuszczów.']},
+  {rx:'r22'},
+  {h:'Właściwości fizyczne'},
+  {p:'Więcej grup –OH oznacza bardziej rozbudowaną sieć wiązań wodorowych. Dlatego alkohole polihydroksylowe mają <b>wyższe</b> temperatury topnienia i wrzenia, mniejszą lotność i <b>większą gęstość</b> niż alkohole monohydroksylowe o tej samej liczbie atomów C. Bardzo dobrze rozpuszczają się w wodzie.'},
+  {tbl:{h:['','etanol','etano-1,2-diol','propan-1-ol','propano-1,2,3-triol'],r:[['Gęstość (25 °C), g/cm³','0,785','1,110','0,780','1,258'],['t. topnienia, °C','−114','−12','−126','18'],['t. wrzenia, °C','78','197','98','290']]}},
+  {x:'e17'},
+  {rx:'r20'},{rx:'r21'},
+  {h:'Reakcje'},
+  {x:'e18'},
+  {rx:'r19'},
+  {ul:['Z metalami aktywnymi (np. Na) → alkoholany i wodór.','Z fluorowcowodorami – grupy –OH wymieniają się na atomy fluorowca (jak w alkoholach monohydroksylowych).','Z kwasami nieorganicznymi i organicznymi → estry (estryfikacja).']},
+  {tbl:{h:['','glicerol','glikol etylenowy','glikol propylenowy'],r:[['Nazwa systematyczna','propano-1,2,3-triol','etano-1,2-diol','propano-1,2-diol'],['Wzór','<f>C3H5(OH)3</f>','<f>C2H4(OH)2</f>','<f>C3H6(OH)2</f>'],['Palność','palny','palny','palny'],['Smak','słodki','słodki','słodki'],['Toksyczność','nietoksyczny','<b>toksyczny</b>','nietoksyczny'],['Metale aktywne, fluorowcowodory, kwasy','reaguje','reaguje','reaguje']]}},
+  {h:'Jak odróżnić alkohol poli- od monohydroksylowego?'},
+  {x:'e19'},
+  {note:'Szafirowy roztwór ze świeżo strąconym <f>Cu(OH)2</f> = alkohol polihydroksylowy z grupami –OH przy sąsiednich atomach C (glicerol, glikol etylenowy). Etanol – brak zmian.'},
+  {lo:'Zastosowania',blocks:[
+  {ul:['Glicerol – kremy i maści (higroskopijny, nawilża, konserwuje), garbarstwo, płyn do baniek mydlanych.','Glikol etylenowy – płyny do chłodnic samochodowych, instalacji grzewczych i klimatyzacyjnych; rozpuszczalnik lakierów, klejów, farb drukarskich.','Glikol propylenowy – żele łagodzące ból ząbkowania; zapobiega wysychaniu kremów i maści.','Ksylitol (pentano-1,2,3,4,5-pentaol) – słodzik w gumach do żucia; chłodzi język, bo rozpuszcza się endotermicznie.']}]}
+ ],quiz:['ap05','ap06','ap11','ap15']},
+ {id:'l5',t:'fe',title:'Fenole',sub:'rozdział 10',pages:'s. 131–139',blocks:[
+  {p:'Fenole to jednofunkcyjne pochodne węglowodorów z grupą –OH przyłączoną <b>bezpośrednio do atomu węgla pierścienia aromatycznego</b>.'},
+  {note:'Wzór ogólny: <f>R–OH</f>, gdzie R to grupa <b>arylowa</b>. Najprostszy fenol: benzenol <f>C6H5OH</f>. W pierścieniu oprócz wiązań σ są zdelokalizowane wiązania π.'},
+  {g:['fenol']},
+  {p:'Fenole z jedną grupą –OH to fenole monohydroksylowe, z kilkoma – polihydroksylowe. Najprostsze polihydroksylowe:'},
+  {g:['pirokatechina','rezorcyna','hydrochinon'],num:1},
+  {cap:'Nazwy zwyczajowe (pirokatechina, rezorcyna, hydrochinon) są mniej ważne – wystarczą systematyczne.'},
+  {h:'Nazewnictwo'},
+  {steps:['Benzen + „ol” → <b>benzenol</b> (zwyczajowo: fenol, inaczej hydroksybenzen).','Numerację zaczynasz od atomu C z grupą –OH (to C1), dalej tak, by podstawniki miały jak najmniejsze lokanty.','Podstawniki wymieniasz alfabetycznie: 4-<b>e</b>tylo-2-<b>m</b>etylobenzenol.']},
+  {g:['4-etylo-2-metylobenzenol'],num:1},
+  {p:'Przy dwóch podstawnikach w pierścieniu używa się przedrostków: <b>orto-</b> (o-) = 1,2; <b>meta-</b> (m-) = 1,3; <b>para-</b> (p-) = 1,4. Przykład – krezole, czyli izomery położenia:'},
+  {g:['o-krezol','m-krezol','p-krezol'],num:1},
+  {h:'Otrzymywanie'},
+  {p:'Ze <b>smoły węglowej</b> (produkt pirolizy węgla kamiennego) albo w dwuetapowej syntezie z chlorobenzenu:'},
+  {rx:'r23'},{rx:'r24'},
+  {note:'Etap II pokazuje, że fenol jest <b>słabszym kwasem niż kwas węglowy</b> – <f>CO2</f> i woda wypierają go z soli.'},
+  {h:'Właściwości fenolu'},
+  {ul:['Bezbarwne kryształy (substancja stała) o charakterystycznym zapachu; na powietrzu różowieją, a nawet brunatnieją.','W zimnej wodzie słabo rozpuszczalny – tworzy zawiesinę; w gorącej rozpuszcza się bardzo dobrze.','Roztwór wodny ma <b>odczyn kwasowy</b> (papierek – czerwony), bo fenol dysocjuje:']},
+  {rx:'r25'},
+  {warn:'Fenol jest toksyczny i żrący – powoduje trudno gojące się oparzenia, a jego pary są trujące. Doświadczenia z fenolem wykonuje się pod wyciągiem.'},
+  {x:'e22'},
+  {h:'Reakcje fenolu'},
+  {x:'e20'},
+  {p:'Fenol, tak jak alkohole, reaguje z metalami aktywnymi:'},
+  {rx:'r28'},
+  {x:'e21'},
+  {p:'Fenole mają charakter aromatyczny – ulegają np. <b>nitrowaniu</b>, a alkohole nie. To wystarczy zapamiętać; szczegóły są niżej.'},
+  {lo:'Nitrowanie fenolu – produkty',blocks:[
+  {p:'Reakcja z kwasem azotowym(V) w obecności stężonego <f>H2SO4</f>. Rozcieńczony <f>HNO3</f> → mieszanina 2-nitrofenolu i 4-nitrofenolu. Stężony → 2,4,6-trinitrofenol (kwas pikrynowy, materiał wybuchowy).'},
+  {g:['2-nitrofenol','4-nitrofenol','kwas-pikrynowy']},
+  {rx:'r29'}]},
+  {lo:'Woda bromowa (z zadań ze zbioru)',blocks:[
+  {p:'W zadaniach ze zbioru pojawia się też woda bromowa – z fenolem daje biały osad 2,4,6-tribromofenolu:'},
+  {rx:'r31'}]},
+  {h:'Alkohole a fenole'},
+  {tbl:{h:['','Alkohole','Fenole'],r:[['Wzór ogólny','<f>R–OH</f>, R – grupa alkilowa','<f>R–OH</f>, R – grupa arylowa'],['Grupa węglowodorowa','alifatyczna','aromatyczna'],['Grupa funkcyjna','–OH (hydroksylowa)','–OH (hydroksylowa)'],['Pierwszy w szeregu','metanol','benzenol'],['Dysocjacja','nie dysocjują','dysocjują – odszczepiają H<sup>+</sup> z grupy –OH'],['Z fluorowcowodorami','reagują','nie reagują'],['Z litowcami (Na)','reagują → alkoholany (o charakterze soli)','reagują → fenolany (sole)'],['Z wodorotlenkami litowców (NaOH)','nie reagują','reagują → fenolany'],['Eliminacja wody','ulegają','nie ulegają'],['Charakter aromatyczny','nie','tak – np. nitrowanie'],['Reakcja charakterystyczna','poli z –OH przy sąsiednich C + <f>Cu(OH)2</f> → szafirowy roztwór','z jonami żelaza(III) → fioletowy roztwór']]}},
+  {lo:'Zastosowania',blocks:[
+  {ul:['Fenol – leki (działa grzybobójczo i bakteriobójczo; produkcja aspiryny), detergenty, herbicydy, barwniki.','Fenoplasty – tworzywa z kondensacji fenoli i formaldehydu (np. kule bilardowe).','Tymol – syropy na choroby dróg oddechowych, preparaty na roztocza u pszczół.','Błękit bromofenolowy – wskaźnik kwasowo-zasadowy. Triklosan – antyseptyk (mycie rąk przed zabiegami).']}]}
+ ],quiz:['fe02','fe11','fe13','fe18']},
+ {id:'l6',t:'mix',title:'Ściąga przed sprawdzianem',sub:'rozróżnianie, pułapki, zadania',pages:'podsumowanie s. 158–161',blocks:[
+  {p:'To, o co najczęściej pytają sprawdziany: jak doświadczalnie odróżnić związki, typowe pułapki i schemat rozwiązywania zadań.'},
+  {h:'Tabela rozróżniania'},
+  {tbl:{h:['Test','etanol','glicerol','fenol'],r:[['Wygląd','bezbarwna, rzadka ciecz o zapachu','bezbarwna, syropowata, bezwonna ciecz','bezbarwne kryształy o zapachu (różowieją)'],['Gęstość a woda','mniejsza – górna warstwa','większa – dolna warstwa','—'],['Rozpuszczalność w wodzie','bardzo dobra','bardzo dobra','słaba w zimnej, dobra w gorącej'],['Papierek wskaźnikowy','obojętny','obojętny','<b>kwasowy</b>'],['Sód','H₂ + etanolan sodu','H₂ + glicerolan sodu','H₂ + fenolan sodu'],['NaOH(aq)','nie reaguje','nie reaguje','<b>reaguje</b> → fenolan sodu'],['HCl','reaguje → chloroetan','reaguje','nie reaguje'],['Świeży <f>Cu(OH)2</f>','brak zmian','<b>szafirowy roztwór</b>','—'],['<f>FeCl3</f>','brak zmian','brak zmian','<b>fioletowe zabarwienie</b>'],['Spalanie','łatwopalny','kopcący płomień (sadza)','—']]}},
+  {h:'Pułapki'},
+  {ul:['Fenylometanol to <b>alkohol</b>, nie fenol (–OH nie jest przy pierścieniu).','Propano-1,3-diol to <b>nie</b> glikol (–OH nie przy sąsiednich atomach C).','Pierwszy w szeregu alkoholi jest <b>metanol</b>, nie etanol.','Pochodne metanu i etanu – <b>bez lokantu</b>: chloroetan, nie 1-chloroetan.','Lokant grupy –OH stoi przed końcówką: propan-<b>2</b>-ol.','Podstawniki alfabetycznie: <b>b</b>romo, <b>c</b>hloro, <b>e</b>tylo, <b>j</b>odo, <b>m</b>etylo.','Alkohole <b>nie</b> dysocjują (odczyn obojętny), ale roztwory alkoholanów są <b>zasadowe</b>.','Lżejszy fluorowiec = niższa temperatura wrzenia = <b>większa</b> lotność (<f>CH3Cl</f> bardziej lotny niż <f>CH3I</f>).','Rozgałęzienie łańcucha obniża temperaturę wrzenia.','Fenol jest słabszym kwasem niż kwas węglowy (i niż HCl).','Glicerol jest cięższy od wody, etanol lżejszy.']},
+  {h:'Jak rozwiązywać typowe zadania'},
+  {steps:['<b>Nazwa → wzór</b>: z rdzenia nazwy zapisz łańcuch (but- = 4 C), ponumeruj, dopisz grupy funkcyjne i podstawniki przy właściwych atomach C, na końcu uzupełnij atomy H, żeby każdy C miał 4 wiązania.','<b>Wzór → nazwa</b>: najdłuższy łańcuch z grupą funkcyjną, numeracja od strony bliższej grupie funkcyjnej, podstawniki alfabetycznie z lokantami.','<b>Równanie spalania</b>: najpierw C, potem H, na końcu O. Gdy wychodzi ułamek, pomnóż wszystko przez 2.','<b>Doświadczenie</b>: odczynniki → obserwacje (co WIDAĆ: gaz, barwa, osad, warstwy) → wniosek (co to ZNACZY) → równanie reakcji.','<b>Obliczenia</b>: masa molowa → liczba moli → stosunek z równania → wynik w żądanej jednostce.']},
+  {note:'Spalanie całkowite alkoholu monohydroksylowego: <f>C_{n}H_{2n+1}OH + 3n/2 O2 → n CO2 + (n+1) H2O</f>'}
+ ],quiz:['mx02','mx03','mx13','mx14']}
+];
+
+/* =========================================================
+   FORMATOWANIE WZORÓW
+   ========================================================= */
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmtF(s){
+  s = String(s);
+  s = s.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>');
+  s = s.replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
+  s = s.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>');
+  s = s.replace(/\^([+\-])/g, (m, c) => '<sup>' + (c === '-' ? '−' : c) + '</sup>');
+  return s;
+}
+function eqHTML(s){
+  const re = /(→|⇄)(?:\[([^\]]*)\])?/g; let m, last = 0, out = '';
+  while ((m = re.exec(s))){
+    out += fmtF(esc(s.slice(last, m.index)));
+    out += '<span class="arr"><span class="arr-l">' + (m[2] ? fmtF(esc(m[2])) : '') + '</span><span class="arr-a">' + (m[1] === '→' ? '⟶' : '⇄') + '</span></span>';
+    last = re.lastIndex;
+  }
+  out += fmtF(esc(s.slice(last)));
+  return '<span class="eq">' + out + '</span>';
+}
+const CMAP = {}; C.forEach(c => CMAP[c.id] = c);
+const FMAP = {}; F.forEach(f => FMAP[f.id] = f);
+const XMAP = {}; X.forEach(x => XMAP[x.id] = x);
+const RMAP = {}; R.forEach(r => RMAP[r.id] = r);
+function rich(h){
+  return String(h)
+    .replace(/<f>([\s\S]*?)<\/f>/g, (m, x) => '<span class="fx">' + fmtF(x) + '</span>')
+    .replace(/<eq>([\s\S]*?)<\/eq>/g, (m, x) => '<div class="eqb">' + eqHTML(x) + '</div>')
+    .replace(/<g>([\s\S]*?)<\/g>/g, (m, x) => gallery(x.split(',').map(s => s.trim())))
+    .replace(/\{\{([^}]+)\}\}/g, (m, id) => gallery([id.trim()]));
+}
+
+/* ---------- struktury: łańcuch (siatka CSS) ---------- */
+const bondN = b => b === '=' ? 2 : (b === '#' || b === '≡') ? 3 : 1;
+function chainHTML(s){
+  const A = s.a, n = A.length, B = s.b || [], U = s.u || {}, D = s.d || {};
+  const arr = v => v == null ? [] : (Array.isArray(v) ? v : [v]);
+  let ud = 0, dd = 0;
+  Object.keys(U).forEach(k => ud = Math.max(ud, arr(U[k]).length));
+  Object.keys(D).forEach(k => dd = Math.max(dd, arr(D[k]).length));
+  const off = s.poly ? 2 : 0;
+  const col = i => off + 2 * i + 1;
+  const main = 2 * ud + 1, rows = 2 * ud + 1 + 2 * dd;
+  const cells = [];
+  const put = (r, c, html, cls) => cells.push('<span class="' + cls + '" style="grid-area:' + r + '/' + c + '">' + html + '</span>');
+  for (let i = 0; i < n; i++){
+    const right = i < n - 1 || s.poly;
+    const bt = i < n - 1 ? bondN(B[i]) : 1;
+    put(main, col(i), '<span>' + fmtF(esc(A[i])) + '</span>' + (right ? '<span class="fill l' + bt + '"></span>' : ''), 'at');
+    if (i < n - 1) put(main, col(i) + 1, '', 'hb l' + bt);
+    arr(U[i]).forEach((lab, L) => { put(main - 1 - 2 * L, col(i), '', 'vb'); put(main - 2 - 2 * L, col(i), fmtF(esc(lab)), 'lab'); });
+    arr(D[i]).forEach((lab, L) => { put(main + 1 + 2 * L, col(i), '', 'vb'); put(main + 2 + 2 * L, col(i), fmtF(esc(lab)), 'lab'); });
+  }
+  if (s.poly){
+    const last = col(n - 1);
+    cells.push('<span class="br brl" style="grid-row:1/' + (rows + 1) + ';grid-column:1"></span>');
+    put(main, 2, '', 'hb l1');
+    put(main, last + 1, '', 'hb l1');
+    cells.push('<span class="br brr" style="grid-row:1/' + (rows + 1) + ';grid-column:' + (last + 2) + '"></span>');
+    cells.push('<span class="brn" style="grid-row:' + rows + '/' + (rows + 1) + ';grid-column:' + (last + 3) + '">n</span>');
+  }
+  return '<span class="chem">' + cells.join('') + '</span>';
+}
+/* ---------- struktury: pierścień (SVG) ---------- */
+const LEFTMAP = {'OH':'HO','NO2':'O2N','CH3':'H3C','CH2–CH3':'H3C–H2C','ONa':'NaO','CH2–OH':'HO–H2C'};
+function textW(t){ let w = 0; for (const ch of t){ if (/\d/.test(ch)) w += 5.6; else if (/[A-Z]/.test(ch)) w += 8.9; else if (/[a-z]/.test(ch)) w += 6.6; else w += 7.4; } return w; }
+function svgLabel(t){
+  let out = '', down = false;
+  for (const m of t.matchAll(/\d+|[^\d]+/g)){
+    const seg = m[0];
+    if (/^\d/.test(seg)){ out += '<tspan dy="3.6" font-size="9.5">' + seg + '</tspan>'; down = true; }
+    else { out += down ? '<tspan dy="-3.6">' + esc(seg) + '</tspan>' : esc(seg); down = false; }
+  }
+  return out;
+}
+function ringSVG(s, num){
+  const R0 = num ? 27 : 23, subs = s.r || {};
+  const ang = k => (-90 + 60 * (k - 1)) * Math.PI / 180;
+  const V = k => [R0 * Math.cos(ang(k)), R0 * Math.sin(ang(k))];
+  const f = x => x.toFixed(1);
+  let x0 = -R0 - 2, x1 = R0 + 2, y0 = -R0 - 2, y1 = R0 + 2;
+  const parts = [];
+  parts.push('<polygon class="rg" points="' + [1,2,3,4,5,6].map(k => V(k).map(f).join(',')).join(' ') + '"/>');
+  parts.push('<circle class="rg" r="' + f(R0 * (num ? 0.54 : 0.58)) + '"/>');
+  Object.keys(subs).forEach(kk => {
+    const k = +kk; let lab = subs[k];
+    const [vx, vy] = V(k), dx = Math.cos(ang(k)), dy = Math.sin(ang(k)), Lb = 13;
+    const ex = vx + dx * Lb, ey = vy + dy * Lb;
+    parts.push('<line class="rg" x1="' + f(vx) + '" y1="' + f(vy) + '" x2="' + f(ex) + '" y2="' + f(ey) + '"/>');
+    const left = k === 5 || k === 6;
+    if (left) lab = LEFTMAP[lab] || lab;
+    const w = textW(lab);
+    let tx, ty, anchor = 'start', bx0, bx1;
+    if (k === 1){ tx = ex - 4.6; ty = ey - 3; bx0 = tx; bx1 = tx + w; y0 = Math.min(y0, ty - 12); }
+    else if (k === 4){ tx = ex - 4.6; ty = ey + 12; bx0 = tx; bx1 = tx + w; y1 = Math.max(y1, ty + 5); }
+    else if (k === 2 || k === 3){ tx = ex + 1.5; ty = ey + 4.6; bx0 = tx; bx1 = tx + w; y0 = Math.min(y0, ty - 12); y1 = Math.max(y1, ty + 5); }
+    else { tx = ex - 1.5; ty = ey + 4.6; anchor = 'end'; bx0 = tx - w; bx1 = tx; y0 = Math.min(y0, ty - 12); y1 = Math.max(y1, ty + 5); }
+    x0 = Math.min(x0, bx0); x1 = Math.max(x1, bx1);
+    parts.push('<text x="' + f(tx) + '" y="' + f(ty) + '" text-anchor="' + anchor + '">' + svgLabel(lab) + '</text>');
+  });
+  if (num){
+    [1,2,3,4,5,6].forEach(k => { const r = R0 * 0.79; parts.push('<text class="rn" x="' + f(r * Math.cos(ang(k))) + '" y="' + f(r * Math.sin(ang(k)) + 2.8) + '" text-anchor="middle">' + k + '</text>'); });
+  }
+  x0 -= 3; x1 += 3; y0 -= 3; y1 += 3;
+  const W = x1 - x0, H = y1 - y0;
+  return '<svg class="ring" aria-hidden="true" viewBox="' + f(x0) + ' ' + f(y0) + ' ' + f(W) + ' ' + f(H) + '" width="' + Math.round(W * 1.08) + '" height="' + Math.round(H * 1.08) + '">' + parts.join('') + '</svg>';
+}
+function struct(s, num){ return s.r ? ringSVG(s, num) : chainHTML(s); }
+function gallery(ids, o){
+  o = o || {};
+  return '<div class="gal">' + ids.map(id => {
+    const m = CMAP[id]; if (!m) return '';
+    const alt = m.alt ? '<small>' + esc(m.alt.join(', ')) + '</small>' : '';
+    const dg = o.deg && m.deg ? '<span class="degb">alkohol ' + ['', 'I', 'II', 'III'][m.deg] + '-rzędowy</span>' : '';
+    return '<figure class="mol"><div class="ms">' + struct(m.s, o.num) + '</div><figcaption>' + esc(m.n) + alt + dg + '</figcaption></figure>';
+  }).join('') + '</div>';
+}
+function rxBlock(r, full){
+  return '<div class="eqb"><div class="eqh"><span>' + fmtF(esc(r.l)) + (r.tag ? ' · ' + esc(r.tag) : '') + '</span></div>' + eqHTML(r.a) + (r.nm ? '<div class="eqn">' + esc(r.nm) + '</div>' : '') + '</div>';
+}
+function expBlock(x){
+  const eqs = (x.eq || []).map(e => '<div>' + eqHTML(e) + '</div>').join('');
+  return '<div class="exp"><div class="eh"><span>' + esc(x.nr) + '</span>' + fmtF(esc(x.n)) + '</div><dl>' +
+    '<dt>Odczynniki</dt><dd>' + fmtF(esc(x.odcz)) + '</dd>' +
+    '<dt>Instrukcja</dt><dd>' + fmtF(esc(x.ins)) + '</dd>' +
+    '<dt>Obserwacje</dt><dd>' + fmtF(esc(x.obs)) + '</dd>' +
+    '<dt>Wniosek</dt><dd>' + fmtF(esc(x.wn)) + '</dd>' +
+    (eqs ? '<dt>Równanie</dt><dd style="overflow-x:auto">' + eqs + '</dd>' : '') + '</dl></div>';
+}
+function tblHTML(t){
+  return '<div class="tblw"><table><thead><tr>' + t.h.map(h => '<th>' + rich(h) + '</th>').join('') + '</tr></thead><tbody>' +
+    t.r.map(r => '<tr>' + r.map(c => '<td>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+/* =========================================================
+   KARTY
+   ========================================================= */
+const CARDS = [], CARD = {};
+const GROUP = {draw:'wz', name:'wz', pick:'wz', deg:'wz', qa:'fa', mc:'fa', tf:'fa', exp:'ex', rx:'rx'};
+const GROUPS = [{id:'wz',n:'Wzory i nazwy'},{id:'fa',n:'Fakty i pojęcia'},{id:'ex',n:'Doświadczenia'},{id:'rx',n:'Równania reakcji'}];
+const AUTO = {name:1, pick:1, deg:1, mc:1, tf:1};
+function addCard(c){ CARDS.push(c); CARD[c.id] = c; }
+(function build(){
+  const ix = {};
+  const next = t => (ix[t] = (ix[t] == null ? 0 : ix[t] + 1));
+  C.forEach(m => {
+    const i = next('c' + m.t), k = m.k || 'dnp';
+    if (k.includes('d')) addCard({id:'d_' + m.id, t:m.t, kind:'draw', m, seq:i * 3});
+    if (k.includes('p')) addCard({id:'p_' + m.id, t:m.t, kind:'pick', m, seq:i * 3 + 14});
+    if (k.includes('n')) addCard({id:'n_' + m.id, t:m.t, kind:'name', m, seq:i * 3 + 26});
+    if (m.deg) addCard({id:'g_' + m.id, t:m.t, kind:'deg', m, seq:i * 3 + 34});
+  });
+  F.forEach(f => { const j = next('f' + f.t); addCard({id:'f_' + f.id, t:f.t, kind:f.ty, f, seq:j * 2.4 + 1}); });
+  X.forEach(x => { const j = next('x' + x.t); addCard({id:'x_' + x.id, t:x.t, kind:'exp', x, seq:j * 7 + 6}); });
+  R.forEach(r => { const j = next('r' + r.t); addCard({id:'r_' + r.id, t:r.t, kind:'rx', r, seq:j * 4 + 4}); });
+})();
+/* Karty ważne: główne przykłady z lekcji. Mniej ważne: zastosowania, ciekawostki, polimery, nitrowanie,
+   dodatki ze zbioru zadań i karty „wybierz wzór” (rysowanie i nazywanie ćwiczy to samo lepiej). */
+const CORE_C = new Set(['chlorometan','dichlorometan','trichlorometan','tetrachlorometan','chloroetan','1-bromopropan','2-chloropropan','chloroeten','tetrafluoroeten','1-chloro-3-jodopropan','2-bromo-3-chlorobutan','chlorobenzen','bromobenzen','pvc',
+  'metanol','etanol','propan-1-ol','propan-2-ol','butan-1-ol','butan-2-ol','2-metylopropan-1-ol','2-metylopropan-2-ol','3-metylobutan-2-ol','pentan-2-ol','fenylometanol','etanolan-sodu',
+  'glikol-etylenowy','glikol-propylenowy','glicerol','propano-13-diol','butano-14-diol','glicerolan-sodu',
+  'fenol','o-krezol','m-krezol','p-krezol','pirokatechina','rezorcyna','hydrochinon','fenolan-sodu','4-etylo-2-metylobenzenol']);
+const CORE_F = new Set(['fl01','fl03','fl04','fl05','fl07','fl08','fl09','fl11','fl12','fl13','fl14','fl16','fl17',
+  'am01','am03','am04','am06','am07','am09','am10','am11','am13','am15','am17','am18','am21','am22','am23','am24','am26','am27','am29',
+  'ap01','ap03','ap05','ap06','ap08','ap10','ap11','ap12','ap13','ap14','ap15',
+  'fe01','fe02','fe05','fe06','fe09','fe10','fe11','fe12','fe13','fe17','fe21','fe22',
+  'mx01','mx02','mx03','mx04','mx05','mx06','mx13']);
+const CORE_R = new Set(['r01','r02','r03','r04','r05','r06','r07','r08','r09','r10','r11','r12','r13','r14','r18','r20','r23','r24','r25','r26','r27','r28']);
+CARDS.forEach(c => {
+  if (c.m) c.pr = c.kind !== 'pick' && CORE_C.has(c.m.id);
+  else if (c.f) c.pr = CORE_F.has(c.f.id);
+  else if (c.x) c.pr = true;
+  else if (c.r) c.pr = CORE_R.has(c.r.id);
+});
+const KIND_LABEL = {draw:'Narysuj wzór', name:'Podaj nazwę', pick:'Wybierz wzór', deg:'Rzędowość alkoholu', qa:'Pytanie', mc:'Wybierz odpowiedź', tf:'Prawda czy fałsz?', exp:'Doświadczenie', rx:'Dokończ równanie'};
+
+/* =========================================================
+   POSTĘPY I ZAPIS
+   ========================================================= */
+const LS_KEY = 'chemia-pochodne-v1';
+const DAY = 864e5;
+const INT = [0, 10 * 6e4, DAY, 2 * DAY, 4 * DAY, 8 * DAY, 16 * DAY];
+let P = {v:1, c:{}, l:{}};
+function lsGet(){ try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function lsSet(){ try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch (e) {} }
+const Store = {
+  mode:'local',
+  init(){
+    const l = lsGet();
+    if (l && l.c){ P = {v:1, c:l.c || {}, l:l.l || {}}; }
+    setStatus();
+  },
+  save(){ lsSet(); updateDueBadge(); },
+  flush(){}
+};
+function setStatus(){
+  const el = $('#store-status');
+  if (el) el.textContent = 'Postępy zapisują się w tej przeglądarce, na tym urządzeniu.';
+}
+
+function gradeCard(id, q){
+  const now = Date.now();
+  const s = P.c[id] ? Object.assign({}, P.c[id]) : {b:0, n:0, w:0};
+  const first = !s.n;
+  s.n = (s.n || 0) + 1; s.t = now;
+  if (q === 0){ s.b = 1; s.w = (s.w || 0) + 1; s.d = now + 6e4; }
+  else if (q === 1){ s.b = Math.max(1, s.b || 0); s.d = now + 10 * 6e4; }
+  else { s.b = first ? 2 : Math.min(6, (s.b || 0) + 1); s.d = now + INT[s.b]; }
+  P.c[id] = s; Store.save();
+}
+function dueCount(topics){
+  const now = Date.now();
+  return CARDS.filter(c => (!topics || topics.includes(c.t)) && P.c[c.id] && P.c[c.id].d <= now).length;
+}
+function updateDueBadge(){
+  const n = dueCount(), el = $('#due-cnt');
+  if (!el) return;
+  el.hidden = !n; el.textContent = n;
+}
+function tStats(t, groups, sc){
+  const now = Date.now();
+  const pool = CARDS.filter(c => c.t === t && (!groups || groups.includes(GROUP[c.kind])) && (!sc || scopeOK(c, sc)));
+  let seen = 0, due = 0, mast = 0;
+  pool.forEach(c => { const s = P.c[c.id]; if (s){ seen++; if (s.d <= now) due++; if (s.b >= 3) mast++; } });
+  return {total:pool.length, seen, due, mast, fresh:pool.length - seen};
+}
+
+/* =========================================================
+   POMOCNICZE
+   ========================================================= */
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const norm = s => String(s).toLowerCase().replace(/[‐-―−]/g, '-').replace(/\s+/g, ' ').replace(/\s*-\s*/g, '-').replace(/\s*,\s*/g, ',').replace(/\s*\(\s*/g, '(').replace(/\s*\)\s*/g, ')').trim();
+const loose = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]/g, '');
+function checkName(m, typed){
+  const ok = [m.n].concat(m.alt || []);
+  if (!typed.trim()) return 0;
+  if (ok.some(a => norm(a) === norm(typed))) return 2;
+  if (ok.some(a => loose(a) === loose(typed))) return 1;
+  return 0;
+}
+function pickOptions(m){
+  const isRing = !!m.s.r;
+  let same = C.filter(x => x.id !== m.id && m.g && x.g === m.g);
+  let pool = shuffle(same);
+  if (pool.length < 3){
+    const more = shuffle(C.filter(x => x.id !== m.id && !same.includes(x) && x.t === m.t && !!x.s.r === isRing));
+    pool = pool.concat(more);
+  }
+  if (pool.length < 3) pool = pool.concat(shuffle(C.filter(x => x.id !== m.id && !pool.includes(x))));
+  return shuffle([m].concat(pool.slice(0, 3)));
+}
+function topicStyle(t){ return '--tc:var(--t-' + t + ')'; }
+
+/* =========================================================
+   ROUTING
+   ========================================================= */
+const view = $('#view');
+let route = 'nauka', lessonIx = 0;
+const UI = {topics:['fl','am','ap','fe','mix'], groups:['wz','fa','ex','rx'], ttopics:['fl','am','ap','fe','mix'], tn:15, aq:'', at:'all', scope:'imp'};
+try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (u){ Object.assign(UI, u); } } catch (e) {}
+function saveUI(){ try { localStorage.setItem(LS_KEY + '-ui', JSON.stringify({topics:UI.topics, groups:UI.groups, ttopics:UI.ttopics, tn:UI.tn, scope:UI.scope, lesson:lessonIx})); } catch (e) {} }
+try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (u && typeof u.lesson === 'number') lessonIx = Math.min(L.length - 1, Math.max(0, u.lesson)); } catch (e) {}
+
+function parseHash(){
+  const h = (location.hash || '').replace('#', '');
+  const m = h.match(/^lekcja-(\d+)$/);
+  if (m){ route = 'nauka'; lessonIx = Math.min(L.length - 1, Math.max(0, +m[1] - 1)); }
+  else if (['nauka','powtorki','test','zwiazki'].includes(h)) route = h;
+  else route = 'nauka';
+}
+function go(r, opts){
+  route = r;
+  const h = r === 'nauka' ? 'lekcja-' + (lessonIx + 1) : r;
+  if (location.hash.replace('#', '') !== h){ try { history.replaceState(null, '', '#' + h); } catch (e) { location.hash = h; } }
+  render();
+  if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => { parseHash(); render(); });
+function render(){
+  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.route === route) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (route === 'nauka') renderLearn();
+  else if (route === 'powtorki') renderReview();
+  else if (route === 'test') renderTest();
+  else renderAtlas();
+  updateDueBadge();
+}
+
+/* =========================================================
+   NAUKA
+   ========================================================= */
+const LQ = {};
+let lastView = null;
+function renderLearn(){
+  const les = L[lessonIx];
+  if (lastView !== les.id){ lastView = les.id; NT.log({t:'view', mo:'lekcja', it:les.id}); }
+  const nav = L.map((l, i) => '<button class="litem" data-act="lesson" data-i="' + i + '" style="' + topicStyle(l.t) + '"' + (i === lessonIx ? ' aria-current="true"' : '') + '>' +
+    '<span class="num">' + (i + 1) + '</span><span class="lt">' + esc(l.title) + '<span class="ls">' + esc(l.sub) + '</span></span>' +
+    (P.l[l.id] ? '<span class="done">✓</span>' : '<span></span>') + '</button>').join('');
+  const doneN = L.filter(l => P.l[l.id]).length;
+  const body = les.blocks.map(blockHTML).join('');
+  const quiz = (les.quiz || []).map((fid, qi) => lqHTML(les.id, fid, qi)).join('');
+  const isDone = !!P.l[les.id];
+  const nextBtn = lessonIx < L.length - 1 ? '<button class="btn ghost" data-act="lesson" data-i="' + (lessonIx + 1) + '">Następna lekcja →</button>' : '';
+  const revBtn = les.t !== 'mix' ? '<button class="btn" data-act="review-topic" data-t="' + les.t + '">Powtórz ten dział</button>' : '<button class="btn" data-act="go" data-r="powtorki">Przejdź do powtórek</button>';
+  view.innerHTML = '<div class="learn">' +
+    '<nav class="lnav" aria-label="Lekcje"><h2>Lekcje · ' + doneN + '/' + L.length + ' przerobione</h2>' + nav +
+    '<div class="planbox"><b>Plan nauki</b><ol><li>Przeczytaj lekcję, odpowiedz na „Sprawdź się”.</li><li>Kliknij „Przerobione” i zrób powtórkę z działu.</li><li>Codziennie wracaj do zaległych kart.</li><li>Dzień przed sprawdzianem: test próbny.</li></ol></div></nav>' +
+    '<article class="lesson" style="' + topicStyle(les.t) + '">' +
+      '<div class="lh"><span>Lekcja ' + (lessonIx + 1) + '</span><span>·</span><span>' + esc(les.pages) + '</span></div>' +
+      '<h2>' + esc(les.title) + '</h2>' + body +
+      '<section class="lend"><h3>Sprawdź się</h3>' + quiz +
+        '<div class="row" style="margin-top:14px">' +
+          '<button class="btn ' + (isDone ? 'ghost' : '') + '" data-act="lesson-done">' + (isDone ? '✓ Przerobione' : 'Przerobione') + '</button>' + revBtn + nextBtn +
+        '</div></section>' +
+    '</article></div>';
+}
+function blockHTML(b){
+  if (b.lo) return '<details class="lo"><summary><span class="lopill">mniej ważne</span>' + esc(b.lo) + '</summary><div class="lob">' + b.blocks.map(blockHTML).join('') + '</div></details>';
+  if (b.cap) return '<p class="cap">' + rich(b.cap) + '</p>';
+  if (b.h) return '<h3>' + esc(b.h) + '</h3>';
+  if (b.p) return '<p>' + rich(b.p) + '</p>';
+  if (b.ul) return '<ul>' + b.ul.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul>';
+  if (b.steps) return '<ol class="steps">' + b.steps.map(x => '<li><span>' + rich(x) + '</span></li>').join('') + '</ol>';
+  if (b.note) return '<div class="note">' + rich(b.note) + '</div>';
+  if (b.warn) return '<div class="warn">' + rich(b.warn) + '</div>';
+  if (b.trap) return '<div class="warn trap">' + rich(b.trap) + '</div>';
+  if (b.g) return gallery(b.g, {num:b.num, deg:b.deg});
+  if (b.s) return '<div class="gal"><figure class="mol"><div class="ms">' + struct(b.s) + '</div><figcaption>' + esc(b.cap || '') + '</figcaption></figure></div>';
+  if (b.rx) return rxBlock(RMAP[b.rx]);
+  if (b.x) return expBlock(XMAP[b.x]);
+  if (b.tbl) return tblHTML(b.tbl);
+  return '';
+}
+function lqHTML(lid, fid, qi){
+  const f = FMAP[fid]; if (!f) return '';
+  const key = lid + ':' + fid, st = LQ[key] || (LQ[key] = {order: f.ty === 'mc' ? shuffle(f.o.map((_, i) => i)) : [0, 1], picked:null});
+  const opts = f.ty === 'tf' ? [{t:'Prawda', v:0}, {t:'Fałsz', v:1}] : st.order.map(i => ({t:f.o[i], v:i}));
+  const correctV = f.ty === 'tf' ? (f.c ? 0 : 1) : f.c;
+  const answered = st.picked !== null;
+  const btns = opts.map((o, k) => {
+    let cls = 'opt';
+    if (answered){ if (o.v === correctV) cls += ' right'; else if (o.v === st.picked) cls += ' wrong'; }
+    return '<button class="' + cls + '" data-act="lq" data-key="' + key + '" data-v="' + o.v + '"' + (answered ? ' disabled' : '') + '><span class="k">' + (f.ty === 'tf' ? (k ? 'F' : 'P') : 'ABCD'[k]) + '</span><span>' + rich(o.t) + '</span></button>';
+  }).join('');
+  let fb = '';
+  if (answered){
+    const ok = st.picked === correctV;
+    fb = '<div class="verdict ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Dobrze!' : 'Nie tym razem.') + (f.e ? '<span>' + rich(f.e) + '</span>' : '') + '</div>';
+  }
+  return '<div class="lq"><div class="qq">' + (qi + 1) + '. ' + (f.ty === 'tf' ? 'Prawda czy fałsz? ' : '') + rich(f.q) + '</div><div class="' + (f.ty === 'tf' ? 'tfo' : 'opts') + '">' + btns + '</div>' + fb + '</div>';
+}
+
+/* =========================================================
+   POWTÓRKI (sesja)
+   ========================================================= */
+const S = {active:false, q:[], i:0, cur:null, ok:0, bad:0, mid:0, reins:{}, firstTry:{}, done:false};
+function scopeOK(c, sc){ sc = sc || UI.scope; return sc === 'all' || (sc === 'imp' ? !!c.pr : !c.pr); }
+function inScope(c){ return UI.topics.includes(c.t) && UI.groups.includes(GROUP[c.kind]) && scopeOK(c); }
+function scopeChips(){
+  const nImp = CARDS.filter(c => c.pr).length;
+  const opts = [['imp', 'Ważne · ' + nImp], ['rest', 'Mniej ważne i dodatkowe · ' + (CARDS.length - nImp)], ['all', 'Wszystko · ' + CARDS.length]];
+  return '<div class="chips">' + opts.map(o => '<button class="chip" data-act="scope" data-v="' + o[0] + '" aria-pressed="' + (UI.scope === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
+}
+function buildQueue(mode){
+  const now = Date.now(), size = 20, maxNew = 12;
+  const pool = CARDS.filter(inScope);
+  if (mode === 'weak'){
+    const seen = pool.filter(c => P.c[c.id]);
+    const sc = c => { const s = P.c[c.id]; return (s.b || 0) * 10 - (s.w || 0) * 4 + Math.random() * 6; };
+    let q = seen.sort((a, b) => sc(a) - sc(b)).slice(0, size);
+    if (q.length < size) q = q.concat(shuffle(pool.filter(c => !P.c[c.id])).slice(0, size - q.length));
+    return shuffle(q).map(c => c.id);
+  }
+  const due = pool.filter(c => P.c[c.id] && P.c[c.id].d <= now).sort((a, b) => (P.c[a.id].b - P.c[b.id].b) || (P.c[a.id].d - P.c[b.id].d));
+  const byT = {};
+  pool.filter(c => !P.c[c.id]).forEach(c => (byT[c.t] = byT[c.t] || []).push(c));
+  Object.keys(byT).forEach(t => byT[t].sort((a, b) => a.seq - b.seq));
+  const fr = []; let more = true;
+  while (more){ more = false; for (const t of TORDER){ const a = byT[t]; if (a && a.length){ fr.push(a.shift()); more = true; } } }
+  const q = due.slice(0, size);
+  q.push(...fr.slice(0, Math.min(maxNew, size - q.length)));
+  // przeplot: zaległe i nowe na zmianę
+  const d = q.filter(c => P.c[c.id]), n = q.filter(c => !P.c[c.id]), out = [];
+  while (d.length || n.length){ if (d.length) out.push(d.shift()); if (n.length) out.push(n.shift()); }
+  return out.map(c => c.id);
+}
+function startSession(mode){
+  const q = buildQueue(mode);
+  Object.assign(S, {active:true, q, i:0, ok:0, bad:0, mid:0, reins:{}, firstTry:{}, tries:{}, done:false, mode, r:rid()});
+  if (!q.length){ S.active = false; S.empty = true; renderReview(); return; }
+  S.empty = false;
+  NT.log({t:'round_start', r:S.r, mo:modeOf(), se:UI.topics.join(',') + '|' + UI.groups.join(',') + '|' + UI.scope});
+  loadCard(); renderReview(); window.scrollTo(0, 0);
+}
+function loadCard(){
+  const c = CARD[S.q[S.i]];
+  const st = {c, phase:'ask', picked:null, typed:'', res:null, t0:Date.now()};
+  if (c.kind === 'pick') st.opts = pickOptions(c.m);
+  if (c.kind === 'mc') st.order = shuffle(c.f.o.map((_, i) => i));
+  S.cur = st;
+}
+function answerCard(q){
+  const c = S.cur.c;
+  S.tries[c.id] = (S.tries[c.id] || 0) + 1;
+  NT.log({t:'answer', r:S.r, mo:modeOf(), se:c.t, it:c.id, re:respOf(S.cur, q), ok:q === 2, nr:q === 1, tr:S.tries[c.id], rt:Date.now() - S.cur.t0});
+  gradeCard(c.id, q);
+  if (!(c.id in S.firstTry)) S.firstTry[c.id] = q;
+  if (q === 2) S.ok++; else if (q === 1) S.mid++; else S.bad++;
+  if (q < 2){
+    const n = S.reins[c.id] || 0;
+    if (n < 3){ S.reins[c.id] = n + 1; const pos = Math.min(S.q.length, S.i + (q === 0 ? 4 : 7)); S.q.splice(pos, 0, c.id); }
+  }
+}
+function nextCard(){
+  S.i++;
+  if (S.i >= S.q.length){ S.done = true; S.active = false; NT.log({t:'round_end', r:S.r, mo:modeOf(), re:S.ok + '/' + (S.ok + S.mid + S.bad)}); renderReview(); return; }
+  loadCard(); renderReview();
+  const el = $('.card'); if (el) el.scrollIntoView({block:'nearest'});
+}
+function renderReview(){
+  if (S.active && S.cur){ view.innerHTML = '<div class="rv">' + sessionBar() + cardHTML(S.cur, 'rev') + '</div>'; focusCard(); return; }
+  let top = '';
+  if (S.done){
+    const uniq = Object.keys(S.firstTry).length, firstOk = Object.values(S.firstTry).filter(v => v === 2).length;
+    top = '<div class="panel" style="text-align:center"><div class="empty"><div class="big">Porcja zrobiona!</div><p class="lead" style="margin:8px auto 0">' + uniq + ' kart · ' + firstOk + ' dobrze za pierwszym razem. Karty, z którymi był kłopot, wrócą szybciej.</p></div><div class="row" style="justify-content:center"><button class="btn" data-act="start">Kolejna porcja</button><button class="btn ghost" data-act="start-weak">Najsłabsze karty</button></div></div>';
+    S.done = false;
+  } else if (S.empty){
+    top = '<div class="panel"><div class="empty"><div class="big">Na teraz wszystko powtórzone</div><p class="lead" style="margin:8px auto 0">W wybranych działach nie ma zaległych ani nowych kart. Możesz przećwiczyć najsłabsze karty albo dodać inne działy.</p></div><div class="row" style="justify-content:center"><button class="btn" data-act="start-weak">Najsłabsze karty</button></div></div>';
+    S.empty = false;
+  }
+  const rows = TORDER.map(t => {
+    const s = tStats(t, UI.groups, UI.scope), on = UI.topics.includes(t);
+    const pm = s.total ? (s.mast / s.total * 100) : 0, ps = s.total ? ((s.seen - s.mast) / s.total * 100) : 0;
+    return '<div class="trow" style="' + topicStyle(t) + '"><label class="tgl"><input type="checkbox" id="tp-' + t + '" data-act="topic" data-t="' + t + '"' + (on ? ' checked' : '') + '><span class="dot"></span>' + esc(TOPICS[t].short) + '</label>' +
+      '<div class="bar" title="opanowane / w trakcie / nowe"><span class="m" style="width:' + pm.toFixed(1) + '%"></span><span class="s" style="width:' + ps.toFixed(1) + '%"></span></div>' +
+      '<span class="tnums">' + s.mast + '/' + s.total + ' opanowane</span>' +
+      '<span class="tdesc">' + (s.due ? '<b style="color:var(--ink)">' + s.due + ' do powtórki</b> · ' : '') + s.fresh + ' nowych</span></div>';
+  }).join('');
+  const all = TORDER.reduce((a, t) => { const s = tStats(t, null, UI.scope); a.total += s.total; a.mast += s.mast; a.seen += s.seen; a.due += s.due; return a; }, {total:0, mast:0, seen:0, due:0});
+  const selPool = CARDS.filter(inScope);
+  const selDue = selPool.filter(c => P.c[c.id] && P.c[c.id].d <= Date.now()).length;
+  const selNew = selPool.filter(c => !P.c[c.id]).length;
+  const n = Math.min(20, selDue + Math.min(12, selNew));
+  const chips = GROUPS.map(g => '<button class="chip" data-act="group" data-g="' + g.id + '" aria-pressed="' + UI.groups.includes(g.id) + '">' + g.n + '</button>').join('');
+  view.innerHTML = '<div class="rv">' + top +
+    '<h2>Powtórki</h2><p class="lead">Karty, które umiesz, wracają coraz rzadziej, a te sprawiające kłopot – już po kilku minutach. Najlepiej robić codziennie wszystkie zaległe.</p>' +
+    '<div class="big-stats"><div><b>' + all.mast + '</b>opanowanych kart</div><div><b>' + all.due + '</b>do powtórki teraz</div><div><b>' + (all.total - all.seen) + '</b>jeszcze nie widzianych</div></div>' +
+    '<div class="panel"><h3>Zakres</h3>' + scopeChips() + '</div>' +
+    '<div class="panel"><h3>Działy</h3>' + rows + '</div>' +
+    '<div class="panel"><h3>Rodzaj kart</h3><div class="chips">' + chips + '</div></div>' +
+    '<div class="row"><button class="btn" data-act="start"' + (n ? '' : ' disabled') + '>Zacznij powtórkę · ' + n + ' kart</button><button class="btn ghost" data-act="start-weak">Najsłabsze karty</button></div>' +
+    '<p class="lead" style="margin-top:14px;font-size:.88rem">„Najsłabsze karty” ignoruje terminy i bierze to, co szło najgorzej – dobre na ostatni wieczór przed sprawdzianem.</p></div>';
+}
+function sessionBar(){
+  const pct = Math.round(S.i / S.q.length * 100);
+  return '<div class="sbar"><button class="linkbtn" data-act="end">← Zakończ</button><div class="bar"><span style="width:' + pct + '%"></span></div><span>' + (S.i + 1) + ' / ' + S.q.length + '</span></div>';
+}
+function focusCard(){
+  const inp = $('#ans-input'); if (inp && !S.cur.res) inp.focus({preventScroll:true});
+}
+
+/* --- widok jednej karty (wspólny dla powtórek i testu) --- */
+function cardHTML(st, ctx){
+  const c = st.c, test = ctx === 'test';
+  const head = '<div class="ch"><span class="kind">' + KIND_LABEL[c.kind] + (c.pr ? '' : ' <span class="lopill">mniej ważne</span>') + '</span><span class="tchip" style="' + topicStyle(c.t) + '">' + esc(TOPICS[c.t].short) + '</span></div>';
+  let body = '', foot = '';
+  const revealBtn = '<button class="btn" data-act="reveal" data-primary>Pokaż odpowiedź <span class="kbd">spacja</span></button><span class="hint">Najpierw odpowiedz w myślach albo na kartce</span>';
+  const grades = '<div class="grades"><button class="grade g0" data-act="grade" data-q="0">Nie umiałem<small>klawisz 1</small></button><button class="grade g1" data-act="grade" data-q="1">Prawie<small>klawisz 2</small></button><button class="grade g2" data-act="grade" data-q="2" data-primary>Umiałem<small>klawisz 3</small></button></div>';
+  const nextBtn = '<button class="btn" data-act="next" data-primary>' + (test ? 'Dalej' : 'Dalej') + ' <span class="kbd">enter</span></button>';
+  const shown = st.phase === 'shown';
+  if (c.kind === 'draw'){
+    const m = c.m;
+    body = '<p class="ask">Narysuj na kartce wzór ' + (m.s.r || m.s.poly ? '' : 'półstrukturalny ') + 'związku:</p><p class="target">' + esc(m.n) + '</p>' + (m.alt ? '<p class="target-sub">' + esc(m.alt.join(', ')) + '</p>' : '');
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><div class="show-struct">' + struct(m.s) + '</div><p>Wzór sumaryczny: <span class="fx">' + fmtF(esc(m.sum)) + '</span></p>' + (m.info ? '<p>' + fmtF(esc(m.info)) + '</p>' : '') + '</div>';
+    foot = shown ? grades : revealBtn;
+  } else if (c.kind === 'name'){
+    const m = c.m;
+    body = '<p class="ask">Podaj nazwę systematyczną (zwyczajowa też się liczy):</p><div class="show-struct">' + struct(m.s) + '</div>';
+    if (!st.res){
+      body += '<form class="typed" data-act="name-form"><input id="ans-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. propan-2-ol" value="' + esc(st.typed) + '"><button class="btn" type="submit">Sprawdź</button><button class="btn ghost" type="button" data-act="name-skip">Nie wiem</button></form>';
+    } else if (test){
+      body += '<div class="verdict mid">Zapisano odpowiedź.</div>';
+    } else {
+      const v = st.res.q;
+      const names = esc(m.n) + (m.alt ? ' <span style="color:var(--muted)">(też: ' + esc(m.alt.join(', ')) + ')</span>' : '');
+      body += '<div class="verdict ' + (v === 2 ? 'ok' : v === 1 ? 'mid' : 'bad') + '">' + (v === 2 ? 'Dobrze!' : v === 1 ? 'Prawie – sprawdź zapis (kreski, przecinki, ogonki).' : 'Niestety nie.') +
+        '<span>' + (st.typed ? 'Twoja odpowiedź: ' + esc(st.typed) + '<br>' : '') + 'Poprawnie: ' + names + '</span></div>' + (m.info && !test ? '<p style="margin-top:10px">' + fmtF(esc(m.info)) + '</p>' : '');
+      foot = nextBtn;
+    }
+  } else if (c.kind === 'pick'){
+    const m = c.m;
+    body = '<p class="ask">Który wzór przedstawia</p><p class="target">' + esc(m.n) + '</p>' + (m.alt ? '<p class="target-sub">' + esc(m.alt.join(', ')) + '</p>' : '');
+    body += '<div class="popts">' + st.opts.map((o, k) => {
+      let cls = 'popt';
+      if (st.res && !test){ if (o.id === m.id) cls += ' right'; else if (st.picked === o.id) cls += ' wrong'; }
+      else if (st.res && test && st.picked === o.id) cls += ' chosen';
+      return '<button class="' + cls + '" data-act="pick" data-id="' + o.id + '"' + (st.res ? ' disabled' : '') + ' aria-label="Wzór ' + (k + 1) + '"><span class="k">' + (k + 1) + '</span><span class="ps">' + struct(o.s) + '</span>' + (st.res && !test ? '<small>' + esc(o.n) + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+    if (st.res && !test) foot = nextBtn;
+  } else if (c.kind === 'deg'){
+    const m = c.m;
+    body = '<p class="ask">Określ rzędowość alkoholu</p><p class="target">' + esc(m.n) + '</p><div class="show-struct">' + struct(m.s) + '</div>';
+    body += '<div class="opts">' + [1, 2, 3].map(d => {
+      let cls = 'opt';
+      if (st.res && !test){ if (d === m.deg) cls += ' right'; else if (st.picked === d) cls += ' wrong'; }
+      else if (st.res && test && st.picked === d) cls += ' chosen';
+      return '<button class="' + cls + '" data-act="degp" data-v="' + d + '"' + (st.res ? ' disabled' : '') + '><span class="k">' + d + '</span><span>' + ['', 'I-rzędowy', 'II-rzędowy', 'III-rzędowy'][d] + '</span></button>';
+    }).join('') + '</div>';
+    if (st.res && !test){ body += '<div class="verdict ' + (st.res.q === 2 ? 'ok' : 'bad') + '">' + (st.res.q === 2 ? 'Dobrze!' : 'Nie tym razem.') + '<span>Grupa –OH jest przy atomie C połączonym z ' + m.deg + ' ' + (m.deg === 1 ? 'innym atomem' : 'innymi atomami') + ' węgla.</span></div>'; foot = nextBtn; }
+  } else if (c.kind === 'mc' || c.kind === 'tf'){
+    const f = c.f, isTF = c.kind === 'tf';
+    body = '<p class="qtext">' + rich(f.q) + '</p>';
+    const opts = isTF ? [{t:'Prawda', v:0}, {t:'Fałsz', v:1}] : st.order.map(i => ({t:f.o[i], v:i}));
+    const cv = isTF ? (f.c ? 0 : 1) : f.c;
+    body += '<div class="' + (isTF ? 'tfo' : 'opts') + '">' + opts.map((o, k) => {
+      let cls = 'opt';
+      if (st.res && !test){ if (o.v === cv) cls += ' right'; else if (st.picked === o.v) cls += ' wrong'; }
+      else if (st.res && test && st.picked === o.v) cls += ' chosen';
+      return '<button class="' + cls + '" data-act="mcp" data-v="' + o.v + '"' + (st.res ? ' disabled' : '') + '><span class="k">' + (k + 1) + '</span><span>' + rich(o.t) + '</span></button>';
+    }).join('') + '</div>';
+    if (st.res && !test){ body += '<div class="verdict ' + (st.res.q === 2 ? 'ok' : 'bad') + '">' + (st.res.q === 2 ? 'Dobrze!' : 'Nie tym razem.') + (f.e ? '<span>' + rich(f.e) + '</span>' : '') + '</div>'; foot = nextBtn; }
+  } else if (c.kind === 'qa'){
+    body = '<p class="qtext">' + rich(c.f.q) + '</p>';
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><div>' + rich(c.f.a) + '</div></div>';
+    foot = shown ? grades : revealBtn;
+  } else if (c.kind === 'exp'){
+    const x = c.x;
+    body = '<p class="ask">' + esc(x.nr) + '</p><p class="target" style="font-size:1.35rem">' + fmtF(esc(x.n)) + '</p><div class="ans" style="border-top:0;padding-top:6px;margin-top:8px"><dl><dt>Odczynniki</dt><dd>' + fmtF(esc(x.odcz)) + '</dd><dt>Instrukcja</dt><dd>' + fmtF(esc(x.ins)) + '</dd></dl></div><p class="qtext" style="margin-top:14px">Co zaobserwujesz? Jaki z tego wniosek' + (x.eq ? ' i jakie równanie' : '') + '?</p>';
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><dl><dt>Obserwacje</dt><dd>' + fmtF(esc(x.obs)) + '</dd><dt>Wniosek</dt><dd>' + fmtF(esc(x.wn)) + '</dd>' + (x.eq ? '<dt>Równanie</dt><dd style="overflow-x:auto">' + x.eq.map(e => '<div>' + eqHTML(e) + '</div>').join('') + '</dd>' : '') + '</dl></div>';
+    foot = shown ? grades : revealBtn;
+  } else if (c.kind === 'rx'){
+    const r = c.r;
+    body = '<p class="ask">' + fmtF(esc(r.l)) + ' – dokończ i uzgodnij:</p><div class="eqb" style="font-size:1.15rem">' + eqHTML(r.q) + ' …</div>';
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><div class="eqb" style="font-size:1.1rem">' + eqHTML(r.a) + '</div>' + (r.nm ? '<p style="color:var(--muted)">' + esc(r.nm) + '</p>' : '') + '</div>';
+    foot = shown ? grades : revealBtn;
+  }
+  return '<div class="card">' + head + body + (foot ? '<div class="cfoot">' + foot + '</div>' : '') + '</div>';
+}
+
+/* =========================================================
+   TEST PRÓBNY
+   ========================================================= */
+const T = {active:false, items:[], i:0, done:false};
+function startTest(){
+  const pool = CARDS.filter(c => AUTO[c.kind] && UI.ttopics.includes(c.t) && scopeOK(c));
+  const wz = shuffle(pool.filter(c => GROUP[c.kind] === 'wz')), fa = shuffle(pool.filter(c => GROUP[c.kind] !== 'wz'));
+  const n = Math.min(UI.tn, pool.length), nwz = Math.min(wz.length, Math.round(n * 0.45));
+  const pick = shuffle(wz.slice(0, nwz).concat(fa.slice(0, n - nwz)));
+  T.items = pick.map(c => { const st = {c, phase:'ask', picked:null, typed:'', res:null}; if (c.kind === 'pick') st.opts = pickOptions(c.m); if (c.kind === 'mc') st.order = shuffle(c.f.o.map((_, i) => i)); return st; });
+  T.i = 0; T.active = true; T.done = false; T.r = rid();
+  NT.log({t:'round_start', r:T.r, mo:'test', se:UI.ttopics.join(',') + '|' + UI.scope + '|' + T.items.length});
+  renderTest(); window.scrollTo(0, 0);
+}
+function testAnswer(q){
+  const st = T.items[T.i]; st.res = {q};
+  NT.log({t:'answer', r:T.r, mo:'test', se:st.c.t, it:st.c.id, re:respOf(st, q), ok:q === 2, nr:q === 1, tr:1, rt:Date.now() - (st.t0 || Date.now())});
+  setTimeout(() => { if (T.items[T.i] !== st) return; testNext(); }, st.c.kind === 'name' ? 0 : 280);
+  renderTest();
+}
+function testNext(){
+  T.i++;
+  if (T.i >= T.items.length){
+    T.active = false; T.done = true;
+    NT.log({t:'round_end', r:T.r, mo:'test', re:T.items.filter(s => s.res && s.res.q === 2).length + '/' + T.items.length});
+    const now = Date.now();
+    T.items.forEach(st => { if (!st.res || st.res.q < 2){ const s = P.c[st.c.id] ? Object.assign({}, P.c[st.c.id]) : {b:0, n:0, w:0}; s.b = 1; s.d = now; s.t = now; s.w = (s.w || 0) + 1; s.n = (s.n || 0) + 1; P.c[st.c.id] = s; } });
+    Store.save(); Store.flush();
+  }
+  renderTest(); window.scrollTo(0, 0);
+}
+function testAnswerText(st){
+  const c = st.c;
+  if (c.kind === 'name') return st.typed ? esc(st.typed) : '(brak)';
+  if (c.kind === 'pick'){ const o = CMAP[st.picked]; return o ? esc(o.n) : '(brak)'; }
+  if (c.kind === 'deg') return st.picked ? ['', 'I', 'II', 'III'][st.picked] + '-rzędowy' : '(brak)';
+  if (c.kind === 'tf') return st.picked === null ? '(brak)' : (st.picked === 0 ? 'Prawda' : 'Fałsz');
+  if (c.kind === 'mc') return st.picked === null ? '(brak)' : rich(c.f.o[st.picked]);
+  return '';
+}
+function testCorrectText(c){
+  if (c.kind === 'name' || c.kind === 'pick') return esc(c.m.n) + (c.m.alt ? ' (' + esc(c.m.alt.join(', ')) + ')' : '');
+  if (c.kind === 'deg') return ['', 'I', 'II', 'III'][c.m.deg] + '-rzędowy';
+  if (c.kind === 'tf') return (c.f.c ? 'Prawda' : 'Fałsz') + (c.f.e ? ' – ' + rich(c.f.e) : '');
+  if (c.kind === 'mc') return rich(c.f.o[c.f.c]) + (c.f.e ? ' – ' + rich(c.f.e) : '');
+  return '';
+}
+function testQText(c){
+  if (c.kind === 'name') return 'Nazwa związku: <span class="fx">' + fmtF(esc(c.m.sum)) + '</span> (wzór w karcie)';
+  if (c.kind === 'pick') return 'Wybierz wzór: ' + esc(c.m.n);
+  if (c.kind === 'deg') return 'Rzędowość: ' + esc(c.m.n);
+  return rich(c.f.q);
+}
+function renderTest(){
+  if (T.active){
+    const st = T.items[T.i];
+    if (!st.t0) st.t0 = Date.now();
+    const pct = Math.round(T.i / T.items.length * 100);
+    view.innerHTML = '<div class="rv"><div class="sbar"><button class="linkbtn" data-act="tend">← Przerwij</button><div class="bar"><span style="width:' + pct + '%"></span></div><span>' + (T.i + 1) + ' / ' + T.items.length + '</span></div>' + cardHTML(st, 'test') +
+      '<p class="lead" style="margin-top:12px;font-size:.88rem;text-align:center">W teście nie ma podpowiedzi – wynik i omówienie zobaczysz na końcu.</p></div>';
+    const inp = $('#ans-input'); if (inp) inp.focus();
+    return;
+  }
+  let res = '';
+  if (T.done){
+    const ok = T.items.filter(s => s.res && s.res.q === 2).length, half = T.items.filter(s => s.res && s.res.q === 1).length;
+    const score = ok + half * 0.5, pct = Math.round(score / T.items.length * 100);
+    res = '<div class="panel"><h3>Wynik testu</h3><div class="score">' + pct + '%</div><p class="lead" style="margin:0">' + String(score).replace('.', ',') + ' / ' + T.items.length + ' pkt. Błędne odpowiedzi trafiły na początek kolejki powtórek.</p><div class="reslist">' +
+      T.items.map((st, i) => { const q = st.res ? st.res.q : 0; return '<div class="res ' + (q === 2 ? 'ok' : 'bad') + '"><div class="rq">' + (i + 1) + '. ' + testQText(st.c) + '</div><div class="ra">' + (q === 2 ? '✓ ' + testAnswerText(st) : (q === 1 ? '½ pkt · ' : '✗ ') + 'Twoja: ' + testAnswerText(st) + '<br>Poprawna: ' + testCorrectText(st.c)) + '</div></div>'; }).join('') +
+      '</div><div class="row" style="margin-top:14px"><button class="btn" data-act="tstart">Nowy test</button>' + (T.items.some(s => !s.res || s.res.q < 2) ? '<button class="btn ghost" data-act="go" data-r="powtorki">Powtórz błędy</button>' : '') + '</div></div>';
+  }
+  const chips = TORDER.map(t => '<button class="chip" style="' + topicStyle(t) + '" data-act="ttopic" data-t="' + t + '" aria-pressed="' + UI.ttopics.includes(t) + '"><span class="dot"></span>' + esc(TOPICS[t].short) + '</button>').join('');
+  const avail = CARDS.filter(c => AUTO[c.kind] && UI.ttopics.includes(c.t) && scopeOK(c)).length;
+  view.innerHTML = '<div class="rv">' + res + (T.done ? '' : '<h2>Test próbny</h2><p class="lead">Losowe pytania sprawdzane automatycznie: nazwy, wzory, rzędowość, prawda/fałsz i wybór odpowiedzi. Bez podpowiedzi w trakcie – jak na prawdziwym sprawdzianie.</p>') +
+    '<div class="panel"><h3>' + (T.done ? 'Kolejny test' : 'Ustawienia') + '</h3>' + scopeChips() + '<div class="chips" style="margin-top:10px">' + chips + '</div>' +
+    '<div class="row" style="margin-top:14px"><label for="tn-sel">Liczba pytań</label><select class="select" id="tn-sel" data-act="tn">' + [10, 15, 20, 30].map(n => '<option value="' + n + '"' + (UI.tn === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
+    '<button class="btn" data-act="tstart"' + (avail ? '' : ' disabled') + '>Rozpocznij test</button></div></div></div>';
+}
+
+/* =========================================================
+   ZWIĄZKI (atlas)
+   ========================================================= */
+function renderAtlas(){
+  const chips = ['all'].concat(TORDER.filter(t => t !== 'mix')).map(t => '<button class="chip" ' + (t !== 'all' ? 'style="' + topicStyle(t) + '"' : '') + ' data-act="atopic" data-t="' + t + '" aria-pressed="' + (UI.at === t) + '">' + (t !== 'all' ? '<span class="dot"></span>' : '') + (t === 'all' ? 'Wszystkie' : esc(TOPICS[t].short)) + '</button>').join('');
+  view.innerHTML = '<div class="atl"><div><h2 style="font-size:1.8rem;margin:0 0 4px">Związki</h2><p class="lead">Wszystkie związki z lekcji: wzór, nazwy i to, co warto o nich wiedzieć.</p></div>' +
+    '<div class="atl-tools"><input id="atlas-q" type="search" placeholder="Szukaj, np. glikol, krezol, chloro…" value="' + esc(UI.aq) + '"><div class="chips">' + chips + '</div></div><div class="agrid" id="agrid"></div></div>';
+  fillAtlas();
+}
+function fillAtlas(){
+  const q = loose(UI.aq || '');
+  const list = C.filter(m => (UI.at === 'all' || m.t === UI.at) && (!q || loose([m.n].concat(m.alt || []).join(' ')).includes(q) || loose(m.sum).includes(q)));
+  const g = $('#agrid'); if (!g) return;
+  g.innerHTML = list.length ? list.map(m => '<div class="acard" style="' + topicStyle(m.t) + '"><span class="tchip">' + esc(TOPICS[m.t].short) + (CORE_C.has(m.id) ? '' : ' <span class="lopill">mniej ważne</span>') + '</span><div class="ms">' + struct(m.s) + '</div><div><h4>' + esc(m.n) + '</h4>' + (m.alt ? '<div class="alt">' + esc(m.alt.join(', ')) + '</div>' : '') + '<div class="sum">wzór sumaryczny: <span class="fx">' + fmtF(esc(m.sum)) + '</span>' + (m.deg ? ' · alkohol ' + ['', 'I', 'II', 'III'][m.deg] + '-rzędowy' : '') + '</div></div>' + (m.info ? '<div class="inf">' + fmtF(esc(m.info)) + '</div>' : '') + '</div>').join('') : '<p class="lead">Nic nie pasuje do wyszukiwania.</p>';
+}
+
+/* =========================================================
+   ZDARZENIA
+   ========================================================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act],[data-route]');
+  if (!b) return;
+  if (b.dataset.route){ if (route === b.dataset.route && !S.active && !T.active) return; go(b.dataset.route); return; }
+  const act = b.dataset.act;
+  const ctxTest = route === 'test' && T.active;
+  const st = ctxTest ? T.items[T.i] : S.cur;
+  switch (act){
+    case 'lesson': lessonIx = +b.dataset.i; saveUI(); go('nauka'); break;
+    case 'lesson-done': { const id = L[lessonIx].id; P.l[id] = !P.l[id]; Store.save(); renderLearn(); break; }
+    case 'review-topic': UI.topics = [b.dataset.t]; UI.groups = ['wz','fa','ex','rx']; saveUI(); go('powtorki'); startSession(); break;
+    case 'go': go(b.dataset.r); break;
+    case 'lq': { const k = b.dataset.key; LQ[k].picked = +b.dataset.v;
+      const [lid, fid] = k.split(':'), f = FMAP[fid], cv = f.ty === 'tf' ? (f.c ? 0 : 1) : f.c;
+      NT.log({t:'answer', mo:'lekcja', se:lid, it:'f_' + fid, re:String(LQ[k].picked), ok:LQ[k].picked === cv, tr:1});
+      const y = window.scrollY; renderLearn(); window.scrollTo(0, y); break; }
+    case 'topic': break;
+    case 'group': { const g = b.dataset.g; UI.groups = UI.groups.includes(g) ? UI.groups.filter(x => x !== g) : UI.groups.concat(g); if (!UI.groups.length) UI.groups = [g]; saveUI(); renderReview(); break; }
+    case 'scope': UI.scope = b.dataset.v; saveUI(); if (route === 'test') renderTest(); else renderReview(); break;
+    case 'start': startSession(); break;
+    case 'start-weak': startSession('weak'); break;
+    case 'end': S.active = false; S.cur = null; NT.log({t:'round_end', r:S.r, mo:modeOf(), re:'przerwana ' + S.ok + '/' + (S.ok + S.mid + S.bad)}); renderReview(); break;
+    case 'reveal': if (st){ st.phase = 'shown'; NT.log({t:'reveal', r:S.r, mo:modeOf(), se:st.c.t, it:st.c.id, rt:Date.now() - st.t0}); renderReview(); } break;
+    case 'grade': if (st){ answerCard(+b.dataset.q); nextCard(); } break;
+    case 'next': if (ctxTest) testNext(); else nextCard(); break;
+    case 'name-skip': if (st){ st.typed = ''; st.res = {q:0}; if (ctxTest) testAnswer(0); else { answerCard(0); renderReview(); } } break;
+    case 'pick': if (st && !st.res){ st.picked = b.dataset.id; const q = st.picked === st.c.m.id ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
+    case 'degp': if (st && !st.res){ st.picked = +b.dataset.v; const q = st.picked === st.c.m.deg ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
+    case 'mcp': if (st && !st.res){ st.picked = +b.dataset.v; const f = st.c.f; const cv = st.c.kind === 'tf' ? (f.c ? 0 : 1) : f.c; const q = st.picked === cv ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
+    case 'tstart': startTest(); break;
+    case 'tend': NT.log({t:'round_end', r:T.r, mo:'test', re:'przerwany ' + T.i + '/' + T.items.length}); T.active = false; T.done = false; renderTest(); break;
+    case 'ttopic': { const t = b.dataset.t; UI.ttopics = UI.ttopics.includes(t) ? UI.ttopics.filter(x => x !== t) : UI.ttopics.concat(t); if (!UI.ttopics.length) UI.ttopics = [t]; saveUI(); renderTest(); break; }
+    case 'atopic': UI.at = b.dataset.t; renderAtlas(); break;
+    case 'reset-ask': $('#reset-area').innerHTML = 'Na pewno wyzerować wszystkie postępy? <button class="linkbtn danger" data-act="reset-yes" id="reset-yes">Tak, wyzeruj</button> <button class="linkbtn" data-act="reset-no" id="reset-no">Anuluj</button>'; break;
+    case 'reset-no': $('#reset-area').innerHTML = '<button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button>'; break;
+    case 'reset-yes': P = {v:1, c:{}, l:{}}; Store.save(); Store.flush(); S.active = false; T.active = false; $('#reset-area').innerHTML = 'Wyzerowano. <button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button>'; render(); break;
+  }
+});
+document.addEventListener('change', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'topic'){ const t = b.dataset.t; UI.topics = b.checked ? UI.topics.concat(t) : UI.topics.filter(x => x !== t); if (!UI.topics.length) UI.topics = [t]; saveUI(); renderReview(); }
+  if (b.dataset.act === 'tn'){ UI.tn = +b.value; saveUI(); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-act="name-form"]'); if (!f) return;
+  e.preventDefault();
+  const ctxTest = route === 'test' && T.active, st = ctxTest ? T.items[T.i] : S.cur;
+  if (!st || st.res) return;
+  st.typed = $('#ans-input').value.trim();
+  if (!st.typed) { $('#ans-input').focus(); return; }
+  const q = checkName(st.c.m, st.typed);
+  st.res = {q};
+  if (ctxTest) testAnswer(q); else { answerCard(q); renderReview(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'atlas-q'){ UI.aq = e.target.value; fillAtlas(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const inInput = e.target.matches('input,select,textarea');
+  const ctxTest = route === 'test' && T.active;
+  const st = ctxTest ? T.items[T.i] : (route === 'powtorki' && S.active ? S.cur : null);
+  if (!st) return;
+  if (inInput){ return; }
+  const k = e.key;
+  if ((k === 'Enter' || k === ' ') && e.target.closest('button,a,label')) return;
+  const c = st.c;
+  const self = c.kind === 'draw' || c.kind === 'qa' || c.kind === 'exp' || c.kind === 'rx';
+  const click = sel => { const el = $(sel); if (el){ e.preventDefault(); el.click(); } };
+  if (self && !ctxTest){
+    if (st.phase === 'ask' && (k === ' ' || k === 'Enter')) return click('[data-act="reveal"]');
+    if (st.phase === 'shown' && ['1','2','3'].includes(k)) return click('[data-act="grade"][data-q="' + (+k - 1) + '"]');
+    return;
+  }
+  if (st.res && (k === 'Enter' || k === ' ')) return click('[data-act="next"]');
+  if (!st.res && /^[1-4]$/.test(k)){
+    const btns = document.querySelectorAll('.card .opt:not([disabled]), .card .popt:not([disabled])');
+    const el = btns[+k - 1]; if (el){ e.preventDefault(); el.click(); }
+  }
+});
+
+/* start */
+Store.init();
+parseHash();
+render();
+if (NT.enabled()){ const w = $('#consent-wrap'), cb = $('#consent'); w.hidden = false; cb.checked = NT.consent(); cb.onchange = e => NT.setConsent(e.target.checked); }
+</script>
+<script data-goatcounter="https://vegesalmon-nauka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
