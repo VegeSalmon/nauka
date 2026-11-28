@@ -11,6 +11,8 @@ Darmowe quizy i materiały do nauki, robione przy okazji własnej nauki do szko�
 | Geografia | Rzeki Polski (48 rzek): nauka, klikanie, wpisywanie; sekcje regionalne + wszystkie naraz | [`geografia/rzeki/`](geografia/rzeki/) |
 | Biologia | Zmienność i mutacje: ściąga + quiz (26 pytań, błędne wracają) | [`biologia/mutacje/`](biologia/mutacje/) |
 | Chemia | Fluorowcopochodne, alkohole, fenole: 6 lekcji, 346 fiszek z powtórkami rozłożonymi w czasie (183 ważne, reszta oznaczona jako mniej ważna), test próbny, atlas 64 związków | [`chemia/pochodne-weglowodorow/`](chemia/pochodne-weglowodorow/) |
+| Geografia | Rzeźba, klimat, wody i Bałtyk (środowisko przyrodnicze Polski): fiszki, quiz (39 pytań), 74 fiszki, układanie po kolei, ściąga | [`geografia/srodowisko-polski/`](geografia/srodowisko-polski/) |
+| Historia | Totalitaryzmy i Wielki Kryzys (1917–1939): fiszki, quiz z wyjaśnieniami (48 pytań), 81 fiszek, oś czasu, ściąga | [`historia/totalitaryzmy/`](historia/totalitaryzmy/) |
 
 ## Zasady
 
@@ -47,3 +49,5 @@ Typy zdarzeń: `answer`, `reveal` (pokazanie dobrej odpowiedzi po 3 pomyłkach),
 - Rzeki: © współtwórcy [OpenStreetMap](https://www.openstreetmap.org/copyright), licencja ODbL. Pobrane przez Overpass API, zrzutowane do układu PUWG 1992 i uproszczone. Krótkie przerwy (odcinki przez jeziora i zbiorniki) połączone prostymi odcinkami.
 - Granice państw i jeziora: [Natural Earth](https://www.naturalearthdata.com/) (domena publiczna).
 - Chemia (pochodne węglowodorów): treść, wzory i rysunki własne; zakres i numeracja doświadczeń jak w podręczniku „To jest chemia 2”, zakres podstawowy, rozdz. 7–10.
+- Geografia (środowisko przyrodnicze Polski): treść własnymi słowami; zakres i liczby jak w podręczniku „Oblicza geografii 3”, zakres podstawowy, dział I, tematy 4–8.
+- Historia (totalitaryzmy i Wielki Kryzys): treść własnymi słowami; zakres jak w podręczniku „Poznać przeszłość 3”, rozdz. VI.
