@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aldehydy i ketony · Nauka</title>
+<meta name="description" content="Darmowe lekcje, fiszki i test próbny: aldehydy i ketony – nazwy, wzory, próby Tollensa i Trommera, utlenianie alkoholi. Chemia, liceum i technikum, zakres podstawowy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600&family=Schibsted+Grotesk:wght@600;800&display=swap">
+<style>
+/* Layout: zeszyt w kratkę – treść leży na kratce, interaktywne karty na białych kartkach; wzory „długopisem” */
+:root{
+  --paper:#F6F8F5; --grid:rgba(52,92,150,.075); --surface:#FFFFFF; --surface-2:#EEF2EF;
+  --ink:#1A222B; --muted:#58636F; --line:#D6DDE3;
+  --pen:#1E4FB5; --on-pen:#FFFFFF; --hl:#E6F174; --note-bg:#FAFCE3;
+  --ok:#1A7A45; --ok-bg:#E1F2E7; --bad:#B8372D; --bad-bg:#FAE5E2; --warn:#9A5800; --warn-bg:#FFF0D6;
+  --t-al:#B4621A; --t-ke:#7446BE; --t-ut:#12806A; --t-mix:#56616E; --on-t:#FFFFFF;
+  --f-disp:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --shadow:0 1px 0 rgba(20,40,80,.04),0 12px 32px -20px rgba(20,40,80,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10151A; --grid:rgba(150,180,220,.055); --surface:#182028; --surface-2:#1F2832;
+    --ink:#E5E9EE; --muted:#9AA5B1; --line:#2A3440;
+    --pen:#93B4FF; --on-pen:#0C1320; --hl:rgba(214,232,80,.32); --note-bg:rgba(214,232,80,.07);
+    --ok:#5CC98D; --ok-bg:rgba(92,201,141,.13); --bad:#F27C70; --bad-bg:rgba(242,124,112,.13); --warn:#F0B45C; --warn-bg:rgba(240,180,92,.11);
+    --t-al:#EDA45E; --t-ke:#B697F2; --t-ut:#3FC4A6; --t-mix:#9AA5B1; --on-t:#0C1320;
+    --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10151A; --grid:rgba(150,180,220,.055); --surface:#182028; --surface-2:#1F2832;
+  --ink:#E5E9EE; --muted:#9AA5B1; --line:#2A3440;
+  --pen:#93B4FF; --on-pen:#0C1320; --hl:rgba(214,232,80,.32); --note-bg:rgba(214,232,80,.07);
+  --ok:#5CC98D; --ok-bg:rgba(92,201,141,.13); --bad:#F27C70; --bad-bg:rgba(242,124,112,.13); --warn:#F0B45C; --warn-bg:rgba(240,180,92,.11);
+  --t-al:#EDA45E; --t-ke:#B697F2; --t-ut:#3FC4A6; --t-mix:#9AA5B1; --on-t:#0C1320;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.55;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;letter-spacing:-.01em;line-height:1.2}
+mark{background:linear-gradient(transparent 56%,var(--hl) 56%);color:inherit;padding:0 .1em}
+b{font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--pen);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:10px;flex-wrap:wrap}
+.brand{min-width:0}
+.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.brand h1{font-weight:800;font-size:1.28rem;margin:0}
+.back{color:var(--pen);text-decoration:none;font-weight:700;letter-spacing:.02em}
+.back:hover{text-decoration:underline}
+details.lo{margin:20px 0;border:1.5px dashed var(--line);border-radius:12px}
+details.lo>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-disp);font-weight:600;font-size:1.08rem;color:var(--muted)}
+details.lo>summary::-webkit-details-marker{display:none}
+details.lo>summary::after{content:"pokaż";margin-left:auto;font-family:var(--f-body);font-size:.8rem;font-weight:700;color:var(--pen)}
+details.lo[open]>summary::after{content:"zwiń"}
+details.lo>.lob{padding:0 14px 8px}
+details.lo[open]{background:var(--surface)}
+.lopill{font-family:var(--f-body);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.foot a{color:var(--pen)}
+.chk{display:inline-flex;gap:6px;align-items:center}
+.tabs{display:flex;gap:3px;background:var(--surface-2);padding:4px;border-radius:11px}
+.tab{border:0;background:transparent;font-family:var(--f-disp);font-weight:600;font-size:.98rem;color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.tab .cnt[hidden]{display:none}
+.tab .cnt{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--pen);color:var(--on-pen);font-family:var(--f-body);font-size:.75rem;font-weight:700;line-height:1.5}
+@media (max-width:720px){.top .wrap{flex-direction:column;align-items:stretch;gap:8px}.brand h1{font-size:1.1rem}.tabs{width:100%}.tab{flex:1;padding:8px 4px;font-size:.92rem}}
+
+main{padding-block:26px 40px;min-height:60vh}
+.foot{padding-block:18px 28px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-top:1px solid var(--line)}
+.foot .sp{flex:1}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;font-size:.85rem}
+.linkbtn.danger{color:var(--bad)}
+
+/* buttons */
+.btn{font-weight:700;font-size:1rem;border-radius:10px;padding:11px 18px;border:1.5px solid var(--pen);background:var(--pen);color:var(--on-pen);cursor:pointer;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--pen)}
+.btn.small{padding:7px 12px;font-size:.92rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.kbd{font-size:.72rem;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.7}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* chemistry */
+.fx{font-family:var(--f-body);color:var(--pen);white-space:nowrap}
+.fx sub,.eq sub,.chem sub,.at sub{font-size:.72em;line-height:0}
+.fx sup,.eq sup{font-size:.7em;line-height:0}
+.chem{display:inline-grid;align-items:center;color:var(--pen);font-size:1.12rem;line-height:1.15;font-family:var(--f-body)}
+.chem .at{justify-self:stretch;display:flex;align-items:center;white-space:nowrap}
+.chem .lab{justify-self:start;white-space:nowrap}
+.chem .fill{flex:1 1 0;min-width:0;margin-left:.12em}
+.chem .hb{justify-self:stretch;min-width:.95em;margin-right:.12em}
+.l1{height:0;border-top:1.6px solid currentColor}
+.l2{height:5px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor}
+.l3{height:8px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat}
+.chem .fill.l1:empty,.chem .hb.l1{align-self:center}
+.chem .vb{justify-self:start;width:0;height:.8em;border-left:1.6px solid currentColor;margin-left:.31em}
+.chem .vb.v2{width:5px;border-right:1.6px solid currentColor;margin-left:calc(.31em - 3px)}
+.chem .br{align-self:stretch;width:.32em;border:1.6px solid currentColor;min-height:1.5em}
+.chem .brl{border-right:0;margin-right:.1em}
+.chem .brr{border-left:0;margin-left:.1em}
+.chem .brn{align-self:end;font-size:.75em;padding-left:.1em}
+.ring{color:var(--pen);overflow:visible;max-width:100%;height:auto}
+.ring .rg{fill:none;stroke:currentColor;stroke-width:1.6}
+.ring text{fill:currentColor;font-family:var(--f-body);font-size:13px}
+.ring .rn{fill:var(--muted);font-size:8px}
+.eq{font-family:var(--f-body);color:var(--pen);white-space:nowrap;font-size:1.06rem}
+.arr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .4em;line-height:1;position:relative;top:-.15em}
+.arr-l{font-size:.64em;color:var(--muted);white-space:nowrap;min-height:1.05em;padding:0 .2em}
+.arr-a{font-size:1.15em}
+.eqb{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 14px;overflow-x:auto;margin:10px 0}
+.eqb .eqh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:4px;font-weight:700;letter-spacing:.02em}
+.eqb .eqn{font-size:.85rem;color:var(--muted);margin-top:3px}
+
+/* molecules */
+.gal{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.mol{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-width:0;max-width:100%}
+.mol .ms{display:flex;align-items:center;justify-content:center;min-height:56px;max-width:100%;overflow-x:auto}
+.mol figcaption{text-align:center;font-size:.92rem;font-weight:700;line-height:1.25}
+.mol figcaption small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.degb{display:inline-block;margin-top:3px;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.solo{display:inline-flex;margin:12px 0}
+
+/* learn */
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;align-items:start}
+.lnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px);display:flex;flex-direction:column;gap:4px}
+.lnav h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 6px;font-family:var(--f-body)}
+.litem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:transparent;padding:9px 10px;border-radius:9px;cursor:pointer;color:var(--ink)}
+.litem:hover{background:var(--surface)}
+.litem[aria-current="true"]{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+.litem .num{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:var(--on-t);background:var(--tc)}
+.litem .lt{font-weight:700;font-size:.93rem;line-height:1.25}
+.litem .ls{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.litem .done{font-size:.78rem;font-weight:700;color:var(--ok)}
+.planbox{margin-top:14px;padding:12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.planbox b{color:var(--ink)}
+.planbox ol{margin:6px 0 0;padding-left:18px}
+@media (max-width:860px){
+  .learn{grid-template-columns:minmax(0,1fr);gap:18px}
+  .lnav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;gap:6px}
+  .lnav h2,.planbox{display:none}
+  .litem{min-width:210px}
+}
+.lesson{max-width:760px;min-width:0}
+.lesson .lh{margin-bottom:6px;color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lesson h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 14px;font-weight:800}
+.lesson h3{font-size:1.22rem;margin:30px 0 8px;display:flex;align-items:center;gap:10px}
+.lesson h3::before{content:"";width:12px;height:12px;flex:0 0 12px;background:var(--tc);border-radius:2px}
+.lesson p,.lesson li{max-width:68ch}
+.lesson ul{padding-left:20px}
+.lesson li{margin:4px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.6px solid var(--pen);color:var(--pen);display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-top:1px}
+.note,.warn{border-radius:9px;padding:10px 16px 12px;margin:14px 0;max-width:68ch}
+.note{background:var(--note-bg);border:1px solid var(--line)}
+.note::before,.warn::before{content:"Zapamiętaj!";display:block;font-family:var(--f-hand);font-size:1.45rem;line-height:1.1;color:var(--pen);margin-bottom:2px}
+.warn{background:var(--warn-bg);border:1px solid transparent}
+.warn::before{content:"Uwaga!";color:var(--warn)}
+.warn.trap::before{content:"Pułapka!"}
+.cap{font-size:.86rem;color:var(--muted);margin-top:-6px}
+.tblw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tblw table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tblw th,.tblw td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tblw tr:last-child td{border-bottom:0}
+.tblw th{background:var(--surface-2);font-weight:700;font-size:.85rem}
+.tblw td:first-child{font-weight:700}
+.tblw .num{font-variant-numeric:tabular-nums}
+.exp{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.exp .eh{padding:10px 16px;background:var(--surface-2);font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.exp .eh span{font-family:var(--f-hand);font-size:1.35rem;color:var(--pen);font-weight:600;line-height:1}
+.exp dl{margin:0;padding:12px 16px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 14px}
+.exp dt{font-weight:700;font-size:.85rem;color:var(--muted);padding-top:2px}
+.exp dd{margin:0;min-width:0}
+@media (max-width:560px){.exp dl{grid-template-columns:minmax(0,1fr)}.exp dt{padding-top:6px}}
+.lend{margin:30px 0 0;padding:18px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lend h3{margin-top:0}
+.lq{border-top:1px dashed var(--line);padding:14px 0}
+.lq:first-of-type{border-top:0}
+.lq .qq{font-weight:700;margin-bottom:8px}
+
+/* review */
+.rv{max-width:760px;margin:0 auto}
+.rv h2{font-size:1.8rem;margin:0 0 4px;font-weight:800}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h3{margin:0 0 10px;font-size:1rem;font-family:var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.trow:first-of-type{border-top:0}
+.tgl{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}
+.tgl input{width:20px;height:20px;accent-color:var(--pen);margin:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--tc);flex:0 0 10px}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.bar .m{background:var(--tc)}
+.bar .s{background:var(--tc);opacity:.35}
+.tnums{font-size:.82rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tdesc{grid-column:2/4;font-size:.82rem;color:var(--muted);margin-top:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--pen);color:var(--pen);background:var(--note-bg)}
+.big-stats{display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 16px}
+.big-stats div{font-size:.82rem;color:var(--muted)}
+.big-stats b{display:block;font-family:var(--f-disp);font-size:1.7rem;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+
+.sbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sbar .bar{flex:1}
+.sbar .bar span{background:var(--pen)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,4vw,30px) 20px;box-shadow:var(--shadow)}
+.ch{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.kind{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.tchip{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;font-weight:700;color:var(--tc)}
+.tchip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.ask{color:var(--muted);margin:0 0 6px}
+.target{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.35rem,4.5vw,1.9rem);margin:0;line-height:1.2;overflow-wrap:anywhere}
+.target-sub{color:var(--muted);margin:2px 0 0}
+.qtext{font-size:1.15rem;font-weight:700;margin:0 0 4px;line-height:1.4}
+.show-struct{display:flex;justify-content:center;padding:18px 0 8px;overflow-x:auto}
+.show-struct .chem{font-size:1.45rem}
+.ans{margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line)}
+.ans .lbl{font-family:var(--f-hand);font-size:1.4rem;color:var(--pen);line-height:1;margin-bottom:6px}
+.ans p{margin:6px 0}
+.ans dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}
+.ans dt{font-weight:700;color:var(--muted);font-size:.85rem;padding-top:2px}
+.ans dd{margin:0;min-width:0}
+@media (max-width:560px){.ans dl{grid-template-columns:minmax(0,1fr)}}
+.cfoot{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.grade{border-radius:10px;padding:11px 8px;font-weight:700;cursor:pointer;border:1.5px solid;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.grade small{font-weight:400;font-size:.75rem;opacity:.8}
+.g0{border-color:var(--bad);color:var(--bad)} .g0:hover{background:var(--bad-bg)}
+.g1{border-color:var(--warn);color:var(--warn)} .g1:hover{background:var(--warn-bg)}
+.g2{border-color:var(--ok);color:var(--ok)} .g2:hover{background:var(--ok-bg)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.35}
+.opt:hover:not([disabled]){border-color:var(--pen)}
+.opt .k{width:24px;height:24px;border-radius:6px;background:var(--surface-2);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.chosen{border-color:var(--pen);background:var(--note-bg)}
+.popts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.popt{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:16px 8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;overflow:hidden}
+.popt:hover:not([disabled]){border-color:var(--pen)}
+.popt .k{align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--muted)}
+.popt .ps{display:flex;justify-content:safe center;align-items:center;min-height:70px;max-width:100%;overflow-x:auto}
+@media (max-width:560px){.popts{grid-template-columns:1fr}.popt{flex-direction:row;padding:10px 12px}.popt .ps{flex:1;min-height:56px}}
+.popt.right{border-color:var(--ok);background:var(--ok-bg)}
+.popt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.popt.chosen{border-color:var(--pen);background:var(--note-bg)}
+.popt[disabled]{cursor:default}
+.tfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tfo .opt{grid-template-columns:28px minmax(0,1fr);justify-content:center;font-weight:700}
+.typed{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.typed input{flex:1 1 220px;min-width:0;font:inherit;font-size:1.1rem;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.typed input:focus{outline:none;border-color:var(--pen)}
+.verdict{border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:700}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.verdict.mid{background:var(--warn-bg);color:var(--warn)}
+.verdict span{display:block;font-weight:400;color:var(--ink);margin-top:3px}
+.hint{font-size:.8rem;color:var(--muted);margin-left:auto}
+@media (max-width:560px){.hint{display:none}}
+.empty{text-align:center;padding:30px 10px}
+.empty .big{font-family:var(--f-hand);font-size:2rem;color:var(--pen);line-height:1.1}
+.reslist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.res{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:10px 14px;background:var(--surface)}
+.res.ok{border-left-color:var(--ok)} .res.bad{border-left-color:var(--bad)}
+.res .rq{font-weight:700}
+.res .ra{font-size:.9rem;color:var(--muted);margin-top:3px}
+.score{font-family:var(--f-disp);font-weight:800;font-size:3rem;line-height:1;margin:6px 0}
+.select{font:inherit;padding:8px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+
+/* atlas */
+.atl{display:flex;flex-direction:column;gap:14px}
+.atl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.atl-tools input{flex:1 1 220px;min-width:0;font:inherit;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.acard .ms{display:flex;justify-content:center;align-items:center;min-height:84px;overflow-x:auto;padding:4px 0}
+.acard h4{margin:0;font-size:1rem;font-family:var(--f-disp);overflow-wrap:anywhere}
+.acard .alt{font-size:.85rem;color:var(--muted)}
+.acard .inf{font-size:.86rem;line-height:1.45}
+.acard .sum{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:rise .22s ease-out}
+  @keyframes rise{from{transform:translateY(6px)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="eyebrow"><a class="back" href="../../">← Nauka</a> · Chemia, zakres podstawowy</div>
+      <h1>Aldehydy i ketony</h1>
+    </div>
+    <nav class="tabs" aria-label="Sekcje">
+      <button class="tab" data-route="nauka" id="tab-nauka">Nauka</button>
+      <button class="tab" data-route="powtorki" id="tab-powtorki">Powtórki<span class="cnt" id="due-cnt" hidden></span></button>
+      <button class="tab" data-route="test" id="tab-test">Test</button>
+      <button class="tab" data-route="zwiazki" id="tab-zwiazki">Związki</button>
+    </nav>
+  </div>
+</header>
+<main id="view" class="wrap"></main>
+<footer class="foot wrap">
+  <span>Treść własna; zakres według podstawy programowej (chemia, zakres podstawowy, dział XV: związki karbonylowe), pod podręcznik „To jest chemia 2”. Znalazłeś błąd? Napisz w <a href="https://github.com/VegeSalmon/nauka/issues">zgłoszeniach na GitHubie</a>. <a href="../../prywatnosc/">Prywatność</a>.</span>
+  <span id="store-status">Postępy zapisują się w tej przeglądarce.</span>
+  <span class="chk" id="consent-wrap" hidden><label class="chk"><input type="checkbox" id="consent"> zapisuj anonimowo moje postępy</label> <a href="../../prywatnosc/">jak to działa</a></span>
+  <span class="sp"></span>
+  <span id="reset-area"><button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button></span>
+</footer>
+
+<script src="../../track.js"></script>
+<script>
+'use strict';
+/* Anonimowe zdarzenia dla strony Nauka (track.js); bez track.js wszystko działa tak samo */
+const NT = window.NaukaTrack || {init(){}, log(){}, enabled(){ return false; }, consent(){ return false; }, setConsent(){}};
+NT.init('chem/karbonylowe');
+const rid = () => Math.random().toString(36).slice(2, 10);
+const modeOf = () => S.mode === 'weak' ? 'slabe' : 'powt';
+function respOf(st, q){
+  const k = st.c.kind;
+  if (k === 'name') return String(st.typed || '').slice(0, 60);
+  if (k === 'pick') return String(st.picked || '');
+  if (k === 'deg' || k === 'mc' || k === 'tf') return st.picked === null ? '' : String(st.picked);
+  return 'self:' + q;
+}
+/* =========================================================
+   DANE – aldehydy i ketony, chemia, zakres podstawowy (podstawa programowa XV)
+   ========================================================= */
+const TOPICS = {
+  al:{name:'Aldehydy', short:'Aldehydy'},
+  ke:{name:'Ketony', short:'Ketony'},
+  ut:{name:'Utlenianie alkoholi', short:'Utlenianie alkoholi'},
+  mix:{name:'Porównania, odróżnianie i obliczenia', short:'Porównania'}
+};
+const TORDER = ['al','ke','ut','mix'];
+const OXT = {1:'aldehyd', 2:'keton', 3:'nie utlenia się'};
+
+/* Związki. s.a – łańcuch główny, s.b – wiązania (- = #), s.u / s.d – podstawniki nad / pod atomem (indeks od 0; „=O” – wiązanie podwójne), s.r – pierścień (pozycje 1–6).
+   gr – wzór grupowy, deg – rzędowość alkoholu, ox – produkt utleniania CuO */
+const C = [
+ // ---------- aldehydy
+ {id:'metanal',t:'al',n:'metanal',alt:['formaldehyd','aldehyd mrówkowy'],sum:'CH2O',gr:'HCHO',s:{a:['H','C','H'],u:{1:'=O'}},g:'c12',info:'Gaz o ostrym, duszącym zapachu, bardzo dobrze rozpuszczalny w wodzie, toksyczny. Jego wodny roztwór (ok. 37–40%) to formalina. Jedyny aldehyd, w którym grupa –CHO jest połączona z atomem wodoru, a nie z grupą węglowodorową.'},
+ {id:'etanal',t:'al',n:'etanal',alt:['aldehyd octowy','acetaldehyd'],sum:'C2H4O',gr:'CH3CHO',s:{a:['CH3','C','H'],u:{1:'=O'}},g:'c12',info:'Bezbarwna, bardzo lotna ciecz (wrze ok. 20 °C) o ostrym zapachu, dobrze rozpuszczalna w wodzie. Powstaje z utleniania etanolu. Po utlenieniu daje kwas octowy (etanowy).'},
+ {id:'propanal',t:'al',n:'propanal',alt:['aldehyd propionowy'],sum:'C3H6O',gr:'CH3CH2CHO',s:{a:['CH3','CH2','C','H'],u:{2:'=O'}},g:'c3',info:'Izomer propanonu – oba mają wzór C3H6O. Powstaje z utleniania propan-1-olu.'},
+ {id:'butanal',t:'al',n:'butanal',alt:['aldehyd masłowy'],sum:'C4H8O',gr:'CH3CH2CH2CHO',s:{a:['CH3','CH2','CH2','C','H'],u:{3:'=O'}},g:'c4',info:'Izomery C4H8O: butanal, 2-metylopropanal (aldehydy) i butanon (keton).'},
+ {id:'2-metylopropanal',t:'al',n:'2-metylopropanal',sum:'C4H8O',gr:'CH3CH(CH3)CHO',s:{a:['CH3','CH','C','H'],u:{2:'=O'},d:{1:'CH3'}},g:'c4',info:'Numerację zaczyna się od atomu C grupy aldehydowej (to zawsze C1), więc lokantu grupy –CHO się nie podaje. Izomer szkieletowy butanalu.'},
+ {id:'pentanal',t:'al',n:'pentanal',sum:'C5H10O',gr:'CH3(CH2)3CHO',s:{a:['CH3','CH2','CH2','CH2','C','H'],u:{4:'=O'}},g:'c5a'},
+ {id:'3-metylobutanal',t:'al',n:'3-metylobutanal',sum:'C5H10O',gr:'CH3CH(CH3)CH2CHO',s:{a:['CH3','CH','CH2','C','H'],u:{3:'=O'},d:{1:'CH3'}},g:'c5a',info:'Łańcuch główny ma 4 atomy C razem z węglem grupy –CHO. Numeracja od –CHO, więc metyl jest przy C3.'},
+ {id:'2-metylobutanal',t:'al',n:'2-metylobutanal',sum:'C5H10O',gr:'CH3CH2CH(CH3)CHO',s:{a:['CH3','CH2','CH','C','H'],u:{3:'=O'},d:{2:'CH3'}},g:'c5a',k:'dn'},
+ {id:'22-dimetylopropanal',t:'al',n:'2,2-dimetylopropanal',sum:'C5H10O',gr:'(CH3)3CCHO',s:{a:['CH3','C','C','H'],u:{1:'CH3',2:'=O'},d:{1:'CH3'}},g:'c5a',k:'dn',info:'Czwarty aldehyd o wzorze C5H10O (obok pentanalu, 2-metylobutanalu i 3-metylobutanalu).'},
+ {id:'benzaldehyd',t:'al',n:'benzaldehyd',alt:['aldehyd benzoesowy','benzenokarbaldehyd','benzenokarboaldehyd'],sum:'C7H6O',gr:'C6H5CHO',s:{r:{1:'CHO'}},g:'ar',info:'Najprostszy aldehyd aromatyczny: grupa –CHO jest połączona z pierścieniem benzenowym. Pachnie gorzkimi migdałami – dodatek zapachowy i smakowy. Po utlenieniu daje kwas benzoesowy.'},
+ // ---------- ketony
+ {id:'propanon',t:'ke',n:'propanon',alt:['aceton','keton dimetylowy'],sum:'C3H6O',gr:'CH3COCH3',s:{a:['CH3','C','CH3'],u:{1:'=O'}},g:'c3',info:'Najprostszy keton. Bezbarwna, lotna (wrze ok. 56 °C), łatwopalna ciecz o charakterystycznym zapachu; miesza się z wodą w każdym stosunku. Bardzo dobry rozpuszczalnik: zmywacze do paznokci, rozcieńczalniki farb i lakierów, kleje. Powstaje z utleniania propan-2-olu.'},
+ {id:'butanon',t:'ke',n:'butanon',alt:['butan-2-on','keton etylowo-metylowy'],sum:'C4H8O',gr:'CH3COCH2CH3',s:{a:['CH3','C','CH2','CH3'],u:{1:'=O'}},g:'c4',info:'Lokant można pominąć: w łańcuchu 4 C grupa C=O ketonu może być tylko przy C2 (przy C1 byłby to aldehyd). Rozpuszczalnik farb i klejów. Powstaje z utleniania butan-2-olu.'},
+ {id:'pentan-2-on',t:'ke',n:'pentan-2-on',sum:'C5H10O',gr:'CH3COCH2CH2CH3',s:{a:['CH3','C','CH2','CH2','CH3'],u:{1:'=O'}},g:'c5k',info:'Numeracja od strony bliższej grupie C=O – dlatego 2, a nie 4.'},
+ {id:'pentan-3-on',t:'ke',n:'pentan-3-on',alt:['keton dietylowy'],sum:'C5H10O',gr:'CH3CH2COCH2CH3',s:{a:['CH3','CH2','C','CH2','CH3'],u:{2:'=O'}},g:'c5k',info:'Izomer położenia pentan-2-onu.'},
+ {id:'3-metylobutan-2-on',t:'ke',n:'3-metylobutan-2-on',sum:'C5H10O',gr:'CH3COCH(CH3)CH3',s:{a:['CH3','C','CH','CH3'],u:{1:'=O'},d:{2:'CH3'}},g:'c5k',info:'Numeracja od strony bliższej grupie C=O: C=O przy C2, metyl przy C3. Izomer szkieletowy pentan-2-onu.'},
+ {id:'4-metylopentan-2-on',t:'ke',n:'4-metylopentan-2-on',sum:'C6H12O',gr:'CH3COCH2CH(CH3)CH3',s:{a:['CH3','C','CH2','CH','CH3'],u:{1:'=O'},d:{3:'CH3'}},g:'c5k',k:'dn'},
+ {id:'acetofenon',t:'ke',n:'1-fenyloetanon',alt:['acetofenon','fenyloetanon','1-fenyloetan-1-on','keton metylowo-fenylowy'],sum:'C8H8O',gr:'C6H5COCH3',s:{r:{1:'CO–CH3'}},g:'ar',k:'dn',info:'Keton aromatyczny: grupa C=O jest połączona z pierścieniem benzenowym i grupą metylową. Składnik zapachowy.'},
+ // ---------- alkohole do utleniania (karty „co powstanie?”)
+ {id:'etanol',t:'ut',n:'etanol',alt:['alkohol etylowy'],sum:'C2H6O',gr:'CH3CH2OH',s:{a:['CH3','CH2','OH']},deg:1,ox:'etanal',k:'-'},
+ {id:'propan-1-ol',t:'ut',n:'propan-1-ol',sum:'C3H8O',gr:'CH3CH2CH2OH',s:{a:['CH3','CH2','CH2','OH']},deg:1,ox:'propanal',k:'-'},
+ {id:'propan-2-ol',t:'ut',n:'propan-2-ol',alt:['izopropanol'],sum:'C3H8O',gr:'CH3CH(OH)CH3',s:{a:['CH3','CH','CH3'],d:{1:'OH'}},deg:2,ox:'propanon',k:'-'},
+ {id:'butan-1-ol',t:'ut',n:'butan-1-ol',sum:'C4H10O',gr:'CH3CH2CH2CH2OH',s:{a:['CH3','CH2','CH2','CH2','OH']},deg:1,ox:'butanal',k:'-'},
+ {id:'butan-2-ol',t:'ut',n:'butan-2-ol',sum:'C4H10O',gr:'CH3CH(OH)CH2CH3',s:{a:['CH3','CH','CH2','CH3'],d:{1:'OH'}},deg:2,ox:'butanon',k:'-'},
+ {id:'2-metylopropan-1-ol',t:'ut',n:'2-metylopropan-1-ol',sum:'C4H10O',gr:'CH3CH(CH3)CH2OH',s:{a:['CH2','CH','CH3'],d:{0:'OH',1:'CH3'}},deg:1,ox:'2-metylopropanal',k:'-'},
+ {id:'2-metylopropan-2-ol',t:'ut',n:'2-metylopropan-2-ol',sum:'C4H10O',gr:'(CH3)3COH',s:{a:['CH3','C','CH3'],u:{1:'CH3'},d:{1:'OH'}},deg:3,k:'-'},
+ {id:'pentan-3-ol',t:'ut',n:'pentan-3-ol',sum:'C5H12O',gr:'CH3CH2CH(OH)CH2CH3',s:{a:['CH3','CH2','CH','CH2','CH3'],d:{2:'OH'}},deg:2,ox:'pentan-3-on',k:'-'},
+ {id:'3-metylobutan-2-ol',t:'ut',n:'3-metylobutan-2-ol',sum:'C5H12O',gr:'CH3CH(OH)CH(CH3)CH3',s:{a:['CH3','CH','CH','CH3'],u:{1:'OH',2:'CH3'}},deg:2,ox:'3-metylobutan-2-on',k:'-'},
+ {id:'3-metylobutan-1-ol',t:'ut',n:'3-metylobutan-1-ol',sum:'C5H12O',gr:'CH3CH(CH3)CH2CH2OH',s:{a:['CH2','CH2','CH','CH3'],d:{0:'OH',2:'CH3'}},deg:1,ox:'3-metylobutanal',k:'-'},
+ {id:'2-metylobutan-2-ol',t:'ut',n:'2-metylobutan-2-ol',sum:'C5H12O',gr:'CH3C(OH)(CH3)CH2CH3',s:{a:['CH3','C','CH2','CH3'],u:{1:'CH3'},d:{1:'OH'}},deg:3,k:'-'}
+];
+
+/* Pytania: qa – otwarte (samoocena), mc – wybór, tf – prawda/fałsz */
+const F = [
+ // aldehydy
+ {id:'al01',t:'al',ty:'qa',q:'Co to są aldehydy? Podaj grupę funkcyjną i wzór ogólny.',a:'Jednofunkcyjne pochodne węglowodorów z <b>grupą aldehydową</b> <f>–CHO</f>. Wzór ogólny: <f>R–CHO</f>, gdzie R – atom wodoru (tylko w metanalu), grupa alkilowa lub arylowa.'},
+ {id:'al02',t:'al',ty:'qa',q:'Z czego składa się grupa aldehydowa?',a:'Z grupy karbonylowej <f>C=O</f> i atomu wodoru przy tym samym atomie węgla. Zapis skrócony: <f>–CHO</f>.'},
+ {id:'al03',t:'al',ty:'tf',q:'Grupę aldehydową zapisuje się skrótowo jako –COH.',c:false,e:'Poprawnie: <f>–CHO</f>. Zapis –COH sugeruje grupę –OH, a takiej w aldehydzie nie ma.'},
+ {id:'al04',t:'al',ty:'qa',q:'Podaj wzór ogólny nasyconych aldehydów (szereg homologiczny).',a:'<f>C_{n}H_{2n+1}CHO</f>, n ≥ 0 (dla n = 0: metanal <f>HCHO</f>). Inaczej: <f>C_{n}H_{2n}O</f>, n ≥ 1.'},
+ {id:'al05',t:'al',ty:'mc',q:'Jak nazywa się aldehyd <f>CH3–CH2–CH2–CHO</f>?',o:['butanal','propanal','butan-1-al','butanon'],c:0,e:'Liczysz wszystkie atomy C razem z węglem grupy –CHO: są 4, więc butan + -al. Lokantu nie podajesz, bo grupa aldehydowa zawsze jest przy C1.'},
+ {id:'al06',t:'al',ty:'tf',q:'W nazwie aldehydu nie podaje się lokantu grupy –CHO.',c:true,e:'Grupa aldehydowa jest zawsze na końcu łańcucha, więc jej atom C ma numer 1.'},
+ {id:'al07',t:'al',ty:'mc',q:'Która nazwa zwyczajowa pasuje do metanalu?',o:['formaldehyd (aldehyd mrówkowy)','aldehyd octowy','aceton','aldehyd benzoesowy'],c:0},
+ {id:'al08',t:'al',ty:'mc',q:'Aldehyd octowy to inaczej:',o:['etanal','metanal','propanal','propanon'],c:0,e:'Nazwy zwyczajowe aldehydów pochodzą od kwasów, które powstają z ich utlenienia: etanal → kwas octowy.'},
+ {id:'al09',t:'al',ty:'qa',q:'Co to jest formalina i do czego służy?',a:'Wodny roztwór metanalu (ok. 37–40%). Służy do konserwowania preparatów biologicznych i do dezynfekcji. Metanal jest toksyczny.'},
+ {id:'al10',t:'al',ty:'tf',q:'Metanal w temperaturze pokojowej jest cieczą.',c:false,e:'Metanal to gaz o ostrym, duszącym zapachu. Etanal jest już cieczą, ale bardzo lotną – wrze ok. 20 °C.'},
+ {id:'al11',t:'al',ty:'tf',q:'Metanal i etanal dobrze rozpuszczają się w wodzie, a ze wzrostem długości łańcucha rozpuszczalność aldehydów maleje.',c:true},
+ {id:'al12',t:'al',ty:'mc',q:'Dlaczego etanal wrze w dużo niższej temperaturze (20 °C) niż etanol (78 °C), choć masy ich cząsteczek są prawie równe?',o:['między cząsteczkami etanalu nie tworzą się wiązania wodorowe','etanal ma wiązanie podwójne, więc jest gazem','etanal jest cięższy','etanal ma mniej atomów tlenu'],c:0,e:'Aldehyd nie ma grupy –OH, więc jego cząsteczki nie łączą się ze sobą wiązaniami wodorowymi – w alkoholu tak.'},
+ {id:'al13',t:'al',ty:'qa',q:'Jak otrzymać aldehyd z alkoholu? Podaj przykład z równaniem.',a:'Utleniając alkohol <b>I-rzędowy</b>, np. tlenkiem miedzi(II) na gorąco:<eq>CH3CH2OH + CuO →[T] CH3CHO + Cu + H2O</eq>etanol → etanal.'},
+ {id:'al14',t:'al',ty:'qa',q:'Jak otrzymuje się metanal w przemyśle?',a:'Utleniając metanol tlenem z powietrza w wysokiej temperaturze, z katalizatorem (srebro lub miedź):<eq>2 CH3OH + O2 →[kat., T] 2 HCHO + 2 H2O</eq>'},
+ {id:'al15',t:'al',ty:'qa',q:'Na czym polega próba Tollensa (próba lustra srebrnego)? Co obserwujesz z aldehydem?',a:'Aldehyd ogrzewa się w łaźni wodnej z amoniakalnym roztworem tlenku srebra(I). Na ściankach probówki osadza się błyszcząca warstwa metalicznego srebra – <b>lustro srebrne</b>. Aldehyd utlenia się do kwasu karboksylowego, a srebro redukuje się z +I do 0:<eq>CH3CHO + Ag2O →[NH3, T] CH3COOH + 2 Ag</eq>'},
+ {id:'al16',t:'al',ty:'qa',q:'Na czym polega próba Trommera? Co obserwujesz z aldehydem?',a:'Do świeżo strąconego, niebieskiego <f>Cu(OH)2</f> (z <f>CuSO4</f> i <f>NaOH</f>) dodaje się aldehyd i ogrzewa. Powstaje <b>ceglastoczerwony</b> osad tlenku miedzi(I):<eq>CH3CHO + 2 Cu(OH)2 →[T] CH3COOH + Cu2O + 2 H2O</eq>'},
+ {id:'al17',t:'al',ty:'mc',q:'Jak wygląda pozytywny wynik próby Trommera?',o:['ceglastoczerwony osad <f>Cu2O</f>','czarny osad <f>CuO</f>','szafirowy, klarowny roztwór','srebrne lustro'],c:0,e:'Czarny <f>CuO</f> powstaje, gdy związek NIE redukuje (np. keton) – <f>Cu(OH)2</f> rozkłada się wtedy przy ogrzewaniu. Szafirowy roztwór to test na alkohole polihydroksylowe, a srebrne lustro – próba Tollensa.'},
+ {id:'al18',t:'al',ty:'tf',q:'W próbach Tollensa i Trommera aldehyd jest reduktorem – sam się utlenia.',c:true,e:'Dlatego mówi się, że aldehydy mają właściwości redukujące. Utleniaczami są <f>Ag2O</f> i <f>Cu(OH)2</f>.'},
+ {id:'al19',t:'al',ty:'mc',q:'Co powstaje z aldehydu w próbie Tollensa albo Trommera?',o:['kwas karboksylowy','alkohol I-rzędowy','keton','alken'],c:0,e:'Np. z etanalu – kwas etanowy (octowy).'},
+ {id:'al20',t:'al',ty:'mc',q:'Co powstaje w reakcji aldehydu z wodorem (katalizator, np. nikiel)?',o:['alkohol I-rzędowy','alkohol II-rzędowy','kwas karboksylowy','keton'],c:0,e:'To redukcja (uwodornienie) – odwrotność utleniania alkoholu I-rzędowego. Np. etanal + H<sub>2</sub> → etanol.'},
+ {id:'al21',t:'al',ty:'tf',q:'Stopień utlenienia atomu węgla grupy funkcyjnej rośnie w szeregu: alkohol I-rzędowy → aldehyd → kwas karboksylowy.',c:true,e:'W etanolu ten atom C ma stopień utlenienia −I, w etanalu +I, w kwasie octowym +III.'},
+ {id:'al22',t:'al',ty:'qa',q:'Do czego używa się metanalu?',a:'Formalina – konserwowanie preparatów biologicznych, dezynfekcja. Produkcja tworzyw sztucznych (fenoplasty z fenolem, aminoplasty z mocznikiem), klejów i żywic, np. do płyt wiórowych. Metanal jest toksyczny i drażniący.'},
+ {id:'al23',t:'al',ty:'tf',q:'Benzaldehyd ma zapach gorzkich migdałów.',c:true,e:'Aldehydy aromatyczne często ładnie pachną: aldehyd cynamonowy – cynamon, wanilina – wanilia.'},
+ {id:'al24',t:'al',ty:'mc',q:'Jaki wzór sumaryczny ma butanal?',o:['<f>C4H8O</f>','<f>C4H10O</f>','<f>C3H6O</f>','<f>C4H8O2</f>'],c:0,e:'<f>CH3CH2CH2CHO</f>: 4 atomy C, 8 atomów H, 1 atom O. <f>C4H10O</f> to butanol.'},
+ {id:'al25',t:'al',ty:'qa',q:'Narysuj wszystkie aldehydy o wzorze <f>C4H8O</f> i podaj ich nazwy.',a:'Są dwa – izomery szkieletowe:<g>butanal,2-metylopropanal</g>'},
+ {id:'al26',t:'al',ty:'tf',q:'Wszystkie aldehydy mają ostry, nieprzyjemny zapach.',c:false,e:'Ostro pachną niższe aldehydy (metanal, etanal). Wyższe i aromatyczne pachną często przyjemnie – stąd ich użycie w perfumach i aromatach.'},
+ {id:'al27',t:'al',ty:'qa',q:'Podaj nazwę aldehydu <f>CH3–CH(CH3)–CH2–CHO</f>.',a:'<b>3-metylobutanal</b>. Łańcuch główny: 4 atomy C razem z węglem grupy –CHO. Numeracja od –CHO (C1), metyl przy C3.{{3-metylobutanal}}'},
+ {id:'al28',t:'al',ty:'tf',q:'Etanal powstaje w organizmie podczas rozkładu etanolu.',c:true,e:'Etanol utlenia się w wątrobie do etanalu. Etanal jest toksyczny i odpowiada m.in. za złe samopoczucie po alkoholu.'},
+ {id:'al29',t:'al',ty:'mc',q:'Jakie tworzywa powstają z metanalu i fenolu?',o:['fenoplasty (np. bakelit)','PVC','teflon','polietylen'],c:0},
+ {id:'al30',t:'al',ty:'mc',q:'Ile atomów węgla ma propanal?',o:['3','2','4','1'],c:0,e:'Atom C grupy –CHO wlicza się do łańcucha: <f>CH3–CH2–CHO</f>. Częsty błąd: <f>CH3CH2CHO</f> nazwany „etanalem”.'},
+ // ketony
+ {id:'ke01',t:'ke',ty:'qa',q:'Co to są ketony? Podaj grupę funkcyjną i wzór ogólny.',a:'Jednofunkcyjne pochodne węglowodorów, w których grupa karbonylowa <f>C=O</f> jest połączona z <b>dwiema</b> grupami węglowodorowymi (grupa ketonowa). Wzór ogólny: <f>R1–CO–R2</f>, R1 i R2 – grupy alkilowe lub arylowe (mogą być takie same).'},
+ {id:'ke02',t:'ke',ty:'qa',q:'Podaj wzór ogólny nasyconych ketonów. Od ilu atomów C zaczyna się ich szereg?',a:'<f>C_{n}H_{2n}O</f>, n ≥ 3 – najprostszy keton to propanon. Taki sam wzór mają nasycone aldehydy, więc aldehyd i keton o tej samej liczbie atomów C są izomerami.'},
+ {id:'ke03',t:'ke',ty:'tf',q:'Najprostszy keton ma dwa atomy węgla.',c:false,e:'Grupa C=O ketonu musi być połączona z dwoma atomami C, więc minimum to 3 atomy C – propanon.'},
+ {id:'ke04',t:'ke',ty:'mc',q:'Jak nazywa się <f>CH3–CO–CH2–CH2–CH3</f>?',o:['pentan-2-on','pentan-4-on','pentanal','butanon'],c:0,e:'Numerujesz od strony bliższej grupie C=O – jest przy C2. Lokant stoi przed końcówką -on.'},
+ {id:'ke05',t:'ke',ty:'tf',q:'W nazwie butanonu nie trzeba podawać lokantu grupy C=O.',c:true,e:'W łańcuchu 4 C grupa ketonowa może być tylko przy C2 (przy C1 byłaby aldehydowa), więc butan-2-on = butanon. Tak samo propanon.'},
+ {id:'ke06',t:'ke',ty:'mc',q:'Aceton to nazwa zwyczajowa:',o:['propanonu','propanalu','etanalu','butanonu'],c:0},
+ {id:'ke07',t:'ke',ty:'qa',q:'Opisz właściwości fizyczne acetonu.',a:'Bezbarwna ciecz o charakterystycznym zapachu, lotna (wrze ok. 56 °C), łatwopalna. Miesza się z wodą w każdym stosunku i dobrze rozpuszcza wiele substancji organicznych (tłuszcze, farby, lakiery, kleje). Odczyn obojętny.'},
+ {id:'ke08',t:'ke',ty:'qa',q:'Jak otrzymać keton z alkoholu? Podaj przykład z równaniem.',a:'Utleniając alkohol <b>II-rzędowy</b>, np. tlenkiem miedzi(II) na gorąco:<eq>CH3CH(OH)CH3 + CuO →[T] CH3COCH3 + Cu + H2O</eq>propan-2-ol → propanon.'},
+ {id:'ke09',t:'ke',ty:'mc',q:'Jaki wynik da keton (np. aceton) w próbie Tollensa?',o:['negatywny – nie powstaje lustro srebrne','srebrne lustro','ceglastoczerwony osad','fioletowe zabarwienie'],c:0},
+ {id:'ke10',t:'ke',ty:'mc',q:'Co zaobserwujesz, ogrzewając aceton ze świeżo strąconym <f>Cu(OH)2</f> (próba Trommera)?',o:['niebieski osad czernieje – powstaje <f>CuO</f>','powstaje ceglastoczerwony osad','powstaje srebrne lustro','osad się rozpuszcza, roztwór jest szafirowy'],c:0,e:'Keton nie redukuje <f>Cu(OH)2</f>. Przy ogrzewaniu wodorotlenek rozkłada się na czarny tlenek miedzi(II): <f>Cu(OH)2 → CuO + H2O</f>.'},
+ {id:'ke11',t:'ke',ty:'tf',q:'Ketony nie mają właściwości redukujących (w warunkach prób Tollensa i Trommera).',c:true,e:'Przy atomie C grupy karbonylowej ketonu nie ma atomu wodoru, więc tak łatwo się nie utleniają.'},
+ {id:'ke12',t:'ke',ty:'mc',q:'Co powstaje w reakcji ketonu z wodorem (katalizator)?',o:['alkohol II-rzędowy','alkohol I-rzędowy','kwas karboksylowy','aldehyd'],c:0,e:'Np. propanon + H<sub>2</sub> → propan-2-ol. To odwrotność utleniania alkoholu II-rzędowego.'},
+ {id:'ke13',t:'ke',ty:'qa',q:'Do czego używa się acetonu?',a:'Rozpuszczalnik: zmywacze do paznokci, rozcieńczalniki farb i lakierów, kleje, odtłuszczanie powierzchni. Surowiec w przemyśle chemicznym (tworzywa sztuczne, leki).'},
+ {id:'ke14',t:'ke',ty:'tf',q:'Propanon i propanal są izomerami.',c:true,e:'Oba mają wzór <f>C3H6O</f>, a różnią się grupą funkcyjną (ketonowa i aldehydowa).'},
+ {id:'ke15',t:'ke',ty:'qa',q:'Narysuj wszystkie ketony o wzorze <f>C5H10O</f> i podaj ich nazwy.',a:'Są trzy:<g>pentan-2-on,pentan-3-on,3-metylobutan-2-on</g>'},
+ {id:'ke16',t:'ke',ty:'mc',q:'Jak nazywa się <f>CH3–CO–CH(CH3)–CH3</f>?',o:['3-metylobutan-2-on','2-metylobutan-3-on','3-metylobutanal','pentan-2-on'],c:0,e:'Numeracja od strony bliższej grupie C=O: C=O przy C2, metyl przy C3.'},
+ {id:'ke17',t:'ke',ty:'tf',q:'Aceton jest łatwopalny.',c:true,e:'Dlatego nie używa się go przy otwartym ogniu. Jego pary drażnią oczy i drogi oddechowe.'},
+ {id:'ke18',t:'ke',ty:'tf',q:'Aceton miesza się z wodą w każdym stosunku.',c:true},
+ {id:'ke19',t:'ke',ty:'tf',q:'Aceton może powstawać w organizmie, np. przy długim głodzeniu albo nieleczonej cukrzycy – czuć go wtedy w oddechu.',c:true},
+ {id:'ke20',t:'ke',ty:'mc',q:'Która nazwa zwyczajowa pasuje do butanonu?',o:['keton etylowo-metylowy','keton dimetylowy','keton dietylowy','aldehyd masłowy'],c:0,e:'Nazwa zwyczajowa ketonu: obie grupy połączone z C=O, alfabetycznie, + „keton”. Keton dimetylowy to aceton, dietylowy – pentan-3-on.'},
+ {id:'ke21',t:'ke',ty:'tf',q:'W ketonie grupa C=O może leżeć na końcu łańcucha.',c:false,e:'Grupa C=O ketonu zawsze ma atomy C po obu stronach. Na końcu łańcucha (z atomem H) byłaby grupą aldehydową.'},
+ // utlenianie alkoholi
+ {id:'ut01',t:'ut',ty:'qa',q:'Co powstaje przy utlenianiu alkoholi I-, II- i III-rzędowych tlenkiem miedzi(II)?',a:'I-rzędowy → <b>aldehyd</b> (który może utlenić się dalej do kwasu karboksylowego). II-rzędowy → <b>keton</b>. III-rzędowy → w tych warunkach <b>się nie utlenia</b>.'},
+ {id:'ut02',t:'ut',ty:'mc',q:'Jaki alkohol trzeba utlenić, żeby otrzymać propanal?',o:['propan-1-ol','propan-2-ol','2-metylopropan-2-ol','propanon'],c:0},
+ {id:'ut03',t:'ut',ty:'mc',q:'Z jakiego alkoholu powstaje butanon?',o:['butan-2-ol','butan-1-ol','2-metylopropan-2-ol','2-metylopropan-1-ol'],c:0},
+ {id:'ut04',t:'ut',ty:'tf',q:'Alkohole III-rzędowe łatwo utleniają się tlenkiem miedzi(II) do ketonów.',c:false,e:'Przy atomie C z grupą –OH w alkoholu III-rzędowym nie ma atomu wodoru, więc w tych warunkach się nie utlenia.'},
+ {id:'ut05',t:'ut',ty:'mc',q:'Co zaobserwujesz, gdy rozgrzany, poczerniały drut miedziany zanurzysz w etanolu?',o:['drut znów staje się czerwonobrunatny (miedź), pojawia się ostry zapach','powstaje srebrne lustro','wydziela się wodór','powstaje szafirowy roztwór'],c:0,e:'Czarny <f>CuO</f> utlenia etanol do etanalu (ostry zapach), a sam redukuje się do miedzi.'},
+ {id:'ut06',t:'ut',ty:'qa',q:'Wyjaśnij, dlaczego z alkoholu I-rzędowego powstaje aldehyd, a z II-rzędowego keton.',a:'Utlenianie odbiera dwa atomy wodoru: jeden z grupy –OH i jeden z atomu C, przy którym ta grupa jest. W alkoholu I-rzędowym ten atom C ma 2 atomy H – po utlenieniu zostaje mu jeden, więc powstaje grupa –CHO. W II-rzędowym ma 1 atom H – po utlenieniu nie zostaje żaden, a atom C ma dwóch „węglowych” sąsiadów, więc powstaje keton. W III-rzędowym nie ma atomu H do oderwania.'},
+ {id:'ut07',t:'ut',ty:'mc',q:'Słowo „aldehyd” pochodzi od łacińskiego <i>alcohol dehydrogenatum</i>. Co to znaczy?',o:['alkohol odwodorniony','alkohol odwodniony','alkohol utleniony tlenem','alkohol bez węgla'],c:0,e:'Aldehyd powstaje z alkoholu przez odebranie dwóch atomów wodoru (nie cząsteczki wody – to byłaby dehydratacja do alkenu).'},
+ {id:'ut08',t:'ut',ty:'tf',q:'W reakcji etanolu z CuO tlenek miedzi(II) jest utleniaczem.',c:true,e:'Miedź redukuje się z +II do 0, a etanol utlenia się do etanalu.'},
+ // porównania i obliczenia
+ {id:'mx01',t:'mix',ty:'qa',q:'Czym różnią się w budowie aldehydy i ketony, a co mają wspólnego?',a:'Wspólna jest grupa karbonylowa <f>C=O</f> (to związki karbonylowe). W aldehydzie atom C grupy karbonylowej jest połączony z atomem H – grupa <f>–CHO</f> leży na końcu łańcucha. W ketonie ten atom C jest połączony z dwoma atomami C – grupa <f>–CO–</f> leży wewnątrz łańcucha.'},
+ {id:'mx02',t:'mix',ty:'qa',q:'Jak doświadczalnie odróżnić aldehyd od ketonu? Napisz, co zaobserwujesz.',a:'Próbą Trommera: do świeżo strąconego <f>Cu(OH)2</f> dodaj badane substancje i ogrzej. Aldehyd – <b>ceglastoczerwony</b> osad <f>Cu2O</f>; keton – brak takiego osadu, niebieski osad czernieje (<f>CuO</f>). Albo próbą Tollensa: aldehyd – lustro srebrne, keton – brak zmian. Wniosek: aldehydy mają właściwości redukujące, ketony nie.'},
+ {id:'mx03',t:'mix',ty:'mc',q:'Który związek da pozytywny wynik próby Tollensa?',o:['etanal','propanon','etanol','butanon'],c:0},
+ {id:'mx04',t:'mix',ty:'mc',q:'Czym odróżnisz propanal od propanonu?',o:['świeżo strąconym <f>Cu(OH)2</f> z ogrzewaniem','uniwersalnym papierkiem wskaźnikowym','wodą','roztworem <f>FeCl3</f>'],c:0,e:'Oba związki mają odczyn obojętny i dobrze rozpuszczają się w wodzie, a <f>FeCl3</f> wykrywa fenole.'},
+ {id:'mx05',t:'mix',ty:'tf',q:'Wodne roztwory aldehydów i ketonów mają odczyn obojętny.',c:true,e:'Aldehydy i ketony nie dysocjują w wodzie – papierek wskaźnikowy nie zmienia barwy.'},
+ {id:'mx06',t:'mix',ty:'mc',q:'Uszereguj według rosnącej temperatury wrzenia związki o prawie takiej samej masie cząsteczkowej: etanol, propan, etanal.',o:['propan &lt; etanal &lt; etanol','etanal &lt; propan &lt; etanol','etanol &lt; etanal &lt; propan','propan &lt; etanol &lt; etanal'],c:0,e:'Propan (−42 °C) – cząsteczki niepolarne. Etanal (20 °C) – polarna grupa C=O, ale bez wiązań wodorowych między cząsteczkami. Etanol (78 °C) – wiązania wodorowe.'},
+ {id:'mx07',t:'mix',ty:'qa',q:'Napisz równania przemian: etanol → etanal → kwas etanowy (octowy). Jakie to typy reakcji?',a:'Oba etapy to utlenianie:<eq>CH3CH2OH + CuO →[T] CH3CHO + Cu + H2O</eq><eq>CH3CHO + Ag2O →[NH3, T] CH3COOH + 2 Ag</eq>Drugi etap można też zapisać jako próbę Trommera.'},
+ {id:'mx08',t:'mix',ty:'qa',q:'(obliczenia) Oblicz zawartość procentową (% masowy) pierwiastków w propanonie.',a:'<f>C3H6O</f>, M = 3·12 + 6·1 + 16 = 58 u.<br>%C = 36/58 ≈ 62,1%; %H = 6/58 ≈ 10,3%; %O = 16/58 ≈ 27,6%.'},
+ {id:'mx09',t:'mix',ty:'qa',q:'(obliczenia) Ile gramów srebra wydzieli się w próbie Tollensa, jeśli przereaguje 4,4 g etanalu?',a:'M(<f>CH3CHO</f>) = 44 g/mol → n = 4,4 : 44 = 0,1 mol. <f>CH3CHO + Ag2O → CH3COOH + 2 Ag</f> – srebra 2 razy więcej: 0,2 mol · 108 g/mol = <b>21,6 g</b>.'},
+ {id:'mx10',t:'mix',ty:'qa',q:'(obliczenia) Ile gramów <f>Cu2O</f> powstanie w próbie Trommera z 2,9 g propanalu?',a:'M(<f>C3H6O</f>) = 58 g/mol → n = 2,9 : 58 = 0,05 mol. Aldehyd : <f>Cu2O</f> = 1 : 1, M(<f>Cu2O</f>) = 2·64 + 16 = 144 g/mol → m = 0,05 · 144 = <b>7,2 g</b>.'},
+ {id:'mx11',t:'mix',ty:'qa',q:'(obliczenia) Ile gramów propanonu powstanie z utlenienia 12 g propan-2-olu (wydajność 100%)?',a:'M(<f>C3H7OH</f>) = 60 g/mol → n = 12 : 60 = 0,2 mol. Stosunek 1 : 1, M(propanonu) = 58 g/mol → m = 0,2 · 58 = <b>11,6 g</b>.'},
+ {id:'mx12',t:'mix',ty:'qa',q:'(obliczenia) Związek o wzorze <f>C_{n}H_{2n}O</f> ma masę cząsteczkową 72 u i daje pozytywny wynik próby Tollensa. Jego łańcuch jest nierozgałęziony. Podaj wzór i nazwę.',a:'14n + 16 = 72 → n = 4 → <f>C4H8O</f>. Próba Tollensa pozytywna = aldehyd, łańcuch prosty → <b>butanal</b> <f>CH3CH2CH2CHO</f>.'},
+ {id:'mx13',t:'mix',ty:'tf',q:'Nasycony aldehyd i nasycony keton o tej samej liczbie atomów węgla mają taki sam wzór sumaryczny.',c:true,e:'Oba: <f>C_{n}H_{2n}O</f>. Np. butanal i butanon – <f>C4H8O</f>.'},
+ {id:'mx14',t:'mix',ty:'qa',q:'Napisz równanie spalania całkowitego propanonu.',a:'<eq>CH3COCH3 + 4 O2 → 3 CO2 + 3 H2O</eq>'},
+ {id:'mx15',t:'mix',ty:'tf',q:'Aldehydy łatwiej ulegają utlenieniu niż ketony.',c:true,e:'Mają atom H przy grupie karbonylowej – dlatego utleniają nawet słabe utleniacze (<f>Ag2O</f>, <f>Cu(OH)2</f>).'},
+ {id:'mx16',t:'mix',ty:'mc',q:'Czym wykryjesz fenol, a czym aldehyd?',o:['fenol – <f>FeCl3</f> (fiolet); aldehyd – próba Trommera (ceglasty osad)','fenol – próba Tollensa; aldehyd – <f>FeCl3</f>','oba – papierkiem wskaźnikowym','fenol – <f>Cu(OH)2</f> (szafir); aldehyd – sodem'],c:0},
+ {id:'mx17',t:'mix',ty:'mc',q:'W próbie Trommera z aldehydem miedź zmienia stopień utlenienia:',o:['z +II na +I','z +I na +II','z +II na 0','nie zmienia się'],c:0,e:'<f>Cu(OH)2</f> (miedź +II) → <f>Cu2O</f> (miedź +I). W reakcji alkoholu z CuO miedź przechodzi z +II na 0.'},
+ {id:'mx18',t:'mix',ty:'qa',q:'(obliczenia) Ile gramów etanalu potrzeba, żeby w próbie Trommera otrzymać 28,8 g <f>Cu2O</f>?',a:'n(<f>Cu2O</f>) = 28,8 : 144 = 0,2 mol. Etanal : <f>Cu2O</f> = 1 : 1 → n(etanalu) = 0,2 mol, M = 44 g/mol → m = <b>8,8 g</b>.'}
+];
+
+/* Doświadczenia */
+const X = [
+ {id:'e1',t:'al',nr:'Doświadczenie',n:'Utlenianie etanolu tlenkiem miedzi(II)',odcz:'etanol, drut miedziany zwinięty w spiralę; palnik',ins:'Rozgrzej drut miedziany w płomieniu palnika, aż pokryje się czarnym nalotem, i od razu zanurz go w probówce z etanolem. Powtórz kilka razy, ostrożnie zbadaj zapach.',obs:'W płomieniu drut czernieje. Po zanurzeniu w etanolu czarny nalot znika i drut znów jest czerwonobrunatny. Pojawia się ostry, charakterystyczny zapach.',wn:'Miedź w płomieniu utlenia się do czarnego CuO. Tlenek miedzi(II) utlenia etanol (alkohol I-rzędowy) do etanalu, a sam redukuje się do miedzi.',eq:['2 Cu + O2 →[T] 2 CuO','CH3CH2OH + CuO →[T] CH3CHO + Cu + H2O']},
+ {id:'e2',t:'al',nr:'Doświadczenie',n:'Próba Tollensa (próba lustra srebrnego)',odcz:'roztwór azotanu(V) srebra(I), roztwór wodorotlenku sodu, wodny roztwór amoniaku, roztwór etanalu (albo metanalu); łaźnia wodna',ins:'Do roztworu AgNO3 dodaj kilka kropli NaOH (wytrąca się brunatny osad), potem wkraplaj roztwór amoniaku, aż osad się rozpuści. Dodaj roztwór aldehydu i ogrzewaj probówkę w łaźni wodnej, nie wstrząsając nią.',obs:'Na ściankach probówki powstaje srebrzysta, błyszcząca warstwa – lustro srebrne.',wn:'Aldehyd redukuje srebro z +I do metalicznego srebra, a sam utlenia się do kwasu karboksylowego. Aldehydy mają właściwości redukujące.',eq:['CH3CHO + Ag2O →[NH3, T] CH3COOH + 2 Ag']},
+ {id:'e3',t:'al',nr:'Doświadczenie',n:'Próba Trommera',odcz:'roztwór siarczanu(VI) miedzi(II), roztwór wodorotlenku sodu, roztwór etanalu (albo metanalu); palnik',ins:'Do roztworu CuSO4 dodaj roztwór NaOH. Do powstałego osadu dodaj roztwór aldehydu i ogrzewaj probówkę w płomieniu palnika.',obs:'Najpierw strąca się niebieski, galaretowaty osad. Po dodaniu aldehydu i ogrzaniu osad zmienia barwę (często przez żółtą) na ceglastoczerwoną.',wn:'Powstaje Cu(OH)2. Aldehyd redukuje go do ceglastoczerwonego tlenku miedzi(I) Cu2O, a sam utlenia się do kwasu karboksylowego.',eq:['CuSO4 + 2 NaOH → Cu(OH)2 + Na2SO4','CH3CHO + 2 Cu(OH)2 →[T] CH3COOH + Cu2O + 2 H2O']},
+ {id:'e4',t:'ke',nr:'Doświadczenie',n:'Badanie właściwości acetonu',odcz:'aceton, woda, olej roślinny, kawałek styropianu; uniwersalny papierek wskaźnikowy',ins:'Oceń wygląd i zapach acetonu. Zmieszaj go z wodą i zbadaj odczyn. Sprawdź, czy rozpuszcza olej i styropian.',obs:'Bezbarwna ciecz o charakterystycznym zapachu, szybko paruje. Z wodą tworzy jedną warstwę. Papierek nie zmienia barwy. Olej i styropian rozpuszczają się.',wn:'Aceton jest lotny, miesza się z wodą bez ograniczeń i dobrze rozpuszcza substancje organiczne. Odczyn obojętny – nie dysocjuje.'},
+ {id:'e5',t:'mix',nr:'Doświadczenie',n:'Odróżnianie aldehydu od ketonu',odcz:'roztwór etanalu (albo metanalu), aceton, roztwory CuSO4 i NaOH (do próby Trommera) albo odczynnik Tollensa',ins:'Przygotuj dwie probówki ze świeżo strąconym Cu(OH)2. Do pierwszej dodaj aldehyd, do drugiej aceton i ogrzej obie (to samo można zrobić z odczynnikiem Tollensa w łaźni wodnej).',obs:'Z aldehydem powstaje ceglastoczerwony osad (w próbie Tollensa – lustro srebrne). Z acetonem nie ma ceglastego osadu – niebieski osad po ogrzaniu czernieje (w próbie Tollensa – brak zmian).',wn:'Aldehyd ma właściwości redukujące (grupa –CHO), keton – nie. Czarny osad to CuO z rozkładu Cu(OH)2.',eq:['CH3CHO + 2 Cu(OH)2 →[T] CH3COOH + Cu2O + 2 H2O','Cu(OH)2 →[T] CuO + H2O']}
+];
+
+/* Reakcje: q – lewa strona (zadanie), a – całe równanie */
+const R = [
+ {id:'r01',t:'al',l:'Utlenianie etanolu',q:'CH3CH2OH + CuO →[T]',a:'CH3CH2OH + CuO →[T] CH3CHO + Cu + H2O',nm:'etanol + tlenek miedzi(II) → etanal + miedź + woda',tag:'utlenianie'},
+ {id:'r02',t:'al',l:'Utlenianie metanolu',q:'CH3OH + CuO →[T]',a:'CH3OH + CuO →[T] HCHO + Cu + H2O',nm:'metanol + tlenek miedzi(II) → metanal + miedź + woda',tag:'utlenianie'},
+ {id:'r03',t:'al',l:'Metanal w przemyśle',q:'CH3OH + O2 →[kat., T]',a:'2 CH3OH + O2 →[kat., T] 2 HCHO + 2 H2O',nm:'metanol + tlen → metanal + woda (katalizator: Ag lub Cu)'},
+ {id:'r04',t:'al',l:'Utlenianie propan-1-olu',q:'CH3CH2CH2OH + CuO →[T]',a:'CH3CH2CH2OH + CuO →[T] CH3CH2CHO + Cu + H2O',nm:'propan-1-ol + tlenek miedzi(II) → propanal + miedź + woda',tag:'utlenianie'},
+ {id:'r05',t:'al',l:'Próba Tollensa – etanal',q:'CH3CHO + Ag2O →[NH3, T]',a:'CH3CHO + Ag2O →[NH3, T] CH3COOH + 2 Ag',nm:'etanal + tlenek srebra(I) → kwas etanowy (octowy) + srebro',tag:'utlenianie'},
+ {id:'r06',t:'al',l:'Próba Trommera – etanal',q:'CH3CHO + Cu(OH)2 →[T]',a:'CH3CHO + 2 Cu(OH)2 →[T] CH3COOH + Cu2O + 2 H2O',nm:'etanal + wodorotlenek miedzi(II) → kwas etanowy + tlenek miedzi(I) + woda',tag:'utlenianie'},
+ {id:'r07',t:'al',l:'Otrzymywanie Cu(OH)2 do próby Trommera',q:'CuSO4 + NaOH →',a:'CuSO4 + 2 NaOH → Cu(OH)2 + Na2SO4',nm:'siarczan(VI) miedzi(II) + wodorotlenek sodu → wodorotlenek miedzi(II) + siarczan(VI) sodu'},
+ {id:'r08',t:'al',l:'Próba Tollensa – propanal',q:'CH3CH2CHO + Ag2O →[NH3, T]',a:'CH3CH2CHO + Ag2O →[NH3, T] CH3CH2COOH + 2 Ag',nm:'propanal + tlenek srebra(I) → kwas propanowy + srebro',tag:'utlenianie'},
+ {id:'r09',t:'al',l:'Próba Trommera – metanal',q:'HCHO + Cu(OH)2 →[T]',a:'HCHO + 2 Cu(OH)2 →[T] HCOOH + Cu2O + 2 H2O',nm:'metanal + wodorotlenek miedzi(II) → kwas metanowy (mrówkowy) + tlenek miedzi(I) + woda',tag:'utlenianie'},
+ {id:'r10',t:'al',l:'Uwodornienie etanalu',q:'CH3CHO + H2 →[kat.]',a:'CH3CHO + H2 →[kat.] CH3CH2OH',nm:'etanal + wodór → etanol',tag:'redukcja'},
+ {id:'r11',t:'al',l:'Spalanie całkowite etanalu',q:'CH3CHO + O2 → CO2 + H2O',a:'2 CH3CHO + 5 O2 → 4 CO2 + 4 H2O',nm:'etanal + tlen → tlenek węgla(IV) + woda'},
+ {id:'r12',t:'al',l:'Spalanie całkowite metanalu',q:'HCHO + O2 → CO2 + H2O',a:'HCHO + O2 → CO2 + H2O',nm:'metanal + tlen → tlenek węgla(IV) + woda'},
+ {id:'r13',t:'al',l:'Etanal z etynu',q:'CH≡CH + H2O →[HgSO4, H2SO4]',a:'CH≡CH + H2O →[HgSO4, H2SO4] CH3CHO',nm:'etyn + woda → etanal',tag:'addycja'},
+ {id:'r14',t:'ke',l:'Utlenianie propan-2-olu',q:'CH3CH(OH)CH3 + CuO →[T]',a:'CH3CH(OH)CH3 + CuO →[T] CH3COCH3 + Cu + H2O',nm:'propan-2-ol + tlenek miedzi(II) → propanon + miedź + woda',tag:'utlenianie'},
+ {id:'r15',t:'ke',l:'Utlenianie butan-2-olu',q:'CH3CH(OH)CH2CH3 + CuO →[T]',a:'CH3CH(OH)CH2CH3 + CuO →[T] CH3COCH2CH3 + Cu + H2O',nm:'butan-2-ol + tlenek miedzi(II) → butanon + miedź + woda',tag:'utlenianie'},
+ {id:'r16',t:'ke',l:'Uwodornienie propanonu',q:'CH3COCH3 + H2 →[kat.]',a:'CH3COCH3 + H2 →[kat.] CH3CH(OH)CH3',nm:'propanon + wodór → propan-2-ol',tag:'redukcja'},
+ {id:'r17',t:'ke',l:'Spalanie całkowite propanonu',q:'CH3COCH3 + O2 → CO2 + H2O',a:'CH3COCH3 + 4 O2 → 3 CO2 + 3 H2O',nm:'propanon + tlen → tlenek węgla(IV) + woda'},
+ {id:'r18',t:'ke',l:'Keton w próbie Trommera: rozkład Cu(OH)2',q:'Cu(OH)2 →[T]',a:'Cu(OH)2 →[T] CuO + H2O',nm:'wodorotlenek miedzi(II) → tlenek miedzi(II) (czarny osad) + woda'}
+];
+
+/* Lekcje */
+const L = [
+ {id:'l1',t:'mix',title:'Zanim zaczniesz',sub:'grupa karbonylowa, wzory',pages:'ok. 5 min',blocks:[
+  {p:'Aldehydy i ketony to <b>związki karbonylowe</b>: w ich cząsteczkach jest <mark>grupa karbonylowa <f>C=O</f></mark>. Różnią się tym, z czym połączony jest jej atom węgla.'},
+  {tbl:{h:['Grupa związków','Grupa funkcyjna','Wzór ogólny','Przykład'],r:[
+   ['Aldehydy','aldehydowa <f>–CHO</f>: C=O i atom H','<f>R–CHO</f>','etanal <f>CH3CHO</f>'],
+   ['Ketony','ketonowa: C=O między dwoma atomami C','<f>R1–CO–R2</f>','propanon <f>CH3COCH3</f>']]}},
+  {g:['etanal','propanon']},
+  {note:'Aldehyd: grupa C=O na <b>końcu</b> łańcucha, z atomem wodoru. Keton: grupa C=O <b>w środku</b> łańcucha, po obu stronach atomy węgla.'},
+  {h:'Przypomnienie: rzędowość alkoholi'},
+  {p:'Aldehydy i ketony otrzymuje się z alkoholi, a to, co powstanie, zależy od rzędowości. <b>Rzędowość alkoholu</b> = liczba atomów C połączonych z atomem węgla, przy którym jest grupa –OH.'},
+  {g:['etanol','propan-2-ol','2-metylopropan-2-ol'],deg:1},
+  {h:'Jak rysować wzory'},
+  {p:'Na sprawdzianie zwykle wystarczy wzór półstrukturalny. Grupę aldehydową rysuj z wiązaniem podwójnym do tlenu i atomem wodoru (skrótowo <f>–CHO</f>). Grupę ketonową – jako <f>C=O</f> w środku łańcucha (skrótowo <f>–CO–</f>).'},
+  {tbl:{h:['Rodzaj wzoru','Etanal','Propanon'],r:[['sumaryczny','<f>C2H4O</f>','<f>C3H6O</f>'],['grupowy','<f>CH3CHO</f>','<f>CH3COCH3</f>'],['półstrukturalny','pod tabelą, po lewej','pod tabelą, po prawej']]}},
+  {g:['etanal','propanon']},
+  {note:'Lekcje 2 i 3 to aldehydy i ketony osobno. Lekcja 4 porównuje je i pokazuje, jak je odróżnić. Lekcja 5 to ściąga z pułapkami. Po każdej lekcji kliknij „Przerobione” i zrób powtórkę z działu.'},
+  {p:'Sekcje oznaczone <b>„mniej ważne”</b> są zwinięte: zastosowania, ciekawostki, metody przemysłowe. Na sprawdzianie dają najwyżej pojedyncze punkty. W powtórkach domyślnie są tylko karty ważne.'}
+ ],quiz:['al03','ke03','mx13']},
+ {id:'l2',t:'al',title:'Aldehydy',sub:'budowa, nazwy, próby Tollensa i Trommera',pages:'ok. 20 min',blocks:[
+  {p:'Aldehydy to jednofunkcyjne pochodne węglowodorów z <b>grupą aldehydową</b> <f>–CHO</f>. Tworzą ją grupa karbonylowa <f>C=O</f> i atom wodoru przy tym samym atomie węgla.'},
+  {note:'Wzór ogólny: <f>R–CHO</f>, R – atom wodoru (tylko metanal), grupa alkilowa lub arylowa. Nasycone aldehydy: <f>C_{n}H_{2n+1}CHO</f> (n ≥ 0), czyli <f>C_{n}H_{2n}O</f> (n ≥ 1).'},
+  {g:['metanal','etanal']},
+  {p:'Atomy C i O grupy karbonylowej łączy wiązanie podwójne (σ i π). Tlen jest bardziej elektroujemny od węgla, więc wiązanie <f>C=O</f> jest silnie spolaryzowane.'},
+  {trap:'Grupę aldehydową zapisuj jako <f>–CHO</f>, nie –COH. Zapis –COH wygląda jak grupa –OH, a takiej w aldehydach nie ma.'},
+  {h:'Nazewnictwo'},
+  {steps:['Znajdź najdłuższy łańcuch, który zawiera atom C grupy –CHO. Do nazwy alkanu dodaj końcówkę <b>-al</b>: metan → metan<b>al</b>, etan → etan<b>al</b>.','Numerujesz od atomu C grupy aldehydowej – to zawsze C1. Dlatego lokantu grupy –CHO nie piszesz: butanal, nie butan-1-al.','Podstawniki z lokantami na początku nazwy, alfabetycznie: <b>2-metylo</b>propanal, <b>3-metylo</b>butanal.']},
+  {g:['propanal','butanal','2-metylopropanal','3-metylobutanal']},
+  {trap:'Atom C grupy –CHO wlicza się do łańcucha: <f>CH3–CH2–CHO</f> to propanal (3 atomy C), a nie etanal.'},
+  {h:'Krok po kroku: nazwa ze wzoru'},
+  {s:{a:['CH3','CH2','CH','C','H'],u:{3:'=O'},d:{2:'CH3'}},cap:'Jak nazwać ten aldehyd?'},
+  {steps:['Najdłuższy łańcuch z atomem C grupy –CHO ma 4 atomy C → butan.','Numerujesz od węgla grupy –CHO (C1), czyli od prawej.','Przy C2 jest grupa metylowa.','Nazwa: <b>2-metylobutanal</b>.']},
+  {p:'<b>Nazwy zwyczajowe</b> aldehydów pochodzą od kwasów karboksylowych, które powstają z ich utlenienia:'},
+  {tbl:{h:['Wzór','Nazwa systematyczna','Nazwa zwyczajowa','Kwas po utlenieniu'],r:[
+   ['<f>HCHO</f>','metanal','formaldehyd, aldehyd mrówkowy','kwas mrówkowy'],
+   ['<f>CH3CHO</f>','etanal','aldehyd octowy (acetaldehyd)','kwas octowy'],
+   ['<f>CH3CH2CHO</f>','propanal','aldehyd propionowy','kwas propionowy'],
+   ['<f>C6H5CHO</f>','benzaldehyd','aldehyd benzoesowy','kwas benzoesowy']]}},
+  {g:['benzaldehyd']},
+  {h:'Szereg homologiczny i izomeria'},
+  {tbl:{h:['Liczba C','Nazwa','Wzór sumaryczny','Wzór grupowy'],r:[
+   ['1','metanal','<f>CH2O</f>','<f>HCHO</f>'],['2','etanal','<f>C2H4O</f>','<f>CH3CHO</f>'],['3','propanal','<f>C3H6O</f>','<f>CH3CH2CHO</f>'],['4','butanal','<f>C4H8O</f>','<f>CH3(CH2)2CHO</f>'],['5','pentanal','<f>C5H10O</f>','<f>CH3(CH2)3CHO</f>']]}},
+  {p:'Od 4 atomów C aldehydy mają izomery szkieletowe, np. <f>C4H8O</f>: butanal i 2-metylopropanal. Ten sam wzór ma też keton – butanon (lekcja 3).'},
+  {h:'Właściwości fizyczne'},
+  {ul:['Metanal to <b>gaz</b> o ostrym, duszącym zapachu. Kolejne aldehydy to ciecze (etanal wrze w ok. 20 °C), wyższe – ciała stałe.','Metanal i etanal bardzo dobrze rozpuszczają się w wodzie. Ze wzrostem długości łańcucha rozpuszczalność maleje.','Między cząsteczkami aldehydu <b>nie tworzą się wiązania wodorowe</b> (nie ma grupy –OH), dlatego aldehydy wrą dużo niżej niż alkohole o podobnej masie. Atom O grupy C=O tworzy jednak wiązania wodorowe z cząsteczkami wody – stąd dobra rozpuszczalność niższych aldehydów.','Niższe aldehydy mają ostry, drażniący zapach, wyższe i aromatyczne – często przyjemny.']},
+  {warn:'Metanal jest toksyczny i drażni oczy, skórę i drogi oddechowe. Jego wodny roztwór (ok. 37–40%) to <b>formalina</b>.'},
+  {h:'Otrzymywanie'},
+  {p:'Aldehydy powstają w wyniku <b>utleniania alkoholi I-rzędowych</b>. W laboratorium utleniaczem jest tlenek miedzi(II), np. rozgrzany, poczerniały drut miedziany:'},
+  {x:'e1'},
+  {rx:'r04'},
+  {note:'Utlenianie alkoholu odbiera mu dwa atomy wodoru: z grupy –OH i z atomu C, przy którym ta grupa jest. Stąd nazwa: <i>al</i>cohol <i>dehyd</i>rogenatum – alkohol odwodorniony.'},
+  {p:'Metanal otrzymuje się tak samo z metanolu – w laboratorium z CuO, a w przemyśle tlenem z powietrza (katalizator: srebro lub miedź, wysoka temperatura):'},
+  {rx:'r02'},
+  {lo:'Metanal w przemyśle i etanal z etynu',blocks:[
+   {rx:'r03'},
+   {p:'Etanal powstaje też w addycji wody do etynu (katalizator: sól rtęci(II) w kwasie siarkowym(VI)) – mogło to pojawić się przy alkinach:'},
+   {rx:'r13'}]},
+  {h:'Reakcje aldehydów'},
+  {p:'Aldehydy łatwo się <b>utleniają</b> – do kwasów karboksylowych. Utleniają je nawet słabe utleniacze: związki srebra(I) i miedzi(II). Mówimy, że aldehydy mają <b>właściwości redukujące</b>. Wykorzystują to dwie reakcje charakterystyczne:'},
+  {x:'e2'},
+  {x:'e3'},
+  {note:'Próba Tollensa → <b>lustro srebrne</b> (<f>Ag</f>). Próba Trommera → <b>ceglastoczerwony osad</b> (<f>Cu2O</f>). Obie wykrywają grupę aldehydową – przydadzą się też przy cukrach (glukoza).'},
+  {p:'W obu próbach aldehyd jest <b>reduktorem</b> (sam się utlenia), a <f>Ag2O</f> i <f>Cu(OH)2</f> – utleniaczami. Te same próby z metanalem i propanalem:'},
+  {rx:'r09'},{rx:'r08'},
+  {lo:'Stopnie utlenienia węgla',blocks:[
+   {tbl:{h:['Związek','Etanol','Etanal','Kwas octowy'],r:[['Grupa funkcyjna','<f>–CH2OH</f>','<f>–CHO</f>','<f>–COOH</f>'],['Stopień utlenienia jej atomu C','−I','+I','+III']]}},
+   {p:'Każdy krok w prawo to utlenianie: atom C traci elektrony.'}]},
+  {p:'Aldehydy ulegają też <b>redukcji</b> (uwodornieniu): z wodorem w obecności katalizatora (np. Ni) dają alkohole I-rzędowe:'},
+  {rx:'r10'},
+  {p:'Aldehydy są palne:'},
+  {rx:'r11'},
+  {lo:'Zastosowania aldehydów',blocks:[
+   {ul:['Metanal: formalina – konserwowanie preparatów biologicznych i dezynfekcja; produkcja tworzyw sztucznych (fenoplasty z fenolem, np. bakelit; aminoplasty z mocznikiem), klejów i żywic, np. do płyt wiórowych.','Etanal: surowiec do produkcji kwasu octowego i innych związków. Powstaje też w wątrobie z etanolu – jest toksyczny i odpowiada m.in. za złe samopoczucie po alkoholu.','Aldehydy zapachowe: benzaldehyd – gorzkie migdały, aldehyd cynamonowy – cynamon, wanilina – wanilia. Perfumy, kosmetyki, aromaty spożywcze.']}]}
+ ],quiz:['al05','al12','al17','al20']},
+ {id:'l3',t:'ke',title:'Ketony',sub:'budowa, nazwy, aceton',pages:'ok. 15 min',blocks:[
+  {p:'Ketony to jednofunkcyjne pochodne węglowodorów, w których grupa karbonylowa <f>C=O</f> jest połączona z <b>dwiema</b> grupami węglowodorowymi. Taką grupę nazywa się ketonową.'},
+  {note:'Wzór ogólny: <f>R1–CO–R2</f>, R1 i R2 – grupy alkilowe lub arylowe (mogą być takie same). Nasycone ketony: <f>C_{n}H_{2n}O</f>, n ≥ 3.'},
+  {g:['propanon','butanon']},
+  {p:'Grupa karbonylowa ketonu leży zawsze <b>wewnątrz</b> łańcucha – po obu stronach ma atomy węgla. Dlatego najprostszy keton ma 3 atomy C.'},
+  {h:'Nazewnictwo'},
+  {steps:['Znajdź najdłuższy łańcuch, który zawiera atom C grupy C=O. Do nazwy alkanu dodaj końcówkę <b>-on</b>: propan → propan<b>on</b>.','Numerujesz od strony bliższej grupie C=O. Jej lokant stawiasz przed końcówką: pentan-<b>2</b>-on, pentan-<b>3</b>-on.','W propanonie i butanonie lokant się pomija – grupa C=O może być tylko przy C2 (przy C1 byłby to aldehyd).','Podstawniki z lokantami na początku nazwy, alfabetycznie: <b>3-metylo</b>butan-2-on.']},
+  {g:['pentan-2-on','pentan-3-on','3-metylobutan-2-on']},
+  {p:'<b>Nazwy zwyczajowe</b>: nazwy obu grup połączonych z C=O (alfabetycznie) + „keton”. Koniecznie zapamiętaj <b>aceton</b>.'},
+  {tbl:{h:['Wzór grupowy','Nazwa systematyczna','Nazwa zwyczajowa'],r:[
+   ['<f>CH3COCH3</f>','propanon','aceton, keton dimetylowy'],
+   ['<f>CH3COCH2CH3</f>','butanon','keton etylowo-metylowy'],
+   ['<f>CH3CH2COCH2CH3</f>','pentan-3-on','keton dietylowy']]}},
+  {h:'Izomeria'},
+  {p:'Ketony tworzą izomery położenia grupy karbonylowej (pentan-2-on i pentan-3-on) i izomery szkieletowe (3-metylobutan-2-on). Każdy nasycony keton ma też izomer wśród aldehydów – np. propanon i propanal to oba <f>C3H6O</f>:'},
+  {g:['propanal','propanon']},
+  {h:'Propanon (aceton)'},
+  {x:'e4'},
+  {ul:['Bezbarwna, lotna ciecz (wrze ok. 56 °C) o charakterystycznym zapachu.','Miesza się z wodą w każdym stosunku, a przy tym rozpuszcza wiele substancji organicznych – tłuszcze, farby, lakiery, kleje, niektóre tworzywa (np. styropian).','Odczyn obojętny.','<b>Łatwopalny.</b>']},
+  {warn:'Aceton jest łatwopalny, a jego pary drażnią oczy i drogi oddechowe. Nie używaj go w pobliżu ognia.'},
+  {h:'Otrzymywanie'},
+  {p:'Ketony powstają w wyniku <b>utleniania alkoholi II-rzędowych</b>, np. tlenkiem miedzi(II):'},
+  {rx:'r14'},{rx:'r15'},
+  {note:'Alkohole III-rzędowe w tych warunkach się nie utleniają – przy atomie C z grupą –OH nie ma atomu wodoru, który można by oderwać.'},
+  {lo:'Aceton w przemyśle',blocks:[
+   {p:'Dziś aceton otrzymuje się głównie razem z fenolem, z izopropylobenzenu (kumenu). Dawniej m.in. z suchej destylacji drewna.'}]},
+  {h:'Reakcje ketonów'},
+  {p:'Ketony, w przeciwieństwie do aldehydów, <b>nie mają właściwości redukujących</b> – przy ich grupie karbonylowej nie ma atomu wodoru. W próbach Tollensa i Trommera dają wynik <b>negatywny</b>:'},
+  {ul:['Próba Tollensa – nie powstaje lustro srebrne.','Próba Trommera – nie powstaje ceglastoczerwony osad. Niebieski <f>Cu(OH)2</f> przy ogrzewaniu rozkłada się do <b>czarnego</b> <f>CuO</f>:']},
+  {rx:'r18'},
+  {trap:'Czarny osad w próbie Trommera to wynik <b>negatywny</b>. Pozytywny jest tylko ceglastoczerwony <f>Cu2O</f>.'},
+  {p:'Ketony ulegają uwodornieniu – powstają alkohole II-rzędowe:'},
+  {rx:'r16'},
+  {p:'Ketony są palne:'},
+  {rx:'r17'},
+  {lo:'Zastosowania i ciekawostki',blocks:[
+   {ul:['Aceton – zmywacze do paznokci, rozcieńczalniki farb i lakierów, kleje, odtłuszczanie powierzchni; surowiec do produkcji tworzyw sztucznych i leków.','Butanon – rozpuszczalnik farb, lakierów i klejów.','Aceton powstaje też w organizmie – przy długim głodzeniu albo nieleczonej cukrzycy jego zapach czuć w oddechu.','Grupę ketonową ma fruktoza, a aldehydową – glukoza (dział o cukrach).']},
+   {p:'Keton aromatyczny – 1-fenyloetanon (acetofenon), składnik zapachowy:'},
+   {g:['acetofenon']}]}
+ ],quiz:['ke04','ke10','ke12','ke21']},
+ {id:'l4',t:'mix',title:'Aldehydy a ketony',sub:'porównanie, odróżnianie, obliczenia',pages:'ok. 15 min',blocks:[
+  {p:'Najwięcej pytań na sprawdzianie dotyczy tego, czym aldehydy i ketony się różnią, co powstaje z którego alkoholu i jak je odróżnić doświadczalnie.'},
+  {h:'Podobieństwa i różnice'},
+  {tbl:{h:['','Aldehydy','Ketony'],r:[
+   ['Grupa funkcyjna','<f>–CHO</f> (aldehydowa), na końcu łańcucha','<f>C=O</f> (ketonowa) między dwoma atomami C'],
+   ['Wzór ogólny','<f>R–CHO</f>','<f>R1–CO–R2</f>'],
+   ['Wspólne','grupa karbonylowa <f>C=O</f>; nasycone: <f>C_{n}H_{2n}O</f>','grupa karbonylowa <f>C=O</f>; nasycone: <f>C_{n}H_{2n}O</f>'],
+   ['Końcówka nazwy','-al (bez lokantu)','-on (lokant od 5 atomów C)'],
+   ['Najprostszy','metanal <f>HCHO</f> – gaz','propanon <f>CH3COCH3</f> – ciecz'],
+   ['Otrzymywanie','utlenianie alkoholi I-rzędowych','utlenianie alkoholi II-rzędowych'],
+   ['Próba Tollensa','lustro srebrne','brak zmian'],
+   ['Próba Trommera','ceglastoczerwony osad <f>Cu2O</f>','brak ceglastego osadu, czarny <f>CuO</f>'],
+   ['Właściwości redukujące','tak','nie'],
+   ['Utlenianie','łatwo, do kwasu karboksylowego','w łagodnych warunkach nie'],
+   ['Uwodornienie (<f>H2</f>, kat.)','alkohol I-rzędowy','alkohol II-rzędowy'],
+   ['Odczyn','obojętny','obojętny']]}},
+  {h:'Co powstaje z którego alkoholu'},
+  {tbl:{h:['Alkohol','Przykład','Produkt utleniania (CuO)'],r:[
+   ['I-rzędowy','propan-1-ol','aldehyd – propanal (dalej kwas propanowy)'],
+   ['II-rzędowy','propan-2-ol','keton – propanon'],
+   ['III-rzędowy','2-metylopropan-2-ol','w tych warunkach się nie utlenia']]}},
+  {g:['propan-1-ol','propan-2-ol','2-metylopropan-2-ol'],deg:1},
+  {note:'alkohol I-rzędowy ⇄ aldehyd → kwas karboksylowy<br>alkohol II-rzędowy ⇄ keton<br>W prawo – utlenianie, w lewo – redukcja (uwodornienie).'},
+  {h:'Jak doświadczalnie odróżnić aldehyd od ketonu'},
+  {x:'e5'},
+  {steps:['Napisz, co robisz: „Do dwóch probówek ze świeżo strąconym Cu(OH)<sub>2</sub> dodaję badane substancje i ogrzewam”.','Opisz obserwacje dla każdej probówki osobno.','Wniosek: w probówce z ceglastoczerwonym osadem był aldehyd (ma właściwości redukujące), w drugiej – keton.','Dopisz równanie reakcji dla aldehydu.']},
+  {h:'Temperatury wrzenia'},
+  {tbl:{h:['Związek','Masa cząsteczkowa','Temperatura wrzenia'],r:[
+   ['propan','44 u','−42 °C'],['etanal','44 u','20 °C'],['etanol','46 u','78 °C'],
+   ['propanal','58 u','48 °C'],['propanon','58 u','56 °C'],['propan-1-ol','60 u','97 °C']]}},
+  {note:'Przy podobnej masie: alkan &lt; aldehyd, keton &lt; alkohol. Aldehydy i ketony mają polarną grupę C=O, ale między ich cząsteczkami nie tworzą się wiązania wodorowe – między cząsteczkami alkoholi tak.'},
+  {h:'Obliczenia'},
+  {p:'Masy molowe: C 12, H 1, O 16, Cu 64, Ag 108 g/mol. Najczęstsze zadania:'},
+  {ul:['Ile srebra powstanie w próbie Tollensa: aldehyd : Ag = 1 : 2.','Ile <f>Cu2O</f> powstanie w próbie Trommera: aldehyd : <f>Cu2O</f> = 1 : 1 (M = 144 g/mol).','Ile aldehydu lub ketonu powstanie z alkoholu: alkohol : produkt = 1 : 1.','Jaki to związek – z masy cząsteczkowej: <f>C_{n}H_{2n}O</f> → M = 14n + 16.']}
+ ],quiz:['mx03','mx04','mx06','mx15']},
+ {id:'l5',t:'mix',title:'Ściąga przed sprawdzianem',sub:'wykrywanie, pułapki, zadania',pages:'ok. 5 min',blocks:[
+  {p:'To, o co najczęściej pytają sprawdziany: czym wykryć grupę funkcyjną, typowe pułapki i schemat rozwiązywania zadań.'},
+  {h:'Czym wykryjesz grupę funkcyjną'},
+  {tbl:{h:['Test','Co wykrywa','Wynik pozytywny'],r:[
+   ['próba Tollensa (<f>Ag2O</f> w roztworze <f>NH3</f>, łaźnia wodna)','grupę aldehydową','lustro srebrne'],
+   ['próba Trommera (świeży <f>Cu(OH)2</f>, ogrzewanie)','grupę aldehydową','ceglastoczerwony osad <f>Cu2O</f>'],
+   ['świeży <f>Cu(OH)2</f> bez ogrzewania','alkohol polihydroksylowy (–OH przy sąsiednich C)','szafirowy, klarowny roztwór'],
+   ['roztwór <f>FeCl3</f>','fenol','fioletowe zabarwienie'],
+   ['uniwersalny papierek wskaźnikowy','fenol (odczyn kwasowy)','czerwona barwa; alkohole, aldehydy, ketony – bez zmian']]}},
+  {p:'Dwa ostatnie wiersze są z poprzedniego działu – na sprawdzianie z aldehydów i ketonów lubią pojawiać się zadania „odróżnij etanal od etanolu albo glicerolu”.'},
+  {h:'Pułapki'},
+  {ul:['Grupa aldehydowa to <f>–CHO</f>, nie –COH.','Atom C grupy –CHO liczy się do łańcucha: <f>CH3CH2CHO</f> to propanal.','Aldehyd – bez lokantu (butanal, nie butan-1-al). Keton – lokant od 5 atomów C (pentan-2-on), w propanonie i butanonie się go pomija.','Najprostszy keton ma 3 atomy C.','Czarny osad w próbie Trommera = wynik <b>negatywny</b> (<f>CuO</f>). Pozytywny – ceglastoczerwony <f>Cu2O</f>.','Próbę Tollensa ogrzewa się w łaźni wodnej, Trommera – można w płomieniu.','W próbach aldehyd jest <b>reduktorem</b> – sam się utlenia.','Alkohol III-rzędowy nie utlenia się tlenkiem miedzi(II).','„Aldehyd” = alkohol odwodorniony (nie odwodniony).']},
+  {h:'Typowe zadania krok po kroku'},
+  {steps:['<b>Nazwa → wzór</b>: z rdzenia nazwy zapisz łańcuch (but- = 4 C). Końcówka -al → C1 to grupa –CHO. Końcówka -on → C=O przy atomie o podanym lokancie. Dopisz podstawniki i uzupełnij atomy H, żeby każdy C miał 4 wiązania.','<b>Wzór → nazwa</b>: najdłuższy łańcuch z atomem C grupy funkcyjnej, numeracja od strony bliższej grupie C=O, podstawniki alfabetycznie z lokantami.','<b>Utlenianie alkoholu CuO</b>: alkohol + CuO → aldehyd lub keton + Cu + H<sub>2</sub>O, wszystkie współczynniki 1.','<b>Próba Tollensa</b>: aldehyd + Ag<sub>2</sub>O → kwas + 2 Ag. <b>Próba Trommera</b>: aldehyd + 2 Cu(OH)<sub>2</sub> → kwas + Cu<sub>2</sub>O + 2 H<sub>2</sub>O.','<b>Odróżnianie</b>: odczynnik → obserwacje osobno dla każdej substancji → wniosek → równanie.']},
+  {note:'Spalanie całkowite nasyconego aldehydu lub ketonu <f>C_{n}H_{2n}O</f>: <f>C_{n}H_{2n}O + (3n−1)/2 O2 → n CO2 + n H2O</f>. Gdy współczynnik wyjdzie ułamkiem, pomnóż wszystko przez 2.'}
+ ],quiz:['mx17','al06','ke05','mx05']}
+];
+
+/* Karty ważne: główne przykłady z lekcji. Mniej ważne: zastosowania, ciekawostki, metody przemysłowe, dodatkowe izomery
+   i karty „wybierz wzór” (rysowanie i nazywanie ćwiczy to samo lepiej). */
+const CORE_C = new Set(['metanal','etanal','propanal','butanal','2-metylopropanal','pentanal','3-metylobutanal','benzaldehyd',
+  'propanon','butanon','pentan-2-on','pentan-3-on','3-metylobutan-2-on',
+  'etanol','propan-1-ol','propan-2-ol','butan-1-ol','butan-2-ol','2-metylopropan-1-ol','2-metylopropan-2-ol','pentan-3-ol','3-metylobutan-2-ol','3-metylobutan-1-ol','2-metylobutan-2-ol']);
+const CORE_F = new Set(['al01','al02','al03','al04','al05','al06','al07','al08','al09','al10','al11','al12','al13','al15','al16','al17','al18','al19','al20','al24','al25','al27','al30',
+  'ke01','ke02','ke03','ke04','ke05','ke06','ke07','ke08','ke09','ke10','ke11','ke12','ke14','ke15','ke16','ke17','ke18','ke21',
+  'ut01','ut02','ut03','ut04','ut05','ut06',
+  'mx01','mx02','mx03','mx04','mx05','mx06','mx07','mx09','mx10','mx11','mx12','mx13','mx15','mx16']);
+const CORE_R = new Set(['r01','r02','r04','r05','r06','r07','r08','r09','r10','r11','r14','r15','r16','r17','r18']);
+
+/* =========================================================
+   FORMATOWANIE WZORÓW
+   ========================================================= */
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmtF(s){
+  s = String(s);
+  s = s.replace(/([A-Za-z\)\]])(\d+)/g, '$1<sub>$2</sub>');
+  s = s.replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
+  s = s.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>');
+  s = s.replace(/\^([+\-])/g, (m, c) => '<sup>' + (c === '-' ? '−' : c) + '</sup>');
+  return s;
+}
+function eqHTML(s){
+  const re = /(→|⇄)(?:\[([^\]]*)\])?/g; let m, last = 0, out = '';
+  while ((m = re.exec(s))){
+    out += fmtF(esc(s.slice(last, m.index)));
+    out += '<span class="arr"><span class="arr-l">' + (m[2] ? fmtF(esc(m[2])) : '') + '</span><span class="arr-a">' + (m[1] === '→' ? '⟶' : '⇄') + '</span></span>';
+    last = re.lastIndex;
+  }
+  out += fmtF(esc(s.slice(last)));
+  return '<span class="eq">' + out + '</span>';
+}
+const CMAP = {}; C.forEach(c => CMAP[c.id] = c);
+const FMAP = {}; F.forEach(f => FMAP[f.id] = f);
+const XMAP = {}; X.forEach(x => XMAP[x.id] = x);
+const RMAP = {}; R.forEach(r => RMAP[r.id] = r);
+function rich(h){
+  return String(h)
+    .replace(/<f>([\s\S]*?)<\/f>/g, (m, x) => '<span class="fx">' + fmtF(x) + '</span>')
+    .replace(/<eq>([\s\S]*?)<\/eq>/g, (m, x) => '<div class="eqb">' + eqHTML(x) + '</div>')
+    .replace(/<g>([\s\S]*?)<\/g>/g, (m, x) => gallery(x.split(',').map(s => s.trim())))
+    .replace(/\{\{([^}]+)\}\}/g, (m, id) => gallery([id.trim()]));
+}
+
+/* ---------- struktury: łańcuch (siatka CSS) ---------- */
+const bondN = b => b === '=' ? 2 : (b === '#' || b === '≡') ? 3 : 1;
+function chainHTML(s){
+  const A = s.a, n = A.length, B = s.b || [], U = s.u || {}, D = s.d || {};
+  const arr = v => v == null ? [] : (Array.isArray(v) ? v : [v]);
+  let ud = 0, dd = 0;
+  Object.keys(U).forEach(k => ud = Math.max(ud, arr(U[k]).length));
+  Object.keys(D).forEach(k => dd = Math.max(dd, arr(D[k]).length));
+  const off = s.poly ? 2 : 0;
+  const col = i => off + 2 * i + 1;
+  const main = 2 * ud + 1, rows = 2 * ud + 1 + 2 * dd;
+  const cells = [];
+  const put = (r, c, html, cls) => cells.push('<span class="' + cls + '" style="grid-area:' + r + '/' + c + '">' + html + '</span>');
+  for (let i = 0; i < n; i++){
+    const right = i < n - 1 || s.poly;
+    const bt = i < n - 1 ? bondN(B[i]) : 1;
+    put(main, col(i), '<span>' + fmtF(esc(A[i])) + '</span>' + (right ? '<span class="fill l' + bt + '"></span>' : ''), 'at');
+    if (i < n - 1) put(main, col(i) + 1, '', 'hb l' + bt);
+    arr(U[i]).forEach((lab, L) => { const v2 = lab[0] === '='; put(main - 1 - 2 * L, col(i), '', 'vb' + (v2 ? ' v2' : '')); put(main - 2 - 2 * L, col(i), fmtF(esc(v2 ? lab.slice(1) : lab)), 'lab'); });
+    arr(D[i]).forEach((lab, L) => { const v2 = lab[0] === '='; put(main + 1 + 2 * L, col(i), '', 'vb' + (v2 ? ' v2' : '')); put(main + 2 + 2 * L, col(i), fmtF(esc(v2 ? lab.slice(1) : lab)), 'lab'); });
+  }
+  if (s.poly){
+    const last = col(n - 1);
+    cells.push('<span class="br brl" style="grid-row:1/' + (rows + 1) + ';grid-column:1"></span>');
+    put(main, 2, '', 'hb l1');
+    put(main, last + 1, '', 'hb l1');
+    cells.push('<span class="br brr" style="grid-row:1/' + (rows + 1) + ';grid-column:' + (last + 2) + '"></span>');
+    cells.push('<span class="brn" style="grid-row:' + rows + '/' + (rows + 1) + ';grid-column:' + (last + 3) + '">n</span>');
+  }
+  return '<span class="chem">' + cells.join('') + '</span>';
+}
+/* ---------- struktury: pierścień (SVG) ---------- */
+const LEFTMAP = {'OH':'HO','NO2':'O2N','CH3':'H3C','CH2–CH3':'H3C–H2C','ONa':'NaO','CH2–OH':'HO–H2C'};
+function textW(t){ let w = 0; for (const ch of t){ if (/\d/.test(ch)) w += 5.6; else if (/[A-Z]/.test(ch)) w += 8.9; else if (/[a-z]/.test(ch)) w += 6.6; else w += 7.4; } return w; }
+function svgLabel(t){
+  let out = '', down = false;
+  for (const m of t.matchAll(/\d+|[^\d]+/g)){
+    const seg = m[0];
+    if (/^\d/.test(seg)){ out += '<tspan dy="3.6" font-size="9.5">' + seg + '</tspan>'; down = true; }
+    else { out += down ? '<tspan dy="-3.6">' + esc(seg) + '</tspan>' : esc(seg); down = false; }
+  }
+  return out;
+}
+function ringSVG(s, num){
+  const R0 = num ? 27 : 23, subs = s.r || {};
+  const ang = k => (-90 + 60 * (k - 1)) * Math.PI / 180;
+  const V = k => [R0 * Math.cos(ang(k)), R0 * Math.sin(ang(k))];
+  const f = x => x.toFixed(1);
+  let x0 = -R0 - 2, x1 = R0 + 2, y0 = -R0 - 2, y1 = R0 + 2;
+  const parts = [];
+  parts.push('<polygon class="rg" points="' + [1,2,3,4,5,6].map(k => V(k).map(f).join(',')).join(' ') + '"/>');
+  parts.push('<circle class="rg" r="' + f(R0 * (num ? 0.54 : 0.58)) + '"/>');
+  Object.keys(subs).forEach(kk => {
+    const k = +kk; let lab = subs[k];
+    const [vx, vy] = V(k), dx = Math.cos(ang(k)), dy = Math.sin(ang(k)), Lb = 13;
+    const ex = vx + dx * Lb, ey = vy + dy * Lb;
+    parts.push('<line class="rg" x1="' + f(vx) + '" y1="' + f(vy) + '" x2="' + f(ex) + '" y2="' + f(ey) + '"/>');
+    const left = k === 5 || k === 6;
+    if (left) lab = LEFTMAP[lab] || lab;
+    const w = textW(lab);
+    let tx, ty, anchor = 'start', bx0, bx1;
+    if (k === 1){ tx = ex - 4.6; ty = ey - 3; bx0 = tx; bx1 = tx + w; y0 = Math.min(y0, ty - 12); }
+    else if (k === 4){ tx = ex - 4.6; ty = ey + 12; bx0 = tx; bx1 = tx + w; y1 = Math.max(y1, ty + 5); }
+    else if (k === 2 || k === 3){ tx = ex + 1.5; ty = ey + 4.6; bx0 = tx; bx1 = tx + w; y0 = Math.min(y0, ty - 12); y1 = Math.max(y1, ty + 5); }
+    else { tx = ex - 1.5; ty = ey + 4.6; anchor = 'end'; bx0 = tx - w; bx1 = tx; y0 = Math.min(y0, ty - 12); y1 = Math.max(y1, ty + 5); }
+    x0 = Math.min(x0, bx0); x1 = Math.max(x1, bx1);
+    parts.push('<text x="' + f(tx) + '" y="' + f(ty) + '" text-anchor="' + anchor + '">' + svgLabel(lab) + '</text>');
+  });
+  if (num){
+    [1,2,3,4,5,6].forEach(k => { const r = R0 * 0.79; parts.push('<text class="rn" x="' + f(r * Math.cos(ang(k))) + '" y="' + f(r * Math.sin(ang(k)) + 2.8) + '" text-anchor="middle">' + k + '</text>'); });
+  }
+  x0 -= 3; x1 += 3; y0 -= 3; y1 += 3;
+  const W = x1 - x0, H = y1 - y0;
+  return '<svg class="ring" aria-hidden="true" viewBox="' + f(x0) + ' ' + f(y0) + ' ' + f(W) + ' ' + f(H) + '" width="' + Math.round(W * 1.08) + '" height="' + Math.round(H * 1.08) + '">' + parts.join('') + '</svg>';
+}
+function struct(s, num){ return s.r ? ringSVG(s, num) : chainHTML(s); }
+function gallery(ids, o){
+  o = o || {};
+  return '<div class="gal">' + ids.map(id => {
+    const m = CMAP[id]; if (!m) return '';
+    const alt = m.alt ? '<small>' + esc(m.alt.join(', ')) + '</small>' : '';
+    const dg = o.deg && m.deg ? '<span class="degb">alkohol ' + ['', 'I', 'II', 'III'][m.deg] + '-rzędowy → ' + OXT[m.deg] + '</span>' : '';
+    return '<figure class="mol"><div class="ms">' + struct(m.s, o.num) + '</div><figcaption>' + esc(m.n) + alt + dg + '</figcaption></figure>';
+  }).join('') + '</div>';
+}
+function rxBlock(r, full){
+  return '<div class="eqb"><div class="eqh"><span>' + fmtF(esc(r.l)) + (r.tag ? ' · ' + esc(r.tag) : '') + '</span></div>' + eqHTML(r.a) + (r.nm ? '<div class="eqn">' + esc(r.nm) + '</div>' : '') + '</div>';
+}
+function expBlock(x){
+  const eqs = (x.eq || []).map(e => '<div>' + eqHTML(e) + '</div>').join('');
+  return '<div class="exp"><div class="eh"><span>' + esc(x.nr) + '</span>' + fmtF(esc(x.n)) + '</div><dl>' +
+    '<dt>Odczynniki</dt><dd>' + fmtF(esc(x.odcz)) + '</dd>' +
+    '<dt>Instrukcja</dt><dd>' + fmtF(esc(x.ins)) + '</dd>' +
+    '<dt>Obserwacje</dt><dd>' + fmtF(esc(x.obs)) + '</dd>' +
+    '<dt>Wniosek</dt><dd>' + fmtF(esc(x.wn)) + '</dd>' +
+    (eqs ? '<dt>Równanie</dt><dd style="overflow-x:auto">' + eqs + '</dd>' : '') + '</dl></div>';
+}
+function tblHTML(t){
+  return '<div class="tblw"><table><thead><tr>' + t.h.map(h => '<th>' + rich(h) + '</th>').join('') + '</tr></thead><tbody>' +
+    t.r.map(r => '<tr>' + r.map(c => '<td>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+/* =========================================================
+   KARTY
+   ========================================================= */
+const CARDS = [], CARD = {};
+const GROUP = {draw:'wz', name:'wz', pick:'wz', deg:'wz', qa:'fa', mc:'fa', tf:'fa', exp:'ex', rx:'rx'};
+const GROUPS = [{id:'wz',n:'Wzory i nazwy'},{id:'fa',n:'Fakty i pojęcia'},{id:'ex',n:'Doświadczenia'},{id:'rx',n:'Równania reakcji'}];
+const AUTO = {name:1, pick:1, deg:1, mc:1, tf:1};
+function addCard(c){ CARDS.push(c); CARD[c.id] = c; }
+(function build(){
+  const ix = {};
+  const next = t => (ix[t] = (ix[t] == null ? 0 : ix[t] + 1));
+  C.forEach(m => {
+    const i = next('c' + m.t), k = m.k || 'dnp';
+    if (k.includes('d')) addCard({id:'d_' + m.id, t:m.t, kind:'draw', m, seq:i * 3});
+    if (k.includes('p')) addCard({id:'p_' + m.id, t:m.t, kind:'pick', m, seq:i * 3 + 14});
+    if (k.includes('n')) addCard({id:'n_' + m.id, t:m.t, kind:'name', m, seq:i * 3 + 26});
+    if (m.deg) addCard({id:'g_' + m.id, t:m.t, kind:'deg', m, seq:i * 3 + 34});
+  });
+  F.forEach(f => { const j = next('f' + f.t); addCard({id:'f_' + f.id, t:f.t, kind:f.ty, f, seq:j * 2.4 + 1}); });
+  X.forEach(x => { const j = next('x' + x.t); addCard({id:'x_' + x.id, t:x.t, kind:'exp', x, seq:j * 7 + 6}); });
+  R.forEach(r => { const j = next('r' + r.t); addCard({id:'r_' + r.id, t:r.t, kind:'rx', r, seq:j * 4 + 4}); });
+})();
+CARDS.forEach(c => {
+  if (c.m) c.pr = c.kind !== 'pick' && CORE_C.has(c.m.id);
+  else if (c.f) c.pr = CORE_F.has(c.f.id);
+  else if (c.x) c.pr = true;
+  else if (c.r) c.pr = CORE_R.has(c.r.id);
+});
+function oxExplain(m){
+  if (m.deg === 3) return 'Alkohol III-rzędowy – przy atomie C z grupą –OH nie ma wodoru, więc CuO go nie utlenia.';
+  return 'Alkohol ' + ['', 'I', 'II'][m.deg] + '-rzędowy, więc powstaje ' + OXT[m.deg] + ': ' + esc(CMAP[m.ox].n) + '.';
+}
+const KIND_LABEL = {draw:'Narysuj wzór', name:'Podaj nazwę', pick:'Wybierz wzór', deg:'Utlenianie alkoholu', qa:'Pytanie', mc:'Wybierz odpowiedź', tf:'Prawda czy fałsz?', exp:'Doświadczenie', rx:'Dokończ równanie'};
+
+/* =========================================================
+   POSTĘPY I ZAPIS
+   ========================================================= */
+const LS_KEY = 'chemia-karbonylowe-v1';
+const DAY = 864e5;
+const INT = [0, 10 * 6e4, DAY, 2 * DAY, 4 * DAY, 8 * DAY, 16 * DAY];
+let P = {v:1, c:{}, l:{}};
+function lsGet(){ try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function lsSet(){ try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch (e) {} }
+const Store = {
+  mode:'local',
+  init(){
+    const l = lsGet();
+    if (l && l.c){ P = {v:1, c:l.c || {}, l:l.l || {}}; }
+    setStatus();
+  },
+  save(){ lsSet(); updateDueBadge(); },
+  flush(){}
+};
+function setStatus(){
+  const el = $('#store-status');
+  if (el) el.textContent = 'Postępy zapisują się w tej przeglądarce, na tym urządzeniu.';
+}
+
+function gradeCard(id, q){
+  const now = Date.now();
+  const s = P.c[id] ? Object.assign({}, P.c[id]) : {b:0, n:0, w:0};
+  const first = !s.n;
+  s.n = (s.n || 0) + 1; s.t = now;
+  if (q === 0){ s.b = 1; s.w = (s.w || 0) + 1; s.d = now + 6e4; }
+  else if (q === 1){ s.b = Math.max(1, s.b || 0); s.d = now + 10 * 6e4; }
+  else { s.b = first ? 2 : Math.min(6, (s.b || 0) + 1); s.d = now + INT[s.b]; }
+  P.c[id] = s; Store.save();
+}
+function dueCount(topics){
+  const now = Date.now();
+  return CARDS.filter(c => (!topics || topics.includes(c.t)) && P.c[c.id] && P.c[c.id].d <= now).length;
+}
+function updateDueBadge(){
+  const n = dueCount(), el = $('#due-cnt');
+  if (!el) return;
+  el.hidden = !n; el.textContent = n;
+}
+function tStats(t, groups, sc){
+  const now = Date.now();
+  const pool = CARDS.filter(c => c.t === t && (!groups || groups.includes(GROUP[c.kind])) && (!sc || scopeOK(c, sc)));
+  let seen = 0, due = 0, mast = 0;
+  pool.forEach(c => { const s = P.c[c.id]; if (s){ seen++; if (s.d <= now) due++; if (s.b >= 3) mast++; } });
+  return {total:pool.length, seen, due, mast, fresh:pool.length - seen};
+}
+
+/* =========================================================
+   POMOCNICZE
+   ========================================================= */
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const norm = s => String(s).toLowerCase().replace(/[‐-―−]/g, '-').replace(/\s+/g, ' ').replace(/\s*-\s*/g, '-').replace(/\s*,\s*/g, ',').replace(/\s*\(\s*/g, '(').replace(/\s*\)\s*/g, ')').trim();
+const loose = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]/g, '');
+function checkName(m, typed){
+  const ok = [m.n].concat(m.alt || []);
+  if (!typed.trim()) return 0;
+  if (ok.some(a => norm(a) === norm(typed))) return 2;
+  if (ok.some(a => loose(a) === loose(typed))) return 1;
+  return 0;
+}
+function pickOptions(m){
+  const isRing = !!m.s.r;
+  let same = C.filter(x => x.id !== m.id && m.g && x.g === m.g);
+  let pool = shuffle(same);
+  if (pool.length < 3){
+    const more = shuffle(C.filter(x => x.id !== m.id && !same.includes(x) && x.t === m.t && !!x.s.r === isRing));
+    pool = pool.concat(more);
+  }
+  if (pool.length < 3) pool = pool.concat(shuffle(C.filter(x => x.id !== m.id && !pool.includes(x))));
+  return shuffle([m].concat(pool.slice(0, 3)));
+}
+function topicStyle(t){ return '--tc:var(--t-' + t + ')'; }
+
+/* =========================================================
+   ROUTING
+   ========================================================= */
+const view = $('#view');
+let route = 'nauka', lessonIx = 0;
+const UI = {topics:['al','ke','ut','mix'], groups:['wz','fa','ex','rx'], ttopics:['al','ke','ut','mix'], tn:15, aq:'', at:'all', scope:'imp'};
+try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (u){ Object.assign(UI, u); } } catch (e) {}
+function saveUI(){ try { localStorage.setItem(LS_KEY + '-ui', JSON.stringify({topics:UI.topics, groups:UI.groups, ttopics:UI.ttopics, tn:UI.tn, scope:UI.scope, lesson:lessonIx})); } catch (e) {} }
+try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (u && typeof u.lesson === 'number') lessonIx = Math.min(L.length - 1, Math.max(0, u.lesson)); } catch (e) {}
+
+function parseHash(){
+  const h = (location.hash || '').replace('#', '');
+  const m = h.match(/^lekcja-(\d+)$/);
+  if (m){ route = 'nauka'; lessonIx = Math.min(L.length - 1, Math.max(0, +m[1] - 1)); }
+  else if (['nauka','powtorki','test','zwiazki'].includes(h)) route = h;
+  else route = 'nauka';
+}
+function go(r, opts){
+  route = r;
+  const h = r === 'nauka' ? 'lekcja-' + (lessonIx + 1) : r;
+  if (location.hash.replace('#', '') !== h){ try { history.replaceState(null, '', '#' + h); } catch (e) { location.hash = h; } }
+  render();
+  if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => { parseHash(); render(); });
+function render(){
+  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.route === route) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (route === 'nauka') renderLearn();
+  else if (route === 'powtorki') renderReview();
+  else if (route === 'test') renderTest();
+  else renderAtlas();
+  updateDueBadge();
+}
+
+/* =========================================================
+   NAUKA
+   ========================================================= */
+const LQ = {};
+let lastView = null;
+function renderLearn(){
+  const les = L[lessonIx];
+  if (lastView !== les.id){ lastView = les.id; NT.log({t:'view', mo:'lekcja', it:les.id}); }
+  const nav = L.map((l, i) => '<button class="litem" data-act="lesson" data-i="' + i + '" style="' + topicStyle(l.t) + '"' + (i === lessonIx ? ' aria-current="true"' : '') + '>' +
+    '<span class="num">' + (i + 1) + '</span><span class="lt">' + esc(l.title) + '<span class="ls">' + esc(l.sub) + '</span></span>' +
+    (P.l[l.id] ? '<span class="done">✓</span>' : '<span></span>') + '</button>').join('');
+  const doneN = L.filter(l => P.l[l.id]).length;
+  const body = les.blocks.map(blockHTML).join('');
+  const quiz = (les.quiz || []).map((fid, qi) => lqHTML(les.id, fid, qi)).join('');
+  const isDone = !!P.l[les.id];
+  const nextBtn = lessonIx < L.length - 1 ? '<button class="btn ghost" data-act="lesson" data-i="' + (lessonIx + 1) + '">Następna lekcja →</button>' : '';
+  const revBtn = les.t !== 'mix' ? '<button class="btn" data-act="review-topic" data-t="' + les.t + '">Powtórz ten dział</button>' : '<button class="btn" data-act="go" data-r="powtorki">Przejdź do powtórek</button>';
+  view.innerHTML = '<div class="learn">' +
+    '<nav class="lnav" aria-label="Lekcje"><h2>Lekcje · ' + doneN + '/' + L.length + ' przerobione</h2>' + nav +
+    '<div class="planbox"><b>Plan nauki</b><ol><li>Przeczytaj lekcję, odpowiedz na „Sprawdź się”.</li><li>Kliknij „Przerobione” i zrób powtórkę z działu.</li><li>Codziennie wracaj do zaległych kart.</li><li>Dzień przed sprawdzianem: test próbny.</li></ol></div></nav>' +
+    '<article class="lesson" style="' + topicStyle(les.t) + '">' +
+      '<div class="lh"><span>Lekcja ' + (lessonIx + 1) + '</span><span>·</span><span>' + esc(les.pages) + '</span></div>' +
+      '<h2>' + esc(les.title) + '</h2>' + body +
+      '<section class="lend"><h3>Sprawdź się</h3>' + quiz +
+        '<div class="row" style="margin-top:14px">' +
+          '<button class="btn ' + (isDone ? 'ghost' : '') + '" data-act="lesson-done">' + (isDone ? '✓ Przerobione' : 'Przerobione') + '</button>' + revBtn + nextBtn +
+        '</div></section>' +
+    '</article></div>';
+}
+function blockHTML(b){
+  if (b.lo) return '<details class="lo"><summary><span class="lopill">mniej ważne</span>' + esc(b.lo) + '</summary><div class="lob">' + b.blocks.map(blockHTML).join('') + '</div></details>';
+  if (b.cap) return '<p class="cap">' + rich(b.cap) + '</p>';
+  if (b.h) return '<h3>' + esc(b.h) + '</h3>';
+  if (b.p) return '<p>' + rich(b.p) + '</p>';
+  if (b.ul) return '<ul>' + b.ul.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul>';
+  if (b.steps) return '<ol class="steps">' + b.steps.map(x => '<li><span>' + rich(x) + '</span></li>').join('') + '</ol>';
+  if (b.note) return '<div class="note">' + rich(b.note) + '</div>';
+  if (b.warn) return '<div class="warn">' + rich(b.warn) + '</div>';
+  if (b.trap) return '<div class="warn trap">' + rich(b.trap) + '</div>';
+  if (b.g) return gallery(b.g, {num:b.num, deg:b.deg});
+  if (b.s) return '<div class="gal"><figure class="mol"><div class="ms">' + struct(b.s) + '</div><figcaption>' + esc(b.cap || '') + '</figcaption></figure></div>';
+  if (b.rx) return rxBlock(RMAP[b.rx]);
+  if (b.x) return expBlock(XMAP[b.x]);
+  if (b.tbl) return tblHTML(b.tbl);
+  return '';
+}
+function lqHTML(lid, fid, qi){
+  const f = FMAP[fid]; if (!f) return '';
+  const key = lid + ':' + fid, st = LQ[key] || (LQ[key] = {order: f.ty === 'mc' ? shuffle(f.o.map((_, i) => i)) : [0, 1], picked:null});
+  const opts = f.ty === 'tf' ? [{t:'Prawda', v:0}, {t:'Fałsz', v:1}] : st.order.map(i => ({t:f.o[i], v:i}));
+  const correctV = f.ty === 'tf' ? (f.c ? 0 : 1) : f.c;
+  const answered = st.picked !== null;
+  const btns = opts.map((o, k) => {
+    let cls = 'opt';
+    if (answered){ if (o.v === correctV) cls += ' right'; else if (o.v === st.picked) cls += ' wrong'; }
+    return '<button class="' + cls + '" data-act="lq" data-key="' + key + '" data-v="' + o.v + '"' + (answered ? ' disabled' : '') + '><span class="k">' + (f.ty === 'tf' ? (k ? 'F' : 'P') : 'ABCD'[k]) + '</span><span>' + rich(o.t) + '</span></button>';
+  }).join('');
+  let fb = '';
+  if (answered){
+    const ok = st.picked === correctV;
+    fb = '<div class="verdict ' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'Dobrze!' : 'Nie tym razem.') + (f.e ? '<span>' + rich(f.e) + '</span>' : '') + '</div>';
+  }
+  return '<div class="lq"><div class="qq">' + (qi + 1) + '. ' + (f.ty === 'tf' ? 'Prawda czy fałsz? ' : '') + rich(f.q) + '</div><div class="' + (f.ty === 'tf' ? 'tfo' : 'opts') + '">' + btns + '</div>' + fb + '</div>';
+}
+
+/* =========================================================
+   POWTÓRKI (sesja)
+   ========================================================= */
+const S = {active:false, q:[], i:0, cur:null, ok:0, bad:0, mid:0, reins:{}, firstTry:{}, done:false};
+function scopeOK(c, sc){ sc = sc || UI.scope; return sc === 'all' || (sc === 'imp' ? !!c.pr : !c.pr); }
+function inScope(c){ return UI.topics.includes(c.t) && UI.groups.includes(GROUP[c.kind]) && scopeOK(c); }
+function scopeChips(){
+  const nImp = CARDS.filter(c => c.pr).length;
+  const opts = [['imp', 'Ważne · ' + nImp], ['rest', 'Mniej ważne i dodatkowe · ' + (CARDS.length - nImp)], ['all', 'Wszystko · ' + CARDS.length]];
+  return '<div class="chips">' + opts.map(o => '<button class="chip" data-act="scope" data-v="' + o[0] + '" aria-pressed="' + (UI.scope === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
+}
+function buildQueue(mode){
+  const now = Date.now(), size = 20, maxNew = 12;
+  const pool = CARDS.filter(inScope);
+  if (mode === 'weak'){
+    const seen = pool.filter(c => P.c[c.id]);
+    const sc = c => { const s = P.c[c.id]; return (s.b || 0) * 10 - (s.w || 0) * 4 + Math.random() * 6; };
+    let q = seen.sort((a, b) => sc(a) - sc(b)).slice(0, size);
+    if (q.length < size) q = q.concat(shuffle(pool.filter(c => !P.c[c.id])).slice(0, size - q.length));
+    return shuffle(q).map(c => c.id);
+  }
+  const due = pool.filter(c => P.c[c.id] && P.c[c.id].d <= now).sort((a, b) => (P.c[a.id].b - P.c[b.id].b) || (P.c[a.id].d - P.c[b.id].d));
+  const byT = {};
+  pool.filter(c => !P.c[c.id]).forEach(c => (byT[c.t] = byT[c.t] || []).push(c));
+  Object.keys(byT).forEach(t => byT[t].sort((a, b) => a.seq - b.seq));
+  const fr = []; let more = true;
+  while (more){ more = false; for (const t of TORDER){ const a = byT[t]; if (a && a.length){ fr.push(a.shift()); more = true; } } }
+  const q = due.slice(0, size);
+  q.push(...fr.slice(0, Math.min(maxNew, size - q.length)));
+  // przeplot: zaległe i nowe na zmianę
+  const d = q.filter(c => P.c[c.id]), n = q.filter(c => !P.c[c.id]), out = [];
+  while (d.length || n.length){ if (d.length) out.push(d.shift()); if (n.length) out.push(n.shift()); }
+  return out.map(c => c.id);
+}
+function startSession(mode){
+  const q = buildQueue(mode);
+  Object.assign(S, {active:true, q, i:0, ok:0, bad:0, mid:0, reins:{}, firstTry:{}, tries:{}, done:false, mode, r:rid()});
+  if (!q.length){ S.active = false; S.empty = true; renderReview(); return; }
+  S.empty = false;
+  NT.log({t:'round_start', r:S.r, mo:modeOf(), se:UI.topics.join(',') + '|' + UI.groups.join(',') + '|' + UI.scope});
+  loadCard(); renderReview(); window.scrollTo(0, 0);
+}
+function loadCard(){
+  const c = CARD[S.q[S.i]];
+  const st = {c, phase:'ask', picked:null, typed:'', res:null, t0:Date.now()};
+  if (c.kind === 'pick') st.opts = pickOptions(c.m);
+  if (c.kind === 'mc') st.order = shuffle(c.f.o.map((_, i) => i));
+  S.cur = st;
+}
+function answerCard(q){
+  const c = S.cur.c;
+  S.tries[c.id] = (S.tries[c.id] || 0) + 1;
+  NT.log({t:'answer', r:S.r, mo:modeOf(), se:c.t, it:c.id, re:respOf(S.cur, q), ok:q === 2, nr:q === 1, tr:S.tries[c.id], rt:Date.now() - S.cur.t0});
+  gradeCard(c.id, q);
+  if (!(c.id in S.firstTry)) S.firstTry[c.id] = q;
+  if (q === 2) S.ok++; else if (q === 1) S.mid++; else S.bad++;
+  if (q < 2){
+    const n = S.reins[c.id] || 0;
+    if (n < 3){ S.reins[c.id] = n + 1; const pos = Math.min(S.q.length, S.i + (q === 0 ? 4 : 7)); S.q.splice(pos, 0, c.id); }
+  }
+}
+function nextCard(){
+  S.i++;
+  if (S.i >= S.q.length){ S.done = true; S.active = false; NT.log({t:'round_end', r:S.r, mo:modeOf(), re:S.ok + '/' + (S.ok + S.mid + S.bad)}); renderReview(); return; }
+  loadCard(); renderReview();
+  const el = $('.card'); if (el) el.scrollIntoView({block:'nearest'});
+}
+function renderReview(){
+  if (S.active && S.cur){ view.innerHTML = '<div class="rv">' + sessionBar() + cardHTML(S.cur, 'rev') + '</div>'; focusCard(); return; }
+  let top = '';
+  if (S.done){
+    const uniq = Object.keys(S.firstTry).length, firstOk = Object.values(S.firstTry).filter(v => v === 2).length;
+    top = '<div class="panel" style="text-align:center"><div class="empty"><div class="big">Porcja zrobiona!</div><p class="lead" style="margin:8px auto 0">' + uniq + ' kart · ' + firstOk + ' dobrze za pierwszym razem. Karty, z którymi był kłopot, wrócą szybciej.</p></div><div class="row" style="justify-content:center"><button class="btn" data-act="start">Kolejna porcja</button><button class="btn ghost" data-act="start-weak">Najsłabsze karty</button></div></div>';
+    S.done = false;
+  } else if (S.empty){
+    top = '<div class="panel"><div class="empty"><div class="big">Na teraz wszystko powtórzone</div><p class="lead" style="margin:8px auto 0">W wybranych działach nie ma zaległych ani nowych kart. Możesz przećwiczyć najsłabsze karty albo dodać inne działy.</p></div><div class="row" style="justify-content:center"><button class="btn" data-act="start-weak">Najsłabsze karty</button></div></div>';
+    S.empty = false;
+  }
+  const rows = TORDER.map(t => {
+    const s = tStats(t, UI.groups, UI.scope), on = UI.topics.includes(t);
+    const pm = s.total ? (s.mast / s.total * 100) : 0, ps = s.total ? ((s.seen - s.mast) / s.total * 100) : 0;
+    return '<div class="trow" style="' + topicStyle(t) + '"><label class="tgl"><input type="checkbox" id="tp-' + t + '" data-act="topic" data-t="' + t + '"' + (on ? ' checked' : '') + '><span class="dot"></span>' + esc(TOPICS[t].short) + '</label>' +
+      '<div class="bar" title="opanowane / w trakcie / nowe"><span class="m" style="width:' + pm.toFixed(1) + '%"></span><span class="s" style="width:' + ps.toFixed(1) + '%"></span></div>' +
+      '<span class="tnums">' + s.mast + '/' + s.total + ' opanowane</span>' +
+      '<span class="tdesc">' + (s.due ? '<b style="color:var(--ink)">' + s.due + ' do powtórki</b> · ' : '') + s.fresh + ' nowych</span></div>';
+  }).join('');
+  const all = TORDER.reduce((a, t) => { const s = tStats(t, null, UI.scope); a.total += s.total; a.mast += s.mast; a.seen += s.seen; a.due += s.due; return a; }, {total:0, mast:0, seen:0, due:0});
+  const selPool = CARDS.filter(inScope);
+  const selDue = selPool.filter(c => P.c[c.id] && P.c[c.id].d <= Date.now()).length;
+  const selNew = selPool.filter(c => !P.c[c.id]).length;
+  const n = Math.min(20, selDue + Math.min(12, selNew));
+  const chips = GROUPS.map(g => '<button class="chip" data-act="group" data-g="' + g.id + '" aria-pressed="' + UI.groups.includes(g.id) + '">' + g.n + '</button>').join('');
+  view.innerHTML = '<div class="rv">' + top +
+    '<h2>Powtórki</h2><p class="lead">Karty, które umiesz, wracają coraz rzadziej, a te sprawiające kłopot – już po kilku minutach. Najlepiej robić codziennie wszystkie zaległe.</p>' +
+    '<div class="big-stats"><div><b>' + all.mast + '</b>opanowanych kart</div><div><b>' + all.due + '</b>do powtórki teraz</div><div><b>' + (all.total - all.seen) + '</b>jeszcze nie widzianych</div></div>' +
+    '<div class="panel"><h3>Zakres</h3>' + scopeChips() + '</div>' +
+    '<div class="panel"><h3>Działy</h3>' + rows + '</div>' +
+    '<div class="panel"><h3>Rodzaj kart</h3><div class="chips">' + chips + '</div></div>' +
+    '<div class="row"><button class="btn" data-act="start"' + (n ? '' : ' disabled') + '>Zacznij powtórkę · ' + n + ' kart</button><button class="btn ghost" data-act="start-weak">Najsłabsze karty</button></div>' +
+    '<p class="lead" style="margin-top:14px;font-size:.88rem">„Najsłabsze karty” ignoruje terminy i bierze to, co szło najgorzej – dobre na ostatni wieczór przed sprawdzianem.</p></div>';
+}
+function sessionBar(){
+  const pct = Math.round(S.i / S.q.length * 100);
+  return '<div class="sbar"><button class="linkbtn" data-act="end">← Zakończ</button><div class="bar"><span style="width:' + pct + '%"></span></div><span>' + (S.i + 1) + ' / ' + S.q.length + '</span></div>';
+}
+function focusCard(){
+  const inp = $('#ans-input'); if (inp && !S.cur.res) inp.focus({preventScroll:true});
+}
+
+/* --- widok jednej karty (wspólny dla powtórek i testu) --- */
+function cardHTML(st, ctx){
+  const c = st.c, test = ctx === 'test';
+  const head = '<div class="ch"><span class="kind">' + KIND_LABEL[c.kind] + (c.pr ? '' : ' <span class="lopill">mniej ważne</span>') + '</span><span class="tchip" style="' + topicStyle(c.t) + '">' + esc(TOPICS[c.t].short) + '</span></div>';
+  let body = '', foot = '';
+  const revealBtn = '<button class="btn" data-act="reveal" data-primary>Pokaż odpowiedź <span class="kbd">spacja</span></button><span class="hint">Najpierw odpowiedz w myślach albo na kartce</span>';
+  const grades = '<div class="grades"><button class="grade g0" data-act="grade" data-q="0">Nie umiałem<small>klawisz 1</small></button><button class="grade g1" data-act="grade" data-q="1">Prawie<small>klawisz 2</small></button><button class="grade g2" data-act="grade" data-q="2" data-primary>Umiałem<small>klawisz 3</small></button></div>';
+  const nextBtn = '<button class="btn" data-act="next" data-primary>' + (test ? 'Dalej' : 'Dalej') + ' <span class="kbd">enter</span></button>';
+  const shown = st.phase === 'shown';
+  if (c.kind === 'draw'){
+    const m = c.m;
+    body = '<p class="ask">Narysuj na kartce wzór ' + (m.s.r || m.s.poly ? '' : 'półstrukturalny ') + 'związku:</p><p class="target">' + esc(m.n) + '</p>' + (m.alt ? '<p class="target-sub">' + esc(m.alt.join(', ')) + '</p>' : '');
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><div class="show-struct">' + struct(m.s) + '</div><p>Wzór sumaryczny: <span class="fx">' + fmtF(esc(m.sum)) + '</span>' + (m.gr ? ' · grupowy: <span class="fx">' + fmtF(esc(m.gr)) + '</span>' : '') + '</p>' + (m.info ? '<p>' + fmtF(esc(m.info)) + '</p>' : '') + '</div>';
+    foot = shown ? grades : revealBtn;
+  } else if (c.kind === 'name'){
+    const m = c.m;
+    body = '<p class="ask">Podaj nazwę systematyczną (zwyczajowa też się liczy):</p><div class="show-struct">' + struct(m.s) + '</div>';
+    if (!st.res){
+      body += '<form class="typed" data-act="name-form"><input id="ans-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="np. butanal" value="' + esc(st.typed) + '"><button class="btn" type="submit">Sprawdź</button><button class="btn ghost" type="button" data-act="name-skip">Nie wiem</button></form>';
+    } else if (test){
+      body += '<div class="verdict mid">Zapisano odpowiedź.</div>';
+    } else {
+      const v = st.res.q;
+      const names = esc(m.n) + (m.alt ? ' <span style="color:var(--muted)">(też: ' + esc(m.alt.join(', ')) + ')</span>' : '');
+      body += '<div class="verdict ' + (v === 2 ? 'ok' : v === 1 ? 'mid' : 'bad') + '">' + (v === 2 ? 'Dobrze!' : v === 1 ? 'Prawie – sprawdź zapis (kreski, przecinki, ogonki).' : 'Niestety nie.') +
+        '<span>' + (st.typed ? 'Twoja odpowiedź: ' + esc(st.typed) + '<br>' : '') + 'Poprawnie: ' + names + '</span></div>' + (m.info && !test ? '<p style="margin-top:10px">' + fmtF(esc(m.info)) + '</p>' : '');
+      foot = nextBtn;
+    }
+  } else if (c.kind === 'pick'){
+    const m = c.m;
+    body = '<p class="ask">Który wzór przedstawia</p><p class="target">' + esc(m.n) + '</p>' + (m.alt ? '<p class="target-sub">' + esc(m.alt.join(', ')) + '</p>' : '');
+    body += '<div class="popts">' + st.opts.map((o, k) => {
+      let cls = 'popt';
+      if (st.res && !test){ if (o.id === m.id) cls += ' right'; else if (st.picked === o.id) cls += ' wrong'; }
+      else if (st.res && test && st.picked === o.id) cls += ' chosen';
+      return '<button class="' + cls + '" data-act="pick" data-id="' + o.id + '"' + (st.res ? ' disabled' : '') + ' aria-label="Wzór ' + (k + 1) + '"><span class="k">' + (k + 1) + '</span><span class="ps">' + struct(o.s) + '</span>' + (st.res && !test ? '<small>' + esc(o.n) + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+    if (st.res && !test) foot = nextBtn;
+  } else if (c.kind === 'deg'){
+    const m = c.m;
+    body = '<p class="ask">Co powstanie, gdy ten alkohol utlenisz tlenkiem miedzi(II)?</p><p class="target">' + esc(m.n) + '</p><div class="show-struct">' + struct(m.s) + '</div>';
+    body += '<div class="opts">' + [1, 2, 3].map(d => {
+      let cls = 'opt';
+      if (st.res && !test){ if (d === m.deg) cls += ' right'; else if (st.picked === d) cls += ' wrong'; }
+      else if (st.res && test && st.picked === d) cls += ' chosen';
+      return '<button class="' + cls + '" data-act="degp" data-v="' + d + '"' + (st.res ? ' disabled' : '') + '><span class="k">' + d + '</span><span>' + ['', 'aldehyd', 'keton', 'nie utlenia się'][d] + '</span></button>';
+    }).join('') + '</div>';
+    if (st.res && !test){ body += '<div class="verdict ' + (st.res.q === 2 ? 'ok' : 'bad') + '">' + (st.res.q === 2 ? 'Dobrze!' : 'Nie tym razem.') + '<span>' + oxExplain(m) + '</span></div>'; foot = nextBtn; }
+  } else if (c.kind === 'mc' || c.kind === 'tf'){
+    const f = c.f, isTF = c.kind === 'tf';
+    body = '<p class="qtext">' + rich(f.q) + '</p>';
+    const opts = isTF ? [{t:'Prawda', v:0}, {t:'Fałsz', v:1}] : st.order.map(i => ({t:f.o[i], v:i}));
+    const cv = isTF ? (f.c ? 0 : 1) : f.c;
+    body += '<div class="' + (isTF ? 'tfo' : 'opts') + '">' + opts.map((o, k) => {
+      let cls = 'opt';
+      if (st.res && !test){ if (o.v === cv) cls += ' right'; else if (st.picked === o.v) cls += ' wrong'; }
+      else if (st.res && test && st.picked === o.v) cls += ' chosen';
+      return '<button class="' + cls + '" data-act="mcp" data-v="' + o.v + '"' + (st.res ? ' disabled' : '') + '><span class="k">' + (k + 1) + '</span><span>' + rich(o.t) + '</span></button>';
+    }).join('') + '</div>';
+    if (st.res && !test){ body += '<div class="verdict ' + (st.res.q === 2 ? 'ok' : 'bad') + '">' + (st.res.q === 2 ? 'Dobrze!' : 'Nie tym razem.') + (f.e ? '<span>' + rich(f.e) + '</span>' : '') + '</div>'; foot = nextBtn; }
+  } else if (c.kind === 'qa'){
+    body = '<p class="qtext">' + rich(c.f.q) + '</p>';
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><div>' + rich(c.f.a) + '</div></div>';
+    foot = shown ? grades : revealBtn;
+  } else if (c.kind === 'exp'){
+    const x = c.x;
+    body = '<p class="ask">' + esc(x.nr) + '</p><p class="target" style="font-size:1.35rem">' + fmtF(esc(x.n)) + '</p><div class="ans" style="border-top:0;padding-top:6px;margin-top:8px"><dl><dt>Odczynniki</dt><dd>' + fmtF(esc(x.odcz)) + '</dd><dt>Instrukcja</dt><dd>' + fmtF(esc(x.ins)) + '</dd></dl></div><p class="qtext" style="margin-top:14px">Co zaobserwujesz? Jaki z tego wniosek' + (x.eq ? ' i jakie równanie' : '') + '?</p>';
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><dl><dt>Obserwacje</dt><dd>' + fmtF(esc(x.obs)) + '</dd><dt>Wniosek</dt><dd>' + fmtF(esc(x.wn)) + '</dd>' + (x.eq ? '<dt>Równanie</dt><dd style="overflow-x:auto">' + x.eq.map(e => '<div>' + eqHTML(e) + '</div>').join('') + '</dd>' : '') + '</dl></div>';
+    foot = shown ? grades : revealBtn;
+  } else if (c.kind === 'rx'){
+    const r = c.r;
+    body = '<p class="ask">' + fmtF(esc(r.l)) + ' – dokończ i uzgodnij:</p><div class="eqb" style="font-size:1.15rem">' + eqHTML(r.q) + ' …</div>';
+    if (shown) body += '<div class="ans"><div class="lbl">Odpowiedź</div><div class="eqb" style="font-size:1.1rem">' + eqHTML(r.a) + '</div>' + (r.nm ? '<p style="color:var(--muted)">' + esc(r.nm) + '</p>' : '') + '</div>';
+    foot = shown ? grades : revealBtn;
+  }
+  return '<div class="card">' + head + body + (foot ? '<div class="cfoot">' + foot + '</div>' : '') + '</div>';
+}
+
+/* =========================================================
+   TEST PRÓBNY
+   ========================================================= */
+const T = {active:false, items:[], i:0, done:false};
+function startTest(){
+  const pool = CARDS.filter(c => AUTO[c.kind] && UI.ttopics.includes(c.t) && scopeOK(c));
+  const wz = shuffle(pool.filter(c => GROUP[c.kind] === 'wz')), fa = shuffle(pool.filter(c => GROUP[c.kind] !== 'wz'));
+  const n = Math.min(UI.tn, pool.length), nwz = Math.min(wz.length, Math.round(n * 0.45));
+  const pick = shuffle(wz.slice(0, nwz).concat(fa.slice(0, n - nwz)));
+  T.items = pick.map(c => { const st = {c, phase:'ask', picked:null, typed:'', res:null}; if (c.kind === 'pick') st.opts = pickOptions(c.m); if (c.kind === 'mc') st.order = shuffle(c.f.o.map((_, i) => i)); return st; });
+  T.i = 0; T.active = true; T.done = false; T.r = rid();
+  NT.log({t:'round_start', r:T.r, mo:'test', se:UI.ttopics.join(',') + '|' + UI.scope + '|' + T.items.length});
+  renderTest(); window.scrollTo(0, 0);
+}
+function testAnswer(q){
+  const st = T.items[T.i]; st.res = {q};
+  NT.log({t:'answer', r:T.r, mo:'test', se:st.c.t, it:st.c.id, re:respOf(st, q), ok:q === 2, nr:q === 1, tr:1, rt:Date.now() - (st.t0 || Date.now())});
+  setTimeout(() => { if (T.items[T.i] !== st) return; testNext(); }, st.c.kind === 'name' ? 0 : 280);
+  renderTest();
+}
+function testNext(){
+  T.i++;
+  if (T.i >= T.items.length){
+    T.active = false; T.done = true;
+    NT.log({t:'round_end', r:T.r, mo:'test', re:T.items.filter(s => s.res && s.res.q === 2).length + '/' + T.items.length});
+    const now = Date.now();
+    T.items.forEach(st => { if (!st.res || st.res.q < 2){ const s = P.c[st.c.id] ? Object.assign({}, P.c[st.c.id]) : {b:0, n:0, w:0}; s.b = 1; s.d = now; s.t = now; s.w = (s.w || 0) + 1; s.n = (s.n || 0) + 1; P.c[st.c.id] = s; } });
+    Store.save(); Store.flush();
+  }
+  renderTest(); window.scrollTo(0, 0);
+}
+function testAnswerText(st){
+  const c = st.c;
+  if (c.kind === 'name') return st.typed ? esc(st.typed) : '(brak)';
+  if (c.kind === 'pick'){ const o = CMAP[st.picked]; return o ? esc(o.n) : '(brak)'; }
+  if (c.kind === 'deg') return st.picked ? OXT[st.picked] : '(brak)';
+  if (c.kind === 'tf') return st.picked === null ? '(brak)' : (st.picked === 0 ? 'Prawda' : 'Fałsz');
+  if (c.kind === 'mc') return st.picked === null ? '(brak)' : rich(c.f.o[st.picked]);
+  return '';
+}
+function testCorrectText(c){
+  if (c.kind === 'name' || c.kind === 'pick') return esc(c.m.n) + (c.m.alt ? ' (' + esc(c.m.alt.join(', ')) + ')' : '');
+  if (c.kind === 'deg') return oxExplain(c.m);
+  if (c.kind === 'tf') return (c.f.c ? 'Prawda' : 'Fałsz') + (c.f.e ? ' – ' + rich(c.f.e) : '');
+  if (c.kind === 'mc') return rich(c.f.o[c.f.c]) + (c.f.e ? ' – ' + rich(c.f.e) : '');
+  return '';
+}
+function testQText(c){
+  if (c.kind === 'name') return 'Nazwa związku: <span class="fx">' + fmtF(esc(c.m.gr || c.m.sum)) + '</span>';
+  if (c.kind === 'pick') return 'Wybierz wzór: ' + esc(c.m.n);
+  if (c.kind === 'deg') return 'Utlenianie CuO: ' + esc(c.m.n);
+  return rich(c.f.q);
+}
+function renderTest(){
+  if (T.active){
+    const st = T.items[T.i];
+    if (!st.t0) st.t0 = Date.now();
+    const pct = Math.round(T.i / T.items.length * 100);
+    view.innerHTML = '<div class="rv"><div class="sbar"><button class="linkbtn" data-act="tend">← Przerwij</button><div class="bar"><span style="width:' + pct + '%"></span></div><span>' + (T.i + 1) + ' / ' + T.items.length + '</span></div>' + cardHTML(st, 'test') +
+      '<p class="lead" style="margin-top:12px;font-size:.88rem;text-align:center">W teście nie ma podpowiedzi – wynik i omówienie zobaczysz na końcu.</p></div>';
+    const inp = $('#ans-input'); if (inp) inp.focus();
+    return;
+  }
+  let res = '';
+  if (T.done){
+    const ok = T.items.filter(s => s.res && s.res.q === 2).length, half = T.items.filter(s => s.res && s.res.q === 1).length;
+    const score = ok + half * 0.5, pct = Math.round(score / T.items.length * 100);
+    res = '<div class="panel"><h3>Wynik testu</h3><div class="score">' + pct + '%</div><p class="lead" style="margin:0">' + String(score).replace('.', ',') + ' / ' + T.items.length + ' pkt. Błędne odpowiedzi trafiły na początek kolejki powtórek.</p><div class="reslist">' +
+      T.items.map((st, i) => { const q = st.res ? st.res.q : 0; return '<div class="res ' + (q === 2 ? 'ok' : 'bad') + '"><div class="rq">' + (i + 1) + '. ' + testQText(st.c) + '</div><div class="ra">' + (q === 2 ? '✓ ' + testAnswerText(st) : (q === 1 ? '½ pkt · ' : '✗ ') + 'Twoja: ' + testAnswerText(st) + '<br>Poprawna: ' + testCorrectText(st.c)) + '</div></div>'; }).join('') +
+      '</div><div class="row" style="margin-top:14px"><button class="btn" data-act="tstart">Nowy test</button>' + (T.items.some(s => !s.res || s.res.q < 2) ? '<button class="btn ghost" data-act="go" data-r="powtorki">Powtórz błędy</button>' : '') + '</div></div>';
+  }
+  const chips = TORDER.map(t => '<button class="chip" style="' + topicStyle(t) + '" data-act="ttopic" data-t="' + t + '" aria-pressed="' + UI.ttopics.includes(t) + '"><span class="dot"></span>' + esc(TOPICS[t].short) + '</button>').join('');
+  const avail = CARDS.filter(c => AUTO[c.kind] && UI.ttopics.includes(c.t) && scopeOK(c)).length;
+  view.innerHTML = '<div class="rv">' + res + (T.done ? '' : '<h2>Test próbny</h2><p class="lead">Losowe pytania sprawdzane automatycznie: nazwy, wzory, produkty utleniania alkoholi, prawda/fałsz i wybór odpowiedzi. Bez podpowiedzi w trakcie – jak na prawdziwym sprawdzianie.</p>') +
+    '<div class="panel"><h3>' + (T.done ? 'Kolejny test' : 'Ustawienia') + '</h3>' + scopeChips() + '<div class="chips" style="margin-top:10px">' + chips + '</div>' +
+    '<div class="row" style="margin-top:14px"><label for="tn-sel">Liczba pytań</label><select class="select" id="tn-sel" data-act="tn">' + [10, 15, 20, 30].map(n => '<option value="' + n + '"' + (UI.tn === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
+    '<button class="btn" data-act="tstart"' + (avail ? '' : ' disabled') + '>Rozpocznij test</button></div></div></div>';
+}
+
+/* =========================================================
+   ZWIĄZKI (atlas)
+   ========================================================= */
+function renderAtlas(){
+  const chips = ['all'].concat(TORDER.filter(t => C.some(m => m.t === t))).map(t => '<button class="chip" ' + (t !== 'all' ? 'style="' + topicStyle(t) + '"' : '') + ' data-act="atopic" data-t="' + t + '" aria-pressed="' + (UI.at === t) + '">' + (t !== 'all' ? '<span class="dot"></span>' : '') + (t === 'all' ? 'Wszystkie' : esc(TOPICS[t].short)) + '</button>').join('');
+  view.innerHTML = '<div class="atl"><div><h2 style="font-size:1.8rem;margin:0 0 4px">Związki</h2><p class="lead">Wszystkie związki z lekcji: wzór, nazwy i to, co warto o nich wiedzieć.</p></div>' +
+    '<div class="atl-tools"><input id="atlas-q" type="search" placeholder="Szukaj, np. aceton, butanal, metylo…" value="' + esc(UI.aq) + '"><div class="chips">' + chips + '</div></div><div class="agrid" id="agrid"></div></div>';
+  fillAtlas();
+}
+function fillAtlas(){
+  const q = loose(UI.aq || '');
+  const list = C.filter(m => (UI.at === 'all' || m.t === UI.at) && (!q || loose([m.n].concat(m.alt || []).join(' ')).includes(q) || loose(m.sum).includes(q)));
+  const g = $('#agrid'); if (!g) return;
+  g.innerHTML = list.length ? list.map(m => '<div class="acard" style="' + topicStyle(m.t) + '"><span class="tchip">' + esc(TOPICS[m.t].short) + (CORE_C.has(m.id) ? '' : ' <span class="lopill">mniej ważne</span>') + '</span><div class="ms">' + struct(m.s) + '</div><div><h4>' + esc(m.n) + '</h4>' + (m.alt ? '<div class="alt">' + esc(m.alt.join(', ')) + '</div>' : '') + '<div class="sum">wzór sumaryczny: <span class="fx">' + fmtF(esc(m.sum)) + '</span>' + (m.gr ? ' · grupowy: <span class="fx">' + fmtF(esc(m.gr)) + '</span>' : '') + (m.deg ? '<br>alkohol ' + ['', 'I', 'II', 'III'][m.deg] + '-rzędowy → ' + (m.ox ? esc(CMAP[m.ox].n) : 'nie utlenia się (CuO)') : '') + '</div></div>' + (m.info ? '<div class="inf">' + fmtF(esc(m.info)) + '</div>' : '') + '</div>').join('') : '<p class="lead">Nic nie pasuje do wyszukiwania.</p>';
+}
+
+/* =========================================================
+   ZDARZENIA
+   ========================================================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act],[data-route]');
+  if (!b) return;
+  if (b.dataset.route){ if (route === b.dataset.route && !S.active && !T.active) return; go(b.dataset.route); return; }
+  const act = b.dataset.act;
+  const ctxTest = route === 'test' && T.active;
+  const st = ctxTest ? T.items[T.i] : S.cur;
+  switch (act){
+    case 'lesson': lessonIx = +b.dataset.i; saveUI(); go('nauka'); break;
+    case 'lesson-done': { const id = L[lessonIx].id; P.l[id] = !P.l[id]; Store.save(); renderLearn(); break; }
+    case 'review-topic': UI.topics = [b.dataset.t]; UI.groups = ['wz','fa','ex','rx']; saveUI(); go('powtorki'); startSession(); break;
+    case 'go': go(b.dataset.r); break;
+    case 'lq': { const k = b.dataset.key; LQ[k].picked = +b.dataset.v;
+      const [lid, fid] = k.split(':'), f = FMAP[fid], cv = f.ty === 'tf' ? (f.c ? 0 : 1) : f.c;
+      NT.log({t:'answer', mo:'lekcja', se:lid, it:'f_' + fid, re:String(LQ[k].picked), ok:LQ[k].picked === cv, tr:1});
+      const y = window.scrollY; renderLearn(); window.scrollTo(0, y); break; }
+    case 'topic': break;
+    case 'group': { const g = b.dataset.g; UI.groups = UI.groups.includes(g) ? UI.groups.filter(x => x !== g) : UI.groups.concat(g); if (!UI.groups.length) UI.groups = [g]; saveUI(); renderReview(); break; }
+    case 'scope': UI.scope = b.dataset.v; saveUI(); if (route === 'test') renderTest(); else renderReview(); break;
+    case 'start': startSession(); break;
+    case 'start-weak': startSession('weak'); break;
+    case 'end': S.active = false; S.cur = null; NT.log({t:'round_end', r:S.r, mo:modeOf(), re:'przerwana ' + S.ok + '/' + (S.ok + S.mid + S.bad)}); renderReview(); break;
+    case 'reveal': if (st){ st.phase = 'shown'; NT.log({t:'reveal', r:S.r, mo:modeOf(), se:st.c.t, it:st.c.id, rt:Date.now() - st.t0}); renderReview(); } break;
+    case 'grade': if (st){ answerCard(+b.dataset.q); nextCard(); } break;
+    case 'next': if (ctxTest) testNext(); else nextCard(); break;
+    case 'name-skip': if (st){ st.typed = ''; st.res = {q:0}; if (ctxTest) testAnswer(0); else { answerCard(0); renderReview(); } } break;
+    case 'pick': if (st && !st.res){ st.picked = b.dataset.id; const q = st.picked === st.c.m.id ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
+    case 'degp': if (st && !st.res){ st.picked = +b.dataset.v; const q = st.picked === st.c.m.deg ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
+    case 'mcp': if (st && !st.res){ st.picked = +b.dataset.v; const f = st.c.f; const cv = st.c.kind === 'tf' ? (f.c ? 0 : 1) : f.c; const q = st.picked === cv ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
+    case 'tstart': startTest(); break;
+    case 'tend': NT.log({t:'round_end', r:T.r, mo:'test', re:'przerwany ' + T.i + '/' + T.items.length}); T.active = false; T.done = false; renderTest(); break;
+    case 'ttopic': { const t = b.dataset.t; UI.ttopics = UI.ttopics.includes(t) ? UI.ttopics.filter(x => x !== t) : UI.ttopics.concat(t); if (!UI.ttopics.length) UI.ttopics = [t]; saveUI(); renderTest(); break; }
+    case 'atopic': UI.at = b.dataset.t; renderAtlas(); break;
+    case 'reset-ask': $('#reset-area').innerHTML = 'Na pewno wyzerować wszystkie postępy? <button class="linkbtn danger" data-act="reset-yes" id="reset-yes">Tak, wyzeruj</button> <button class="linkbtn" data-act="reset-no" id="reset-no">Anuluj</button>'; break;
+    case 'reset-no': $('#reset-area').innerHTML = '<button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button>'; break;
+    case 'reset-yes': P = {v:1, c:{}, l:{}}; Store.save(); Store.flush(); S.active = false; T.active = false; $('#reset-area').innerHTML = 'Wyzerowano. <button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button>'; render(); break;
+  }
+});
+document.addEventListener('change', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'topic'){ const t = b.dataset.t; UI.topics = b.checked ? UI.topics.concat(t) : UI.topics.filter(x => x !== t); if (!UI.topics.length) UI.topics = [t]; saveUI(); renderReview(); }
+  if (b.dataset.act === 'tn'){ UI.tn = +b.value; saveUI(); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-act="name-form"]'); if (!f) return;
+  e.preventDefault();
+  const ctxTest = route === 'test' && T.active, st = ctxTest ? T.items[T.i] : S.cur;
+  if (!st || st.res) return;
+  st.typed = $('#ans-input').value.trim();
+  if (!st.typed) { $('#ans-input').focus(); return; }
+  const q = checkName(st.c.m, st.typed);
+  st.res = {q};
+  if (ctxTest) testAnswer(q); else { answerCard(q); renderReview(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'atlas-q'){ UI.aq = e.target.value; fillAtlas(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const inInput = e.target.matches('input,select,textarea');
+  const ctxTest = route === 'test' && T.active;
+  const st = ctxTest ? T.items[T.i] : (route === 'powtorki' && S.active ? S.cur : null);
+  if (!st) return;
+  if (inInput){ return; }
+  const k = e.key;
+  if ((k === 'Enter' || k === ' ') && e.target.closest('button,a,label')) return;
+  const c = st.c;
+  const self = c.kind === 'draw' || c.kind === 'qa' || c.kind === 'exp' || c.kind === 'rx';
+  const click = sel => { const el = $(sel); if (el){ e.preventDefault(); el.click(); } };
+  if (self && !ctxTest){
+    if (st.phase === 'ask' && (k === ' ' || k === 'Enter')) return click('[data-act="reveal"]');
+    if (st.phase === 'shown' && ['1','2','3'].includes(k)) return click('[data-act="grade"][data-q="' + (+k - 1) + '"]');
+    return;
+  }
+  if (st.res && (k === 'Enter' || k === ' ')) return click('[data-act="next"]');
+  if (!st.res && /^[1-4]$/.test(k)){
+    const btns = document.querySelectorAll('.card .opt:not([disabled]), .card .popt:not([disabled])');
+    const el = btns[+k - 1]; if (el){ e.preventDefault(); el.click(); }
+  }
+});
+
+/* start */
+Store.init();
+parseHash();
+render();
+if (NT.enabled()){ const w = $('#consent-wrap'), cb = $('#consent'); w.hidden = false; cb.checked = NT.consent(); cb.onchange = e => NT.setConsent(e.target.checked); }
+</script>
+<script data-goatcounter="https://vegesalmon-nauka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
