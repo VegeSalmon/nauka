@@ -1111,6 +1111,7 @@ function renderLearn(){
 }
 function blockHTML(b){
   if (b.lo) return '<details class="lo"><summary><span class="lopill">mniej ważne</span>' + esc(b.lo) + '</summary><div class="lob">' + b.blocks.map(blockHTML).join('') + '</div></details>';
+  if (b.s) return '<div class="gal"><figure class="mol"><div class="ms">' + struct(b.s) + '</div><figcaption>' + esc(b.cap || '') + '</figcaption></figure></div>';
   if (b.cap) return '<p class="cap">' + rich(b.cap) + '</p>';
   if (b.h) return '<h3>' + esc(b.h) + '</h3>';
   if (b.p) return '<p>' + rich(b.p) + '</p>';
@@ -1120,7 +1121,6 @@ function blockHTML(b){
   if (b.warn) return '<div class="warn">' + rich(b.warn) + '</div>';
   if (b.trap) return '<div class="warn trap">' + rich(b.trap) + '</div>';
   if (b.g) return gallery(b.g, {num:b.num, deg:b.deg});
-  if (b.s) return '<div class="gal"><figure class="mol"><div class="ms">' + struct(b.s) + '</div><figcaption>' + esc(b.cap || '') + '</figcaption></figure></div>';
   if (b.rx) return rxBlock(RMAP[b.rx]);
   if (b.x) return expBlock(XMAP[b.x]);
   if (b.tbl) return tblHTML(b.tbl);

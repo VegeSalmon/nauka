@@ -305,6 +305,35 @@ main{padding-block:26px 40px;min-height:60vh}
   .card{animation:rise .22s ease-out}
   @keyframes rise{from{transform:translateY(6px)}to{transform:none}}
 }
+.paper .ptask{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.paper .ph{display:flex;gap:8px;align-items:baseline;margin-bottom:4px;font-family:var(--f-disp);font-size:1.08rem}
+.paper .pts{color:var(--muted);font-size:.88rem;font-family:var(--f-body)}
+.paper .ptask p{margin:6px 0}
+.paper .ptask ul{margin:6px 0;padding-left:1.1em;list-style:none}
+.paper .eqb{margin:8px 0}
+details.pans{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.pans>summary{cursor:pointer;font-weight:700;color:var(--pen)}
+.pab{padding-top:4px}
+.psc{font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:.9rem;color:var(--muted)}
+.pp{min-width:40px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-weight:700;cursor:pointer;color:var(--ink);font-size:.95rem}
+.pp.on{border-color:var(--pen);background:var(--pen);color:var(--on-pen)}
+.pdone{display:inline-block;margin-right:10px;font-weight:700;color:var(--ink)}
+.lines,.pname{display:none}
+@media print{
+  .top,.foot,.pctl,.pscore,details.pans,.paper .lead{display:none!important}
+  body{background:#fff!important;color:#000}
+  .wrap{max-width:none;padding:0}
+  .paper{max-width:none}
+  .paper h2{font-size:1.2rem;margin:4px 0 10px}
+  .pname{display:block;font-size:.9rem;margin-bottom:8px}
+  .paper .ptask{box-shadow:none;border:none;border-bottom:1px solid #bbb;border-radius:0;break-inside:avoid;padding:8px 0;margin:0}
+  .gal{gap:28px}
+  .lines{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact;height:calc(var(--n) * 8mm);background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - 1px),#bbb calc(8mm - 1px),#bbb 8mm)}
+  .mol{border:none;padding:4px}
+  .tblw{overflow:visible!important}
+  .tblw th,.tblw td{border-color:#999}
+}
 </style>
 </head>
 <body>
@@ -689,6 +718,120 @@ const CORE_F = new Set(['al01','al02','al03','al04','al05','al06','al07','al08',
 const CORE_R = new Set(['r01','r02','r04','r05','r06','r07','r08','r09','r10','r11','r14','r15','r16','r17','r18']);
 
 /* =========================================================
+   SPRAWDZIAN PRÓBNY – 4 grupy o tej samej budowie (zadania autorskie)
+   q – treść, a – odpowiedź; bloki jak w lekcjach + ss (kilka wzorów), eq, sc (punktacja); ln – liczba linii na wydruku
+   ========================================================= */
+const PF = s => ({tbl:{h:['','Zdanie','P / F'], r:s.map((x, i) => [(i + 1) + '.', x, ''])}});
+const OXQ = al => ({tbl:{h:['Alkohol','Produkt utleniania CuO'], r:al.map(x => [x, ''])}});
+const OXA = al => ({tbl:{h:['Alkohol','Produkt utleniania CuO'], r:al}});
+const PAPER = {
+ A:[
+  {pts:2,ln:2,q:[{p:'Podaj nazwy systematyczne związków.'},{ss:[{s:{a:['CH3','CH2','CH','C','H'],u:{3:'=O'},d:{2:'CH3'}},cap:'a)'},{s:{a:['CH3','C','CH2','CH2','CH3'],u:{1:'=O'}},cap:'b)'}]}],
+   a:[{p:'a) <b>2-metylobutanal</b>, b) <b>pentan-2-on</b>.'},{sc:'po 1 pkt za każdą poprawną nazwę.'}]},
+  {pts:2,ln:4,q:[{p:'Napisz wzory półstrukturalne związków: a) 3-metylobutanal, b) butanon.'}],
+   a:[{g:['3-metylobutanal','butanon']},{sc:'po 1 pkt za każdy poprawny wzór.'}]},
+  {pts:2,ln:0,q:[{p:'Oceń prawdziwość zdań. Wpisz P (prawda) albo F (fałsz).'},PF(['Aldehydy mają właściwości redukujące.','Najprostszy keton ma w cząsteczce dwa atomy węgla.','Formalina to wodny roztwór etanalu.','Propanal i propanon są izomerami.'])],
+   a:[{p:'1. P, 2. F (najprostszy keton – propanon – ma 3 atomy C), 3. F (formalina to roztwór metanalu), 4. P.'},{sc:'2 pkt – 4 poprawne odpowiedzi, 1 pkt – 3 poprawne.'}]},
+  {pts:2,ln:5,q:[{p:'Związek o wzorze <f>C4H8O</f> (łańcuch otwarty) może być aldehydem albo ketonem. Narysuj wzory półstrukturalne wszystkich takich aldehydów i ketonów i podaj ich nazwy.'}],
+   a:[{g:['butanal','2-metylopropanal','butanon']},{sc:'2 pkt – trzy poprawne wzory z nazwami, 1 pkt – dwa.'}]},
+  {pts:3,ln:6,q:[{p:'Zaprojektuj doświadczenie, które pozwoli odróżnić etanal od propanonu za pomocą próby Trommera.'},{ul:['a) Napisz, jakich odczynników użyjesz.','b) Zapisz obserwacje dla obu probówek.','c) Sformułuj wniosek.']}],
+   a:[{ul:['a) roztwór siarczanu(VI) miedzi(II) i roztwór wodorotlenku sodu (świeżo strącony <f>Cu(OH)2</f>), ogrzewanie.','b) etanal: niebieski osad zmienia barwę na ceglastoczerwoną; propanon: nie powstaje ceglastoczerwony osad (niebieski osad po ogrzaniu czernieje).','c) Etanal ma właściwości redukujące (ma grupę aldehydową), propanon nie.']},{sc:'po 1 pkt za a), b) i c).'}]},
+  {pts:2,ln:3,q:[{p:'Napisz równanie reakcji propanalu z odczynnikiem Tollensa (<f>Ag2O</f> w roztworze amoniaku) i podaj nazwę organicznego produktu.'}],
+   a:[{eq:'CH3CH2CHO + Ag2O →[NH3, T] CH3CH2COOH + 2 Ag'},{p:'Produkt: kwas propanowy (propionowy).'},{sc:'1 pkt – równanie, 1 pkt – nazwa produktu.'}]},
+  {pts:4,ln:6,q:[{p:'Przeanalizuj schemat przemian. Reakcja 3 to spalanie całkowite związku X.'},{eq:'etanol →[1: CuO, T] X →[2: Cu(OH)2, T] Y'},{ul:['a) Podaj nazwy związków X i Y.','b) Napisz równania reakcji 1–3.']}],
+   a:[{p:'a) X – etanal, Y – kwas etanowy (octowy).'},{eq:'CH3CH2OH + CuO →[T] CH3CHO + Cu + H2O'},{eq:'CH3CHO + 2 Cu(OH)2 →[T] CH3COOH + Cu2O + 2 H2O'},{eq:'2 CH3CHO + 5 O2 → 4 CO2 + 4 H2O'},{sc:'1 pkt – nazwy X i Y, po 1 pkt za każde równanie z poprawnymi współczynnikami.'}]},
+  {pts:2,ln:0,q:[{p:'Uzupełnij tabelę: wpisz nazwę produktu utleniania alkoholu tlenkiem miedzi(II) albo „nie utlenia się”.'},OXQ(['butan-1-ol','butan-2-ol','2-metylopropan-2-ol'])],
+   a:[OXA([['butan-1-ol','butanal'],['butan-2-ol','butanon'],['2-metylopropan-2-ol','nie utlenia się (alkohol III-rzędowy)']]),{sc:'2 pkt – trzy poprawne odpowiedzi, 1 pkt – dwie.'}]},
+  {pts:3,ln:5,q:[{p:'Oblicz, ile gramów srebra wydzieli się w próbie Tollensa, jeśli przereaguje 8,8 g etanalu. M(Ag) = 108 g/mol.'}],
+   a:[{p:'M(<f>CH3CHO</f>) = 44 g/mol → n = 8,8 : 44 = 0,2 mol. Z równania 1 mol etanalu daje 2 mol Ag, więc n(Ag) = 0,4 mol → m = 0,4 · 108 = <b>43,2 g</b>.'},{sc:'1 pkt – metoda (stosunek 1 : 2), 1 pkt – obliczenia, 1 pkt – wynik z jednostką.'}]},
+  {pts:2,ln:3,q:[{p:'Nasycony aldehyd ma masę cząsteczkową 58 u. Ustal jego wzór sumaryczny i podaj nazwę.'}],
+   a:[{p:'<f>C_{n}H_{2n}O</f>: 14n + 16 = 58 → n = 3 → <f>C3H6O</f>, <b>propanal</b> (<f>CH3CH2CHO</f>).'},{sc:'1 pkt – wzór sumaryczny, 1 pkt – nazwa.'}]},
+  {pts:1,ln:0,q:[{p:'Który związek jest głównym składnikiem zmywaczy do paznokci?'},{p:'A. metanal &nbsp; B. propanon &nbsp; C. etanal &nbsp; D. benzaldehyd'}],
+   a:[{p:'<b>B</b> – propanon (aceton).'}]},
+  {pts:2,ln:4,q:[{p:'Uszereguj związki według rosnącej temperatury wrzenia i uzasadnij kolejność: propan-1-ol (60 u), butan (58 u), propanal (58 u).'}],
+   a:[{p:'<b>butan &lt; propanal &lt; propan-1-ol</b>. Butan – cząsteczki niepolarne. Propanal – polarna grupa C=O, ale bez wiązań wodorowych między cząsteczkami. Propan-1-ol – wiązania wodorowe między cząsteczkami (grupa –OH).'},{sc:'1 pkt – kolejność, 1 pkt – uzasadnienie.'}]}
+ ],
+ B:[
+  {pts:2,ln:2,q:[{p:'Podaj nazwy systematyczne związków.'},{ss:[{s:{a:['CH3','CH','CH2','C','H'],u:{3:'=O'},d:{1:'CH3'}},cap:'a)'},{s:{a:['CH3','CH2','C','CH2','CH3'],u:{2:'=O'}},cap:'b)'}]}],
+   a:[{p:'a) <b>3-metylobutanal</b>, b) <b>pentan-3-on</b>.'},{sc:'po 1 pkt za każdą poprawną nazwę.'}]},
+  {pts:2,ln:4,q:[{p:'Napisz wzory półstrukturalne związków: a) 2-metylopropanal, b) 3-metylobutan-2-on.'}],
+   a:[{g:['2-metylopropanal','3-metylobutan-2-on']},{sc:'po 1 pkt za każdy poprawny wzór.'}]},
+  {pts:2,ln:0,q:[{p:'Oceń prawdziwość zdań. Wpisz P (prawda) albo F (fałsz).'},PF(['Ketony powstają w wyniku utleniania alkoholi II-rzędowych.','W próbie Trommera z aldehydem powstaje czarny osad.','Metanal w temperaturze pokojowej jest gazem.','Grupę aldehydową zapisuje się skrótowo jako –COH.'])],
+   a:[{p:'1. P, 2. F (osad jest ceglastoczerwony – <f>Cu2O</f>), 3. P, 4. F (poprawnie: –CHO).'},{sc:'2 pkt – 4 poprawne odpowiedzi, 1 pkt – 3 poprawne.'}]},
+  {pts:2,ln:5,q:[{p:'Narysuj wzory półstrukturalne wszystkich ketonów o wzorze <f>C5H10O</f> i podaj ich nazwy.'}],
+   a:[{g:['pentan-2-on','pentan-3-on','3-metylobutan-2-on']},{sc:'2 pkt – trzy poprawne wzory z nazwami, 1 pkt – dwa.'}]},
+  {pts:3,ln:6,q:[{p:'Zaprojektuj doświadczenie, które pozwoli odróżnić metanal od acetonu za pomocą próby Tollensa.'},{ul:['a) Napisz, jakich odczynników użyjesz.','b) Zapisz obserwacje dla obu probówek.','c) Sformułuj wniosek.']}],
+   a:[{ul:['a) roztwór azotanu(V) srebra(I), roztwór wodorotlenku sodu i wodny roztwór amoniaku (odczynnik Tollensa), ogrzewanie w łaźni wodnej.','b) metanal: na ściankach probówki powstaje lustro srebrne; aceton: brak zmian.','c) Metanal ma właściwości redukujące (ma grupę aldehydową), aceton nie.']},{sc:'po 1 pkt za a), b) i c).'}]},
+  {pts:2,ln:3,q:[{p:'Napisz równanie reakcji metanalu ze świeżo strąconym wodorotlenkiem miedzi(II) w podwyższonej temperaturze i podaj nazwę organicznego produktu.'}],
+   a:[{eq:'HCHO + 2 Cu(OH)2 →[T] HCOOH + Cu2O + 2 H2O'},{p:'Produkt: kwas metanowy (mrówkowy).'},{sc:'1 pkt – równanie, 1 pkt – nazwa produktu.'}]},
+  {pts:4,ln:6,q:[{p:'Przeanalizuj schemat przemian. Reakcja 3 to spalanie całkowite związku X.'},{eq:'propan-1-ol →[1: CuO, T] X →[2: Ag2O, NH3, T] Y'},{ul:['a) Podaj nazwy związków X i Y.','b) Napisz równania reakcji 1–3.']}],
+   a:[{p:'a) X – propanal, Y – kwas propanowy.'},{eq:'CH3CH2CH2OH + CuO →[T] CH3CH2CHO + Cu + H2O'},{eq:'CH3CH2CHO + Ag2O →[NH3, T] CH3CH2COOH + 2 Ag'},{eq:'CH3CH2CHO + 4 O2 → 3 CO2 + 3 H2O'},{sc:'1 pkt – nazwy X i Y, po 1 pkt za każde równanie z poprawnymi współczynnikami.'}]},
+  {pts:2,ln:0,q:[{p:'Uzupełnij tabelę: wpisz nazwę produktu utleniania alkoholu tlenkiem miedzi(II) albo „nie utlenia się”.'},OXQ(['propan-1-ol','propan-2-ol','2-metylobutan-2-ol'])],
+   a:[OXA([['propan-1-ol','propanal'],['propan-2-ol','propanon'],['2-metylobutan-2-ol','nie utlenia się (alkohol III-rzędowy)']]),{sc:'2 pkt – trzy poprawne odpowiedzi, 1 pkt – dwie.'}]},
+  {pts:3,ln:5,q:[{p:'Oblicz, ile gramów tlenku miedzi(I) powstanie w próbie Trommera z 11,6 g propanalu. M(Cu) = 64 g/mol.'}],
+   a:[{p:'M(<f>C3H6O</f>) = 58 g/mol → n = 11,6 : 58 = 0,2 mol. Aldehyd : <f>Cu2O</f> = 1 : 1, M(<f>Cu2O</f>) = 144 g/mol → m = 0,2 · 144 = <b>28,8 g</b>.'},{sc:'1 pkt – metoda (stosunek 1 : 1 i masa molowa Cu<sub>2</sub>O), 1 pkt – obliczenia, 1 pkt – wynik z jednostką.'}]},
+  {pts:2,ln:3,q:[{p:'Nasycony keton ma masę cząsteczkową 72 u. Ustal jego wzór sumaryczny i podaj nazwę.'}],
+   a:[{p:'14n + 16 = 72 → n = 4 → <f>C4H8O</f>, <b>butanon</b> (<f>CH3COCH2CH3</f>) – jedyny keton o 4 atomach C.'},{sc:'1 pkt – wzór sumaryczny, 1 pkt – nazwa.'}]},
+  {pts:1,ln:0,q:[{p:'Wodny roztwór którego związku (formalina) służy do konserwowania preparatów biologicznych?'},{p:'A. propanonu &nbsp; B. etanalu &nbsp; C. metanalu &nbsp; D. butanonu'}],
+   a:[{p:'<b>C</b> – metanalu.'}]},
+  {pts:2,ln:4,q:[{p:'Uszereguj związki według rosnącej temperatury wrzenia i uzasadnij kolejność: propan-2-ol (60 u), butan (58 u), propanon (58 u).'}],
+   a:[{p:'<b>butan &lt; propanon &lt; propan-2-ol</b>. Butan – cząsteczki niepolarne. Propanon – polarna grupa C=O, ale bez wiązań wodorowych między cząsteczkami. Propan-2-ol – wiązania wodorowe (grupa –OH).'},{sc:'1 pkt – kolejność, 1 pkt – uzasadnienie.'}]}
+ ],
+ C:[
+  {pts:2,ln:2,q:[{p:'Podaj nazwy systematyczne związków.'},{ss:[{s:{a:['CH3','CH2','CH2','CH2','C','H'],u:{4:'=O'}},cap:'a)'},{s:{a:['CH3','C','CH2','CH','CH3'],u:{1:'=O'},d:{3:'CH3'}},cap:'b)'}]}],
+   a:[{p:'a) <b>pentanal</b>, b) <b>4-metylopentan-2-on</b>.'},{sc:'po 1 pkt za każdą poprawną nazwę.'}]},
+  {pts:2,ln:4,q:[{p:'Napisz wzory półstrukturalne związków: a) propanal, b) pentan-3-on.'}],
+   a:[{g:['propanal','pentan-3-on']},{sc:'po 1 pkt za każdy poprawny wzór.'}]},
+  {pts:2,ln:0,q:[{p:'Oceń prawdziwość zdań. Wpisz P (prawda) albo F (fałsz).'},PF(['Aldehydy łatwiej ulegają utlenieniu niż ketony.','Alkohole III-rzędowe utleniają się tlenkiem miedzi(II) do ketonów.','Aceton miesza się z wodą w każdym stosunku.','W próbie Tollensa aldehyd jest utleniaczem.'])],
+   a:[{p:'1. P, 2. F (alkohole III-rzędowe się nie utleniają), 3. P, 4. F (aldehyd jest reduktorem).'},{sc:'2 pkt – 4 poprawne odpowiedzi, 1 pkt – 3 poprawne.'}]},
+  {pts:2,ln:6,q:[{p:'Narysuj wzory półstrukturalne wszystkich aldehydów o wzorze <f>C5H10O</f> i podaj ich nazwy.'}],
+   a:[{g:['pentanal','2-metylobutanal','3-metylobutanal','22-dimetylopropanal']},{sc:'2 pkt – cztery poprawne wzory z nazwami, 1 pkt – dwa lub trzy.'}]},
+  {pts:3,ln:6,q:[{p:'Uczeń ma dwie probówki: z propanalem i z propanonem.'},{ul:['a) Wybierz odczynnik, którym je odróżni: roztwór <f>FeCl3</f>, świeżo strącony <f>Cu(OH)2</f>, uniwersalny papierek wskaźnikowy, woda. Wyjaśnij, dlaczego pozostałe się nie nadają.','b) Zapisz obserwacje dla obu probówek.','c) Sformułuj wniosek.']}],
+   a:[{ul:['a) świeżo strącony <f>Cu(OH)2</f> (z ogrzewaniem). <f>FeCl3</f> wykrywa fenole, oba związki mają odczyn obojętny i oba rozpuszczają się w wodzie.','b) propanal: ceglastoczerwony osad; propanon: brak ceglastego osadu (niebieski osad po ogrzaniu czernieje).','c) Propanal ma właściwości redukujące (grupa aldehydowa), propanon nie.']},{sc:'po 1 pkt za a), b) i c).'}]},
+  {pts:2,ln:3,q:[{p:'Napisz równanie reakcji butanalu z odczynnikiem Tollensa (<f>Ag2O</f> w roztworze amoniaku) i podaj nazwę organicznego produktu.'}],
+   a:[{eq:'CH3CH2CH2CHO + Ag2O →[NH3, T] CH3CH2CH2COOH + 2 Ag'},{p:'Produkt: kwas butanowy (masłowy).'},{sc:'1 pkt – równanie, 1 pkt – nazwa produktu.'}]},
+  {pts:4,ln:6,q:[{p:'Przeanalizuj schemat przemian. Reakcja 3 to spalanie całkowite związku X.'},{eq:'propan-2-ol →[1: CuO, T] X →[2: H2, kat.] Y'},{ul:['a) Podaj nazwy związków X i Y.','b) Napisz równania reakcji 1–3.']}],
+   a:[{p:'a) X – propanon (aceton), Y – propan-2-ol.'},{eq:'CH3CH(OH)CH3 + CuO →[T] CH3COCH3 + Cu + H2O'},{eq:'CH3COCH3 + H2 →[kat.] CH3CH(OH)CH3'},{eq:'CH3COCH3 + 4 O2 → 3 CO2 + 3 H2O'},{sc:'1 pkt – nazwy X i Y, po 1 pkt za każde równanie z poprawnymi współczynnikami.'}]},
+  {pts:2,ln:0,q:[{p:'Uzupełnij tabelę: wpisz nazwę produktu utleniania alkoholu tlenkiem miedzi(II) albo „nie utlenia się”.'},OXQ(['etanol','butan-2-ol','2-metylopropan-2-ol'])],
+   a:[OXA([['etanol','etanal'],['butan-2-ol','butanon'],['2-metylopropan-2-ol','nie utlenia się (alkohol III-rzędowy)']]),{sc:'2 pkt – trzy poprawne odpowiedzi, 1 pkt – dwie.'}]},
+  {pts:3,ln:5,q:[{p:'Oblicz, ile gramów propanonu można otrzymać przez utlenienie 30 g propan-2-olu (wydajność 100%).'}],
+   a:[{p:'M(<f>C3H7OH</f>) = 60 g/mol → n = 30 : 60 = 0,5 mol. Stosunek 1 : 1, M(<f>C3H6O</f>) = 58 g/mol → m = 0,5 · 58 = <b>29 g</b>.'},{sc:'1 pkt – metoda (stosunek 1 : 1), 1 pkt – obliczenia, 1 pkt – wynik z jednostką.'}]},
+  {pts:2,ln:3,q:[{p:'Oblicz zawartość procentową (procent masowy) węgla w butanalu.'}],
+   a:[{p:'<f>C4H8O</f>: M = 4 · 12 + 8 · 1 + 16 = 72 u. %C = 48 : 72 · 100% ≈ <b>66,7%</b>.'},{sc:'1 pkt – masa cząsteczkowa, 1 pkt – wynik.'}]},
+  {pts:1,ln:0,q:[{p:'Który wynik oznacza pozytywną próbę Trommera?'},{p:'A. szafirowy roztwór &nbsp; B. czarny osad &nbsp; C. ceglastoczerwony osad &nbsp; D. srebrny nalot'}],
+   a:[{p:'<b>C</b> – ceglastoczerwony osad (<f>Cu2O</f>).'}]},
+  {pts:2,ln:4,q:[{p:'Uszereguj związki według rosnącej temperatury wrzenia i uzasadnij kolejność: etanol (46 u), propan (44 u), etanal (44 u).'}],
+   a:[{p:'<b>propan &lt; etanal &lt; etanol</b>. Propan – cząsteczki niepolarne. Etanal – polarna grupa C=O, ale bez wiązań wodorowych między cząsteczkami. Etanol – wiązania wodorowe (grupa –OH).'},{sc:'1 pkt – kolejność, 1 pkt – uzasadnienie.'}]}
+ ],
+ D:[
+  {pts:2,ln:2,q:[{p:'Podaj nazwy systematyczne związków.'},{ss:[{s:{a:['CH3','C','C','H'],u:{1:'CH3',2:'=O'},d:{1:'CH3'}},cap:'a)'},{s:{a:['CH3','C','CH2','CH3'],u:{1:'=O'}},cap:'b)'}]}],
+   a:[{p:'a) <b>2,2-dimetylopropanal</b>, b) <b>butanon</b> (butan-2-on).'},{sc:'po 1 pkt za każdą poprawną nazwę.'}]},
+  {pts:2,ln:4,q:[{p:'Napisz wzory półstrukturalne związków: a) butanal, b) pentan-2-on.'}],
+   a:[{g:['butanal','pentan-2-on']},{sc:'po 1 pkt za każdy poprawny wzór.'}]},
+  {pts:2,ln:0,q:[{p:'Oceń prawdziwość zdań. Wpisz P (prawda) albo F (fałsz).'},PF(['W cząsteczce ketonu grupa karbonylowa jest połączona z dwoma atomami węgla.','Etanal to inaczej aldehyd octowy.','W reakcji aldehydu z wodorem powstaje alkohol II-rzędowy.','Wodne roztwory aldehydów mają odczyn kwasowy.'])],
+   a:[{p:'1. P, 2. P, 3. F (powstaje alkohol I-rzędowy), 4. F (odczyn obojętny).'},{sc:'2 pkt – 4 poprawne odpowiedzi, 1 pkt – 3 poprawne.'}]},
+  {pts:2,ln:6,q:[{p:'Narysuj wzory półstrukturalne dwóch aldehydów i dwóch ketonów o wzorze <f>C5H10O</f> i podaj ich nazwy.'}],
+   a:[{p:'Pasują dowolne dwa aldehydy i dwa ketony spośród:'},{g:['pentanal','2-metylobutanal','3-metylobutanal','22-dimetylopropanal','pentan-2-on','pentan-3-on','3-metylobutan-2-on']},{sc:'2 pkt – cztery poprawne wzory z nazwami, 1 pkt – dwa lub trzy.'}]},
+  {pts:3,ln:5,q:[{p:'Uczeń ogrzał dwie substancje ze świeżo strąconym <f>Cu(OH)2</f>. W probówce I powstał ceglastoczerwony osad, a w probówce II – czarny. W jednej probówce był butanal, w drugiej butanon.'},{ul:['a) Która substancja była w której probówce?','b) Podaj wzory sumaryczne osadów z probówek I i II.','c) Napisz równanie reakcji, w której powstał czarny osad.']}],
+   a:[{ul:['a) I – butanal, II – butanon.','b) I – <f>Cu2O</f>, II – <f>CuO</f>.','c) <f>Cu(OH)2</f> rozkłada się przy ogrzewaniu:']},{eq:'Cu(OH)2 →[T] CuO + H2O'},{sc:'po 1 pkt za a), b) i c).'}]},
+  {pts:2,ln:3,q:[{p:'Napisz równanie reakcji etanalu ze świeżo strąconym wodorotlenkiem miedzi(II) w podwyższonej temperaturze i podaj nazwę organicznego produktu.'}],
+   a:[{eq:'CH3CHO + 2 Cu(OH)2 →[T] CH3COOH + Cu2O + 2 H2O'},{p:'Produkt: kwas etanowy (octowy).'},{sc:'1 pkt – równanie, 1 pkt – nazwa produktu.'}]},
+  {pts:4,ln:6,q:[{p:'Przeanalizuj schemat przemian. Reakcja 3 to reakcja związku X z wodorem (katalizator).'},{eq:'butan-1-ol →[1: CuO, T] X →[2: Cu(OH)2, T] Y'},{ul:['a) Podaj nazwy związków X i Y.','b) Napisz równania reakcji 1–3.']}],
+   a:[{p:'a) X – butanal, Y – kwas butanowy (masłowy).'},{eq:'CH3CH2CH2CH2OH + CuO →[T] CH3CH2CH2CHO + Cu + H2O'},{eq:'CH3CH2CH2CHO + 2 Cu(OH)2 →[T] CH3CH2CH2COOH + Cu2O + 2 H2O'},{eq:'CH3CH2CH2CHO + H2 →[kat.] CH3CH2CH2CH2OH'},{sc:'1 pkt – nazwy X i Y, po 1 pkt za każde równanie z poprawnymi współczynnikami.'}]},
+  {pts:2,ln:0,q:[{p:'Uzupełnij tabelę: wpisz nazwę produktu utleniania alkoholu tlenkiem miedzi(II) albo „nie utlenia się”.'},OXQ(['2-metylopropan-1-ol','pentan-3-ol','2-metylobutan-2-ol'])],
+   a:[OXA([['2-metylopropan-1-ol','2-metylopropanal'],['pentan-3-ol','pentan-3-on'],['2-metylobutan-2-ol','nie utlenia się (alkohol III-rzędowy)']]),{sc:'2 pkt – trzy poprawne odpowiedzi, 1 pkt – dwie.'}]},
+  {pts:3,ln:5,q:[{p:'Oblicz, ile gramów etanalu potrzeba, żeby w próbie Tollensa otrzymać 21,6 g srebra. M(Ag) = 108 g/mol.'}],
+   a:[{p:'n(Ag) = 21,6 : 108 = 0,2 mol. Etanal : Ag = 1 : 2 → n(etanalu) = 0,1 mol. M(<f>CH3CHO</f>) = 44 g/mol → m = 0,1 · 44 = <b>4,4 g</b>.'},{sc:'1 pkt – metoda (stosunek 1 : 2), 1 pkt – obliczenia, 1 pkt – wynik z jednostką.'}]},
+  {pts:2,ln:3,q:[{p:'Nasycony keton o łańcuchu nierozgałęzionym ma masę cząsteczkową 86 u, a jego cząsteczka jest symetryczna (grupa C=O w środku łańcucha). Podaj wzór sumaryczny i nazwę tego ketonu.'}],
+   a:[{p:'14n + 16 = 86 → n = 5 → <f>C5H10O</f>. Symetryczny, nierozgałęziony: <b>pentan-3-on</b> (<f>CH3CH2COCH2CH3</f>).'},{sc:'1 pkt – wzór sumaryczny, 1 pkt – nazwa.'}]},
+  {pts:1,ln:0,q:[{p:'Do czego najczęściej używa się acetonu?'},{p:'A. do konserwowania preparatów biologicznych &nbsp; B. jako rozpuszczalnika &nbsp; C. jako aromatu o zapachu migdałów &nbsp; D. do wykrywania fenoli'}],
+   a:[{p:'<b>B</b> – jako rozpuszczalnika (np. zmywacze, farby, lakiery, kleje).'}]},
+  {pts:2,ln:4,q:[{p:'Uszereguj związki według rosnącej temperatury wrzenia i uzasadnij kolejność: butan-1-ol (74 u), pentan (72 u), butanal (72 u).'}],
+   a:[{p:'<b>pentan &lt; butanal &lt; butan-1-ol</b>. Pentan – cząsteczki niepolarne. Butanal – polarna grupa C=O, ale bez wiązań wodorowych między cząsteczkami. Butan-1-ol – wiązania wodorowe (grupa –OH).'},{sc:'1 pkt – kolejność, 1 pkt – uzasadnienie.'}]}
+ ]
+};
+
+/* =========================================================
    FORMATOWANIE WZORÓW
    ========================================================= */
 const $ = (s, el) => (el || document).querySelector(s);
@@ -940,7 +1083,7 @@ function topicStyle(t){ return '--tc:var(--t-' + t + ')'; }
    ROUTING
    ========================================================= */
 const view = $('#view');
-let route = 'nauka', lessonIx = 0;
+let route = 'nauka', lessonIx = 0, paperG = 'A', paperAll = false;
 const UI = {topics:['al','ke','ut','mix'], groups:['wz','fa','ex','rx'], ttopics:['al','ke','ut','mix'], tn:15, aq:'', at:'all', scope:'imp'};
 try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (u){ Object.assign(UI, u); } } catch (e) {}
 function saveUI(){ try { localStorage.setItem(LS_KEY + '-ui', JSON.stringify({topics:UI.topics, groups:UI.groups, ttopics:UI.ttopics, tn:UI.tn, scope:UI.scope, lesson:lessonIx})); } catch (e) {} }
@@ -949,23 +1092,26 @@ try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (
 function parseHash(){
   const h = (location.hash || '').replace('#', '');
   const m = h.match(/^lekcja-(\d+)$/);
+  const mp = h.match(/^sprawdzian-([a-d])$/);
   if (m){ route = 'nauka'; lessonIx = Math.min(L.length - 1, Math.max(0, +m[1] - 1)); }
+  else if (mp){ route = 'sprawdzian'; paperG = mp[1].toUpperCase(); }
   else if (['nauka','powtorki','test','zwiazki'].includes(h)) route = h;
   else route = 'nauka';
 }
 function go(r, opts){
   route = r;
-  const h = r === 'nauka' ? 'lekcja-' + (lessonIx + 1) : r;
+  const h = r === 'nauka' ? 'lekcja-' + (lessonIx + 1) : r === 'sprawdzian' ? 'sprawdzian-' + paperG.toLowerCase() : r;
   if (location.hash.replace('#', '') !== h){ try { history.replaceState(null, '', '#' + h); } catch (e) { location.hash = h; } }
   render();
   if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => { parseHash(); render(); });
 function render(){
-  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.route === route) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.route === (route === 'sprawdzian' ? 'test' : route)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (route === 'nauka') renderLearn();
   else if (route === 'powtorki') renderReview();
   else if (route === 'test') renderTest();
+  else if (route === 'sprawdzian') renderPaper();
   else renderAtlas();
   updateDueBadge();
 }
@@ -1001,6 +1147,10 @@ function renderLearn(){
 }
 function blockHTML(b){
   if (b.lo) return '<details class="lo"><summary><span class="lopill">mniej ważne</span>' + esc(b.lo) + '</summary><div class="lob">' + b.blocks.map(blockHTML).join('') + '</div></details>';
+  if (b.s) return '<div class="gal"><figure class="mol"><div class="ms">' + struct(b.s) + '</div><figcaption>' + esc(b.cap || '') + '</figcaption></figure></div>';
+  if (b.ss) return '<div class="gal">' + b.ss.map(x => '<figure class="mol"><div class="ms">' + struct(x.s) + '</div><figcaption>' + esc(x.cap || '') + '</figcaption></figure>').join('') + '</div>';
+  if (b.eq) return '<div class="eqb">' + eqHTML(b.eq) + '</div>';
+  if (b.sc) return '<p class="psc"><b>Punktacja:</b> ' + rich(b.sc) + '</p>';
   if (b.cap) return '<p class="cap">' + rich(b.cap) + '</p>';
   if (b.h) return '<h3>' + esc(b.h) + '</h3>';
   if (b.p) return '<p>' + rich(b.p) + '</p>';
@@ -1010,7 +1160,6 @@ function blockHTML(b){
   if (b.warn) return '<div class="warn">' + rich(b.warn) + '</div>';
   if (b.trap) return '<div class="warn trap">' + rich(b.trap) + '</div>';
   if (b.g) return gallery(b.g, {num:b.num, deg:b.deg});
-  if (b.s) return '<div class="gal"><figure class="mol"><div class="ms">' + struct(b.s) + '</div><figcaption>' + esc(b.cap || '') + '</figcaption></figure></div>';
   if (b.rx) return rxBlock(RMAP[b.rx]);
   if (b.x) return expBlock(XMAP[b.x]);
   if (b.tbl) return tblHTML(b.tbl);
@@ -1298,7 +1447,49 @@ function renderTest(){
   view.innerHTML = '<div class="rv">' + res + (T.done ? '' : '<h2>Test próbny</h2><p class="lead">Losowe pytania sprawdzane automatycznie: nazwy, wzory, produkty utleniania alkoholi, prawda/fałsz i wybór odpowiedzi. Bez podpowiedzi w trakcie – jak na prawdziwym sprawdzianie.</p>') +
     '<div class="panel"><h3>' + (T.done ? 'Kolejny test' : 'Ustawienia') + '</h3>' + scopeChips() + '<div class="chips" style="margin-top:10px">' + chips + '</div>' +
     '<div class="row" style="margin-top:14px"><label for="tn-sel">Liczba pytań</label><select class="select" id="tn-sel" data-act="tn">' + [10, 15, 20, 30].map(n => '<option value="' + n + '"' + (UI.tn === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>' +
-    '<button class="btn" data-act="tstart"' + (avail ? '' : ' disabled') + '>Rozpocznij test</button></div></div></div>';
+    '<button class="btn" data-act="tstart"' + (avail ? '' : ' disabled') + '>Rozpocznij test</button></div></div>' + paperPanel() + '</div>';
+}
+
+/* =========================================================
+   SPRAWDZIAN PRÓBNY (na kartce)
+   ========================================================= */
+let PS = {};
+try { PS = JSON.parse(localStorage.getItem(LS_KEY + '-paper') || '{}') || {}; } catch (e) { PS = {}; }
+function savePS(){ try { localStorage.setItem(LS_KEY + '-paper', JSON.stringify(PS)); } catch (e) {} }
+function paperPanel(){
+  const done = Object.keys(PAPER).map(g => { const sc = PS[g] || {}, n = Object.keys(sc).length; if (!n) return ''; const got = Object.values(sc).reduce((a, v) => a + v, 0), max = PAPER[g].reduce((a, t) => a + t.pts, 0); return '<span class="pdone">' + g + ': ' + got + '/' + max + '</span>'; }).join('');
+  return '<div class="panel"><h3>Sprawdzian próbny na kartce</h3><p class="lead" style="margin:0 0 12px">12 zadań otwartych w 4 grupach (A–D) o tej samej budowie, jak na prawdziwym sprawdzianie: nazwy i wzory, izomery, doświadczenie, równania, chemograf, obliczenia. Z kluczem i punktacją, do wydruku.</p>' +
+    '<div class="row">' + Object.keys(PAPER).map(g => '<button class="btn ghost" data-act="paper" data-g="' + g + '">Grupa ' + g + '</button>').join('') + '</div>' + (done ? '<p class="lead" style="margin:10px 0 0;font-size:.9rem">Twoje wyniki: ' + done + '</p>' : '') + '</div>';
+}
+function renderPaper(){
+  const tasks = PAPER[paperG], max = tasks.reduce((a, t) => a + t.pts, 0), sc = PS[paperG] || {};
+  const got = tasks.reduce((a, t, i) => a + (sc[i] || 0), 0), scored = tasks.filter((t, i) => sc[i] != null).length;
+  const gbtn = Object.keys(PAPER).map(g => '<button class="chip" data-act="paper" data-g="' + g + '" aria-pressed="' + (g === paperG) + '">Grupa ' + g + '</button>').join('');
+  const body = tasks.map((t, i) => {
+    const pick = Array.from({length:t.pts + 1}, (_, v) => '<button class="pp' + (sc[i] === v ? ' on' : '') + '" data-act="pscore" data-i="' + i + '" data-v="' + v + '">' + v + '</button>').join('');
+    return '<section class="ptask"><div class="ph"><b>Zadanie ' + (i + 1) + '.</b><span class="pts">(' + t.pts + ' pkt)</span></div>' + t.q.map(blockHTML).join('') +
+      (t.ln ? '<div class="lines" style="--n:' + t.ln + '"></div>' : '') +
+      '<details class="pans"' + (paperAll ? ' open' : '') + '><summary>Odpowiedź i punktacja</summary><div class="pab">' + t.a.map(blockHTML).join('') +
+      '<div class="pick"><span>Ile masz punktów?</span>' + pick + '</div></div></details></section>';
+  }).join('');
+  view.innerHTML = '<div class="rv paper">' +
+    '<div class="pctl"><button class="linkbtn" data-act="go" data-r="test">← Test</button></div>' +
+    '<div class="pname">Imię i nazwisko: ……………………………………… &nbsp; Klasa: ………… &nbsp; Grupa ' + paperG + ' &nbsp; Punkty: …… / ' + max + '</div>' +
+    '<h2>Sprawdzian próbny: aldehydy i ketony · grupa ' + paperG + '</h2>' +
+    '<p class="lead">12 zadań, ' + max + ' pkt, ok. 45 minut. Rozwiąż na kartce bez zaglądania do lekcji, potem rozwiń odpowiedzi i zaznacz, ile masz punktów. Zadania są autorskie, w typowym formacie sprawdzianów szkolnych.</p>' +
+    '<div class="pctl"><div class="chips">' + gbtn + '</div>' +
+    '<div class="row" style="margin:12px 0 18px"><button class="btn ghost" data-act="pall">' + (paperAll ? 'Ukryj odpowiedzi' : 'Pokaż wszystkie odpowiedzi') + '</button><button class="btn ghost" data-act="pprint">Drukuj bez odpowiedzi</button></div></div>' +
+    body +
+    '<div class="panel pscore"><h3>Twój wynik · grupa ' + paperG + '</h3><div class="score">' + got + ' / ' + max + ' pkt</div><p class="lead" style="margin:0">' +
+      (scored ? Math.round(got / max * 100) + '% · ocenione zadania: ' + scored + ' z ' + tasks.length + '. ' : 'Zaznacz punkty przy każdym zadaniu. ') + 'Progi ocen zależą od szkoły – sprawdź w statucie (WSO).</p>' +
+      '<div class="row" style="margin-top:12px">' + (scored ? '<button class="btn ghost" data-act="preset">Wyczyść punkty tej grupy</button>' : '') +
+      Object.keys(PAPER).filter(g => g !== paperG).map(g => '<button class="btn ghost" data-act="paper" data-g="' + g + '">Grupa ' + g + '</button>').join('') + '</div></div></div>';
+}
+function rerenderPaperKeep(){
+  const y = window.scrollY, open = [...document.querySelectorAll('details.pans')].map(d => d.open);
+  renderPaper();
+  document.querySelectorAll('details.pans').forEach((d, k) => { if (open[k]) d.open = true; });
+  window.scrollTo(0, y);
 }
 
 /* =========================================================
@@ -1350,12 +1541,17 @@ document.addEventListener('click', e => {
     case 'degp': if (st && !st.res){ st.picked = +b.dataset.v; const q = st.picked === st.c.m.deg ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
     case 'mcp': if (st && !st.res){ st.picked = +b.dataset.v; const f = st.c.f; const cv = st.c.kind === 'tf' ? (f.c ? 0 : 1) : f.c; const q = st.picked === cv ? 2 : 0; if (ctxTest) testAnswer(q); else { st.res = {q}; answerCard(q); renderReview(); } } break;
     case 'tstart': startTest(); break;
+    case 'paper': paperG = b.dataset.g; NT.log({t:'view', mo:'sprawdzian', it:paperG}); go('sprawdzian'); break;
+    case 'pall': paperAll = !paperAll; { const y = window.scrollY; renderPaper(); window.scrollTo(0, y); } break;
+    case 'pprint': paperAll = false; renderPaper(); setTimeout(() => window.print(), 60); break;
+    case 'pscore': { const i = +b.dataset.i, v = +b.dataset.v; (PS[paperG] = PS[paperG] || {})[i] = v; savePS(); NT.log({t:'answer', mo:'sprawdzian', se:paperG, it:'z' + (i + 1), re:String(v), ok:v === PAPER[paperG][i].pts, tr:1}); rerenderPaperKeep(); break; }
+    case 'preset': delete PS[paperG]; savePS(); renderPaper(); break;
     case 'tend': NT.log({t:'round_end', r:T.r, mo:'test', re:'przerwany ' + T.i + '/' + T.items.length}); T.active = false; T.done = false; renderTest(); break;
     case 'ttopic': { const t = b.dataset.t; UI.ttopics = UI.ttopics.includes(t) ? UI.ttopics.filter(x => x !== t) : UI.ttopics.concat(t); if (!UI.ttopics.length) UI.ttopics = [t]; saveUI(); renderTest(); break; }
     case 'atopic': UI.at = b.dataset.t; renderAtlas(); break;
     case 'reset-ask': $('#reset-area').innerHTML = 'Na pewno wyzerować wszystkie postępy? <button class="linkbtn danger" data-act="reset-yes" id="reset-yes">Tak, wyzeruj</button> <button class="linkbtn" data-act="reset-no" id="reset-no">Anuluj</button>'; break;
     case 'reset-no': $('#reset-area').innerHTML = '<button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button>'; break;
-    case 'reset-yes': P = {v:1, c:{}, l:{}}; Store.save(); Store.flush(); S.active = false; T.active = false; $('#reset-area').innerHTML = 'Wyzerowano. <button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button>'; render(); break;
+    case 'reset-yes': P = {v:1, c:{}, l:{}}; PS = {}; savePS(); Store.save(); Store.flush(); S.active = false; T.active = false; $('#reset-area').innerHTML = 'Wyzerowano. <button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button>'; render(); break;
   }
 });
 document.addEventListener('change', e => {
