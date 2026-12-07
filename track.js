@@ -5,7 +5,7 @@
 // Domyślnie identyfikator żyje tylko do zamknięcia strony i nic nie jest zapisywane na urządzeniu.
 // Po zgodzie (setConsent(true)) losowy identyfikator trafia do localStorage, żeby łączyć wizyty z różnych dni.
 (function () {
-  var ENDPOINT = window.NAUKA_ENDPOINT || ""; // adres Workera, np. https://nauka-api.<konto>.workers.dev
+  var ENDPOINT = window.NAUKA_ENDPOINT || "https://nauka-api.vegesalmon.workers.dev"; // Worker nauka-api + baza D1 „nauka” (wdrożone 7 XII 2026)
   var VERSION = "1";
   var K_CONSENT = "nauka-consent", K_UID = "nauka-uid";
 
