@@ -15,7 +15,7 @@
   --ink:#1A222B; --muted:#58636F; --line:#D6DDE3;
   --pen:#1E4FB5; --on-pen:#FFFFFF; --hl:#E6F174; --note-bg:#FAFCE3;
   --ok:#1A7A45; --ok-bg:#E1F2E7; --bad:#B8372D; --bad-bg:#FAE5E2; --warn:#9A5800; --warn-bg:#FFF0D6;
-  --t-al:#B4621A; --t-ke:#7446BE; --t-ut:#12806A; --t-mix:#56616E; --on-t:#FFFFFF;
+  --t-naj:#C02640; --t-al:#B4621A; --t-ke:#7446BE; --t-ut:#12806A; --t-mix:#56616E; --on-t:#FFFFFF;
   --f-disp:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
@@ -27,7 +27,7 @@
     --ink:#E5E9EE; --muted:#9AA5B1; --line:#2A3440;
     --pen:#93B4FF; --on-pen:#0C1320; --hl:rgba(214,232,80,.32); --note-bg:rgba(214,232,80,.07);
     --ok:#5CC98D; --ok-bg:rgba(92,201,141,.13); --bad:#F27C70; --bad-bg:rgba(242,124,112,.13); --warn:#F0B45C; --warn-bg:rgba(240,180,92,.11);
-    --t-al:#EDA45E; --t-ke:#B697F2; --t-ut:#3FC4A6; --t-mix:#9AA5B1; --on-t:#0C1320;
+    --t-naj:#F27A8E; --t-al:#EDA45E; --t-ke:#B697F2; --t-ut:#3FC4A6; --t-mix:#9AA5B1; --on-t:#0C1320;
     --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(0,0,0,.6);
     color-scheme:dark;
   }
@@ -37,7 +37,7 @@
   --ink:#E5E9EE; --muted:#9AA5B1; --line:#2A3440;
   --pen:#93B4FF; --on-pen:#0C1320; --hl:rgba(214,232,80,.32); --note-bg:rgba(214,232,80,.07);
   --ok:#5CC98D; --ok-bg:rgba(92,201,141,.13); --bad:#F27C70; --bad-bg:rgba(242,124,112,.13); --warn:#F0B45C; --warn-bg:rgba(240,180,92,.11);
-  --t-al:#EDA45E; --t-ke:#B697F2; --t-ut:#3FC4A6; --t-mix:#9AA5B1; --on-t:#0C1320;
+  --t-naj:#F27A8E; --t-al:#EDA45E; --t-ke:#B697F2; --t-ut:#3FC4A6; --t-mix:#9AA5B1; --on-t:#0C1320;
   --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -18px rgba(0,0,0,.6);
   color-scheme:dark;
 }
@@ -360,6 +360,7 @@ details.pans>summary{cursor:pointer;font-weight:700;color:var(--pen)}
   <span id="reset-area"><button class="linkbtn" data-act="reset-ask" id="reset-btn">Wyzeruj postępy</button></span>
 </footer>
 
+
 <script src="../../track.js"></script>
 <script>
 'use strict';
@@ -379,12 +380,13 @@ function respOf(st, q){
    DANE – aldehydy i ketony, chemia, zakres podstawowy (podstawa programowa XV)
    ========================================================= */
 const TOPICS = {
+  naj:{name:'Najważniejsze – Twój zestaw', short:'Najważniejsze'},
   al:{name:'Aldehydy', short:'Aldehydy'},
   ke:{name:'Ketony', short:'Ketony'},
   ut:{name:'Utlenianie alkoholi', short:'Utlenianie alkoholi'},
   mix:{name:'Porównania, odróżnianie i obliczenia', short:'Porównania'}
 };
-const TORDER = ['al','ke','ut','mix'];
+const TORDER = ['naj','al','ke','ut','mix'];
 const OXT = {1:'aldehyd', 2:'keton', 3:'nie utlenia się'};
 
 /* Związki. s.a – łańcuch główny, s.b – wiązania (- = #), s.u / s.d – podstawniki nad / pod atomem (indeks od 0; „=O” – wiązanie podwójne), s.r – pierścień (pozycje 1–6).
@@ -425,6 +427,28 @@ const C = [
 
 /* Pytania: qa – otwarte (samoocena), mc – wybór, tf – prawda/fałsz */
 const F = [
+ {"id": "naj01", "t": "naj", "ty": "mc", "q": "Nazwa związku <f>C6H5–CHO</f> to:", "o": ["benzenokarboaldehyd", "3-etylo-5-metyloheksanal", "3-chloro-2,2-dimetylopentanal", "2,3-dichloro-2-metylopentanal"], "c": 0, "e": "Inaczej benzaldehyd."},
+ {"id": "naj02", "t": "naj", "ty": "mc", "q": "Nazwa związku <f>CH3–CH(CH3)–CH2–CH(C2H5)–CH2–CHO</f> to:", "o": ["benzenokarboaldehyd", "3-etylo-5-metyloheksanal", "3-chloro-2,2-dimetylopentanal", "5-etylo-2-metyloheksanal"], "c": 1, "e": "Numerujesz od węgla grupy –CHO."},
+ {"id": "naj03", "t": "naj", "ty": "mc", "q": "Które alkohole po utlenieniu dają ketony? (1-fenyloetanol, propan-2-ol, propan-1-ol)", "o": ["1-fenyloetanol i propan-2-ol", "tylko propan-2-ol", "propan-2-ol i propan-1-ol", "wszystkie trzy"], "c": 0, "e": "Keton powstaje z alkoholu II-rzędowego."},
+ {"id": "naj04", "t": "naj", "ty": "mc", "q": "Które alkohole po utlenieniu dają ketony? (butan-2-ol, 2-metylopropan-1-ol, difenylometanol)", "o": ["butan-2-ol i difenylometanol", "tylko butan-2-ol", "butan-2-ol i 2-metylopropan-1-ol", "wszystkie trzy"], "c": 0, "e": "Oba są II-rzędowe."},
+ {"id": "naj05", "t": "naj", "ty": "mc", "q": "Wspólną cechą wszystkich aldehydów i ketonów jest:", "o": ["dobra rozpuszczalność w wodzie", "ciekły stan skupienia", "występowanie grupy karbonylowej", "właściwości redukujące"], "c": 2, "e": ""},
+ {"id": "naj06", "t": "naj", "ty": "mc", "q": "Masa metanalu potrzebna do otrzymania 0,5 dm³ formaliny 40% o gęstości 1,19 g/cm³:", "o": ["238 g", "2,38 g", "2380 g", "23,8 g"], "c": 0, "e": "500 cm³ · 1,19 = 595 g roztworu; 40% z tego to 238 g."},
+ {"id": "naj07", "t": "naj", "ty": "mc", "q": "Przyporządkuj: A <f>C6H5–CH2OH</f>, B <f>CH3–CH(CH3)–CHO</f>, C 2-metylofenol, D <f>CH3–CO–CH2–CH3</f>, E <f>CH3–CH(CH3)–CH(CH3)–CH3</f>. Alkohole / fenole / aldehydy / ketony to:", "o": ["A / C / B / D", "C / A / B / D", "A / C / D / B", "E / C / B / D"], "c": 0, "e": "E to alkan, nigdzie nie pasuje. A ma –OH poza pierścieniem, więc to alkohol."},
+ {"id": "naj08", "t": "naj", "ty": "mc", "q": "2,2-dimetylopropanal można otrzymać z:", "o": ["2,2-dimetylopropan-1-olu", "2,2-dimetyloprop-1-en-2-olu", "2-metylopropan-1-olu", "2,3-dimetylopropan-1-olu"], "c": 0, "e": ""},
+ {"id": "naj09", "t": "naj", "ty": "mc", "q": "2,3-dimetylobutanal można otrzymać z:", "o": ["2,2-dimetylopropan-1-olu", "2,3-dimetylobutan-1-olu", "2,4-dimetylobutan-1-olu", "2-metylobutan-1-olu"], "c": 1, "e": ""},
+ {"id": "naj10", "t": "naj", "ty": "mc", "q": "Wskaż równanie otrzymywania propanalu:", "o": ["<f>CH3CH(OH)CH3 + CuO → CH3COCH3 + Cu + H2O</f>", "<f>CH3CH2OH + CuO → CH3CH2CHO + Cu + H2O</f>", "<f>CH3OH + CuO → HCHO + Cu + H2O</f>", "<f>CH3CH2CH2OH + CuO → CH3CH2CHO + Cu + H2O</f>"], "c": 3, "e": ""},
+ {"id": "naj11", "t": "naj", "ty": "mc", "q": "Wskaż równanie otrzymywania propanonu:", "o": ["<f>CH3CH(OH)CH3 + CuO → CH3COCH3 + Cu + H2O</f>", "<f>CH3CH2OH + CuO → CH3CH2CHO + Cu + H2O</f>", "<f>CH3OH + CuO → HCHO + Cu + H2O</f>", "<f>CH3CH2CH2OH + CuO → CH3CH2CHO + Cu + H2O</f>"], "c": 0, "e": ""},
+ {"id": "naj12", "t": "naj", "ty": "mc", "q": "Związki: 1) 2-metylopropan-1-ol, 2) propanal, 3) propan-2-ol, 4) propanon, 5) propan-1-ol, 6) butan-1-ol. Izomery szkieletowe to:", "o": ["1 i 6", "3 i 5", "2 i 4", "1 i 5"], "c": 0, "e": ""},
+ {"id": "naj13", "t": "naj", "ty": "mc", "q": "Związki: 1) 2-metylopropan-1-ol, 2) propanal, 3) propan-2-ol, 4) propanon, 5) propan-1-ol, 6) butan-1-ol. Izomery położenia to:", "o": ["1 i 6", "3 i 5", "2 i 4", "1 i 5"], "c": 1, "e": ""},
+ {"id": "naj14", "t": "naj", "ty": "mc", "q": "Związki: 1) 2-metylopropan-1-ol, 2) propanal, 3) propan-2-ol, 4) propanon, 5) propan-1-ol, 6) butan-1-ol. Izomery funkcyjne to:", "o": ["1 i 6", "3 i 5", "2 i 4", "1 i 5"], "c": 2, "e": ""},
+ {"id": "naj15", "t": "naj", "ty": "mc", "q": "3,6 g aldehydu w reakcji z <f>Cu(OH)2</f> daje 7,2 g <f>Cu2O</f>. Wzór aldehydu:", "o": ["<f>C2H4O</f>", "<f>C3H6O</f>", "<f>C4H8O</f>", "<f>C5H10O</f>"], "c": 2, "e": "n(Cu2O) = 7,2/144 = 0,05 mol = n(aldehydu); M = 3,6/0,05 = 72 g/mol."},
+ {"id": "naj16", "t": "naj", "ty": "mc", "q": "1,1 g aldehydu w reakcji z <f>Ag2O</f> daje 5,4 g srebra. Wzór aldehydu:", "o": ["<f>CH2O</f>", "<f>C2H4O</f>", "<f>C3H6O</f>", "<f>C4H8O</f>"], "c": 1, "e": "n(Ag) = 0,05 mol, aldehydu o połowę mniej: 0,025 mol; M = 44 g/mol."},
+ {"id": "naj17", "t": "naj", "ty": "qa", "q": "Etanal i propanon ogrzano z <f>Cu(OH)2</f> w środowisku zasadowym. Jaki osad potwierdza aldehyd? Napisz równanie.", "a": "<b>Ceglastoczerwony</b> osad.<br><f>CH3CHO + 2Cu(OH)2 → CH3COOH + Cu2O + 2H2O</f> (nad strzałką OH⁻, T). Propanon nie reaguje."},
+ {"id": "naj18", "t": "naj", "ty": "qa", "q": "Etanal i propanon ogrzano z amoniakalnym roztworem <f>Ag2O</f>. Co potwierdza aldehyd? Napisz równanie.", "a": "<b>Srebrzysty</b> osad (lustro srebrne).<br><f>CH3CHO + Ag2O → CH3COOH + 2Ag</f> (NH3, T). Propanon nie reaguje."},
+ {"id": "naj19", "t": "naj", "ty": "qa", "q": "Propanal i propanon ogrzano z <f>Cu(OH)2</f>. Obserwacje i wniosek?", "a": "Obserwacje: z propanalem niebieski osad zmienia się w ceglastoczerwony, z propanonem ceglastoczerwony nie powstaje.<br>Wniosek: aldehydy mają właściwości redukujące, ketony (w tej próbie) nie."},
+ {"id": "naj20", "t": "naj", "ty": "mc", "q": "Etanal i propanon ogrzano z <f>Cu(OH)2</f> (OH⁻). Co potwierdza obecność aldehydu?", "o": ["ceglastoczerwony osad", "niebieski osad", "srebrzysty osad", "biały osad"], "c": 0, "e": "<f>CH3CHO + 2Cu(OH)2 → CH3COOH + Cu2O + 2H2O</f>"},
+ {"id": "naj21", "t": "naj", "ty": "mc", "q": "Etanal i propanon ogrzano z amoniakalnym roztworem <f>Ag2O</f>. Które równanie jest poprawne?", "o": ["<f>CH3CHO + Ag2O → CH3COOH + 2Ag</f>", "<f>CH3COCH3 + Ag2O → CH3CH2COOH + 2Ag</f>", "<f>CH3CHO + Ag2O → CH3CH2OH + 2Ag</f>", "<f>CH3CHO + AgO → CH3COOH + Ag</f>"], "c": 0, "e": "Powstaje srebrzysty osad (lustro srebrne)."},
+ {"id": "naj22", "t": "naj", "ty": "mc", "q": "Propanal i propanon ogrzano z <f>Cu(OH)2</f>. Poprawny wniosek:", "o": ["tylko propanal ma właściwości redukujące", "tylko propanon ma właściwości redukujące", "oba redukują", "żaden nie redukuje"], "c": 0, "e": ""},
  // aldehydy
  {id:'al01',t:'al',ty:'qa',q:'Co to są aldehydy? Podaj grupę funkcyjną i wzór ogólny.',a:'Jednofunkcyjne pochodne węglowodorów z <b>grupą aldehydową</b> <f>–CHO</f>. Wzór ogólny: <f>R–CHO</f>, gdzie R – atom wodoru (tylko w metanalu), grupa alkilowa lub arylowa.'},
  {id:'al02',t:'al',ty:'qa',q:'Z czego składa się grupa aldehydowa?',a:'Z grupy karbonylowej <f>C=O</f> i atomu wodoru przy tym samym atomie węgla. Zapis skrócony: <f>–CHO</f>.'},
@@ -466,7 +490,7 @@ const F = [
  {id:'ke02',t:'ke',ty:'qa',q:'Podaj wzór ogólny nasyconych ketonów. Od ilu atomów C zaczyna się ich szereg?',a:'<f>C_{n}H_{2n}O</f>, n ≥ 3 – najprostszy keton to propan-2-on. Taki sam wzór mają nasycone aldehydy, więc aldehyd i keton o tej samej liczbie atomów C są izomerami.'},
  {id:'ke03',t:'ke',ty:'tf',q:'Najprostszy keton ma dwa atomy węgla.',c:false,e:'Grupa C=O ketonu musi być połączona z dwoma atomami C, więc minimum to 3 atomy C – propan-2-on.'},
  {id:'ke04',t:'ke',ty:'mc',q:'Jak nazywa się <f>CH3–CO–CH2–CH2–CH3</f>?',o:['pentan-2-on','pentan-4-on','pentanal','butan-2-on'],c:0,e:'Numerujesz od strony bliższej grupie C=O – jest przy C2. Lokant stoi przed końcówką -on.'},
- {id:'ke05',t:'ke',ty:'mc',q:'Jak według podręcznika brzmi nazwa systematyczna acetonu?',o:['propan-2-on','propan-1-on','propanal','etanon'],c:0,e:'Spotkasz też „propan-2-on” – jest jednoznaczny, ale w książce i na kartkówce: propan-2-on. Lokant 1 dawałby już aldehyd.'},
+ {id:'ke05',t:'ke',ty:'mc',q:'Jak według podręcznika brzmi nazwa systematyczna acetonu?',o:['propan-2-on','propan-1-on','propanal','etanon'],c:0,e:'Lokant 2 wskazuje, że grupa C=O jest przy drugim atomie węgla. Lokant 1 oznaczałby grupę –CHO, czyli aldehyd (propanal), a nie keton.'},
  {id:'ke06',t:'ke',ty:'mc',q:'Aceton to nazwa zwyczajowa:',o:['propan-2-onu','propanalu','etanalu','butan-2-onu'],c:0},
  {id:'ke07',t:'ke',ty:'qa',q:'Opisz właściwości fizyczne acetonu.',a:'Bezbarwna ciecz o charakterystycznym zapachu, lotna (wrze ok. 56 °C), łatwopalna. Miesza się z wodą w każdym stosunku i dobrze rozpuszcza wiele substancji organicznych (tłuszcze, farby, lakiery, kleje). Odczyn obojętny.'},
  {id:'ke08',t:'ke',ty:'qa',q:'Jak otrzymać keton z alkoholu? Podaj przykład z równaniem.',a:'Utleniając alkohol <b>II-rzędowy</b>, np. tlenkiem miedzi(II) na gorąco:<eq>CH3CH(OH)CH3 + CuO →[T] CH3COCH3 + Cu + H2O</eq>propan-2-ol → propan-2-on.'},
@@ -827,7 +851,7 @@ const PAPER = {
  ],
  D:[
   {pts:2,ln:2,q:[{p:'Podaj nazwy systematyczne związków.'},{ss:[{s:{a:['CH3','C','C','H'],u:{1:'CH3',2:'=O'},d:{1:'CH3'}},cap:'a)'},{s:{a:['CH3','C','CH2','CH3'],u:{1:'=O'}},cap:'b)'}]}],
-   a:[{p:'a) <b>2,2-dimetylopropanal</b>, b) <b>butan-2-on</b> (butan-2-on).'},{sc:'po 1 pkt za każdą poprawną nazwę.'}]},
+   a:[{p:'a) <b>2,2-dimetylopropanal</b>, b) <b>butan-2-on</b>.'},{sc:'po 1 pkt za każdą poprawną nazwę.'}]},
   {pts:2,ln:4,q:[{p:'Napisz wzory półstrukturalne związków: a) butanal, b) pentan-2-on.'}],
    a:[{g:['butanal','pentan-2-on']},{sc:'po 1 pkt za każdy poprawny wzór.'}]},
   {pts:2,ln:0,q:[{p:'Oceń prawdziwość zdań. Wpisz P (prawda) albo F (fałsz).'},PF(['W cząsteczce ketonu grupa karbonylowa jest połączona z dwoma atomami węgla.','Etanal to inaczej aldehyd octowy.','W reakcji aldehydu z wodorem powstaje alkohol II-rzędowy.','Wodne roztwory aldehydów mają odczyn kwasowy.'])],
@@ -1014,7 +1038,7 @@ function addCard(c){ CARDS.push(c); CARD[c.id] = c; }
 })();
 CARDS.forEach(c => {
   if (c.m) c.pr = c.kind !== 'pick' && CORE_C.has(c.m.id);
-  else if (c.f) c.pr = CORE_F.has(c.f.id);
+  else if (c.f) c.pr = c.t === 'naj' || CORE_F.has(c.f.id);
   else if (c.x) c.pr = true;
   else if (c.r) c.pr = CORE_R.has(c.r.id);
 });
@@ -1106,7 +1130,7 @@ function topicStyle(t){ return '--tc:var(--t-' + t + ')'; }
    ========================================================= */
 const view = $('#view');
 let route = 'nauka', lessonIx = 0, paperG = 'A', paperAll = false;
-const UI = {topics:['al','ke','ut','mix'], groups:['wz','fa','ex','rx'], ttopics:['al','ke','ut','mix'], tn:15, aq:'', at:'all', scope:'imp'};
+const UI = {topics:['naj'], groups:['wz','fa','ex','rx'], ttopics:['naj'], tn:30, aq:'', at:'all', scope:'imp'};
 try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (u){ Object.assign(UI, u); } } catch (e) {}
 function saveUI(){ try { localStorage.setItem(LS_KEY + '-ui', JSON.stringify({topics:UI.topics, groups:UI.groups, ttopics:UI.ttopics, tn:UI.tn, scope:UI.scope, lesson:lessonIx})); } catch (e) {} }
 try { const u = JSON.parse(localStorage.getItem(LS_KEY + '-ui') || 'null'); if (u && typeof u.lesson === 'number') lessonIx = Math.min(L.length - 1, Math.max(0, u.lesson)); } catch (e) {}
@@ -1625,6 +1649,7 @@ parseHash();
 render();
 if (NT.enabled()){ const w = $('#consent-wrap'), cb = $('#consent'); w.hidden = false; cb.checked = NT.consent(); cb.onchange = e => NT.setConsent(e.target.checked); }
 </script>
+
 <script data-goatcounter="https://vegesalmon-nauka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
