@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mutacje genowe i choroby genetyczne · Nauka</title>
+<meta name="description" content="Darmowa ściąga, fiszki i quiz: mutacje genowe i ich skutki, mutacje chromosomowe, zespół Downa, fenyloketonuria, choroba Huntingtona. Biologia, liceum i technikum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:ital,wght@1,600&display=swap">
+<style>
+/* Layout: one column — title, tabs (ściąga / fiszki / quiz), then one card. Same look as biologia/mutacje. */
+:root{
+  --paper:#eaf0f4; --card:#ffffff; --ink:#13202a; --muted:#566874; --line:#cbd6de;
+  --accent:#1c5ea8; --accent-soft:#dbe8f6; --ok:#2b8a4f; --ok-soft:#dcefe3; --bad:#c43a2b; --bad-soft:#f7e0dc; --warn:#a8731a;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-map:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e151b; --card:#16212a; --ink:#e4ecf2; --muted:#93a4b1; --line:#283641; --accent:#72aceb; --accent-soft:#1b3048;
+  --ok:#5ec48d; --ok-soft:#173527; --bad:#f06e60; --bad-soft:#3b1e1b; --warn:#e2b04f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e151b; --card:#16212a; --ink:#e4ecf2; --muted:#93a4b1; --line:#283641; --accent:#72aceb; --accent-soft:#1b3048;
+  --ok:#5ec48d; --ok-soft:#173527; --bad:#f06e60; --bad-soft:#3b1e1b; --warn:#e2b04f; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.back{color:var(--accent);font-weight:700;text-decoration:none;font-size:14px;align-self:flex-start}
+.back:hover{text-decoration:underline}
+h1{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,7vw,44px);line-height:1;margin:0}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);align-self:flex-start}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:8px 18px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+/* ściąga */
+.sheet h2{font-family:var(--f-display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:20px;color:var(--accent);margin:22px 0 6px}
+.sheet h2:first-child{margin-top:0}
+.sheet p{margin:6px 0}
+.sheet ul{margin:6px 0;padding-left:20px}
+.sheet li{margin:3px 0}
+.def{font-family:var(--f-map);font-style:italic;font-weight:600;font-size:19px;line-height:1.35}
+.tree{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14px;line-height:1.55;background:var(--paper);border-radius:8px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.tip{border-left:4px solid var(--warn);padding:6px 12px;background:var(--paper);border-radius:0 8px 8px 0;font-size:15px;margin:10px 0}
+.extra{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.06em}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog{height:6px;border-radius:99px;background:var(--paper);overflow:hidden;margin:8px 0 14px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.q{font-family:var(--f-map);font-style:italic;font-weight:600;font-size:clamp(20px,4.6vw,25px);line-height:1.3;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt kbd{font:700 12px/1 var(--f-body);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 6px;margin-top:2px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;font-size:15px;padding:10px 12px;border-radius:8px;background:var(--paper)}
+.fb b.ok{color:var(--ok)} .fb b.bad{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
+.chk a{color:var(--accent)}
+.big{font-family:var(--f-display);font-weight:700;font-size:56px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.miss{margin:10px 0 0;padding-left:20px;font-size:15px}
+.miss li{margin:4px 0}
+@media (max-width:480px){.card{padding:14px}table{font-size:14px}th,td{padding:6px 5px}.tree{font-size:13px}}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer a{color:var(--accent)}
+/* symulator kodonów */
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pick .btn{padding:7px 12px;font-size:14px}
+.pick .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.seq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.cod{border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;min-width:60px;background:var(--card)}
+.cod b{display:block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:1px}
+.cod i{font-style:normal;font-size:13px;color:var(--muted)}
+.cod.ch{border-color:var(--bad);background:var(--bad-soft)}
+.cod.stop{background:var(--ink);color:var(--card);border-color:var(--ink)}.cod.stop i{color:var(--card)}
+.cod.gone{opacity:.35}
+.expl{min-height:48px;font-size:15px;background:var(--paper);border-radius:8px;padding:10px 12px}
+/* chromosomy */
+.chr-row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin:8px 0}
+.chr-row small{grid-column:2;color:var(--muted);font-size:14px;margin-top:-4px}
+.chr{display:flex;gap:3px;flex-wrap:wrap}
+.chr span{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:var(--accent-soft);font-weight:700;font-size:14px}
+.chr span.x{background:var(--bad-soft);color:var(--bad)}
+.chr span.y{background:var(--ok-soft);color:var(--ok)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+/* fiszki */
+.flash{border:2px solid var(--line);border-radius:12px;min-height:170px;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer;user-select:none;background:var(--card);font-size:18px;width:100%;font-family:inherit;color:var(--ink)}
+.flash .front{font-family:var(--f-map);font-style:italic;font-weight:600;font-size:clamp(20px,4.6vw,25px);line-height:1.3}
+.flash.back{border-color:var(--accent);background:var(--accent-soft)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+@media (max-width:480px){.chr-row{grid-template-columns:1fr}.chr-row small{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← Nauka</a>
+  <header>
+    <h1>Mutacje genowe i <span>choroby genetyczne</span></h1>
+    <p class="sub">Biologia · ściąga, fiszki i quiz na kartkówkę: mutacje genowe i ich skutki, mutacje chromosomowe, zespół Downa, fenyloketonuria, choroba Huntingtona.</p>
+  </header>
+
+  <div class="seg" role="group" aria-label="Tryb">
+    <button id="tab-sheet" aria-pressed="true">Ściąga</button>
+    <button id="tab-flash" aria-pressed="false">Fiszki</button>
+    <button id="tab-quiz" aria-pressed="false">Quiz</button>
+  </div>
+
+  <!-- ŚCIĄGA -->
+  <section id="sheet" class="card sheet">
+    <h2>Przypomnienie: zmienność</h2>
+    <div class="tree">Zmienność
+├─ niedziedziczna (środowiskowa)
+│  ├─ fluktuacyjna   drobne, ciągłe różnice ilościowe (wzrost, masa)
+│  └─ modyfikacyjna  zmiana wywołana czynnikiem środowiska (opalenizna)
+└─ dziedziczna (genetyczna)
+   ├─ rekombinacyjna nowe układy istniejących alleli
+   └─ mutacyjna      nowe allele, zmiany w DNA
+      ├─ genowe
+      └─ chromosomowe ─ strukturalne, liczbowe</div>
+    <p>Źródła zmienności rekombinacyjnej: <b>crossing-over</b>, <b>niezależna segregacja chromosomów</b> w mejozie, <b>losowe łączenie się gamet</b>. Więcej o samych podziałach mutacji: <a href="../mutacje/">Zmienność i mutacje</a>.</p>
+
+    <h2>Mutacja</h2>
+    <p class="def">Mutacja — nagła, trwała zmiana w materiale genetycznym (DNA).</p>
+    <table>
+      <thead><tr><th>Kryterium</th><th>Rodzaje</th></tr></thead>
+      <tbody>
+        <tr><td>rodzaj komórek</td><td><b>somatyczne</b> (komórki ciała, nie dziedziczą się) · <b>generatywne</b> (gamety, przechodzą na potomstwo)</td></tr>
+        <tr><td>przyczyna</td><td><b>spontaniczne</b> (błędy replikacji, których nie naprawiła polimeraza DNA) · <b>indukowane</b> (działanie mutagenu)</td></tr>
+        <tr><td>poziom organizacji</td><td><b>genowe</b> · <b>chromosomowe</b></td></tr>
+      </tbody>
+    </table>
+    <p>Mutageny: <b>fizyczne</b> (UV, promieniowanie X i jonizujące), <b>chemiczne</b> (benzo[a]piren z dymu tytoniowego, azbest), <b>biologiczne</b> (niektóre wirusy, np. HPV).</p>
+
+    <h2>Mutacje genowe (punktowe)</h2>
+    <table>
+      <thead><tr><th>Typ</th><th>Co się dzieje</th></tr></thead>
+      <tbody>
+        <tr><td><b>substytucja</b></td><td>zamiana jednego nukleotydu na inny:<br>• <b>tranzycja</b> — puryna na purynę (A↔G) lub pirymidyna na pirymidynę (C↔T)<br>• <b>transwersja</b> — puryna na pirymidynę lub odwrotnie (np. A↔C)</td></tr>
+        <tr><td><b>delecja</b></td><td>utrata nukleotydu (lub kilku)</td></tr>
+        <tr><td><b>insercja</b></td><td>wstawienie dodatkowego nukleotydu (lub kilku)</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">Tranzycja i transwersja to <b>dwa rodzaje substytucji</b>, a nie osobne typy mutacji obok niej.</div>
+
+    <h2>Skutki mutacji genowych</h2>
+    <p>Kliknij rodzaj mutacji i zobacz, co dzieje się z kodonami mRNA i białkiem.</p>
+    <div class="pick" id="m-pick"></div>
+    <div class="seq" id="m-seq"></div>
+    <div class="expl" id="m-expl"></div>
+    <div class="tip">Ramkę odczytu przesuwa <b>insercja lub delecja</b>, gdy liczba nukleotydów <b>nie jest wielokrotnością 3</b>. Zmienia się wtedy wszystko za miejscem mutacji, więc zwykle to najgroźniejszy skutek.</div>
+
+    <h2>Mutacje chromosomowe strukturalne</h2>
+    <p>Zmiana budowy chromosomu. Litery to kolejne fragmenty chromosomu.</p>
+    <div id="chr"></div>
+
+    <h2>Mutacje chromosomowe liczbowe</h2>
+    <table>
+      <thead><tr><th>Typ</th><th>Co to</th><th>Przykład</th></tr></thead>
+      <tbody>
+        <tr><td><b>aneuploidia</b></td><td>brak lub nadmiar <b>pojedynczych</b> chromosomów; najczęściej przez nierozejście się chromosomów w mejozie</td><td>trisomia (2n+1), monosomia (2n−1)</td></tr>
+        <tr><td><b>poliploidia</b></td><td>zwielokrotnienie <b>całych zestawów</b> chromosomów (3n, 4n…)</td><td>głównie rośliny uprawne (pszenica, truskawka)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Choroby genetyczne</h2>
+    <p>Każda z trzech chorób jest z innej grupy: <b>Down</b> to mutacja chromosomowa liczbowa, <b>fenyloketonuria</b> genowa recesywna, <b>Huntington</b> genowa dominująca.</p>
+    <table>
+      <thead><tr><th>Choroba</th><th>Przyczyna</th><th>Objawy i leczenie</th></tr></thead>
+      <tbody>
+        <tr><td><b>Zespół Downa</b><br><span class="pill">chromosomowa</span></td><td><b>trisomia 21</b>, kariotyp 47,XX,+21 lub 47,XY,+21; zwykle przez nierozejście się chromosomów 21 w mejozie (najczęściej u matki); ryzyko rośnie z <b>wiekiem matki</b></td><td>niepełnosprawność intelektualna różnego stopnia, skośne szpary powiekowe, płaski profil twarzy, obniżone napięcie mięśni, częste wady serca; wykrywany prenatalnie (USG, amniopunkcja) i badaniem kariotypu</td></tr>
+        <tr><td><b>Fenyloketonuria</b><br><span class="pill">AR</span></td><td>mutacja genu enzymu <b>hydroksylazy fenyloalaniny</b>; fenyloalanina nie jest przekształcana w <b>tyrozynę</b> i gromadzi się w organizmie</td><td>bez leczenia uszkodzenie mózgu i niepełnosprawność intelektualna, jaśniejsza skóra i włosy; wykrywana <b>badaniem przesiewowym noworodków</b> (krew z pięty), leczona <b>dietą ubogą w fenyloalaninę</b></td></tr>
+        <tr><td><b>Choroba Huntingtona</b><br><span class="pill">AD</span></td><td><b>zwielokrotnienie powtórzeń CAG</b> w genie na chromosomie 4; zmienione białko (huntingtyna) niszczy neurony</td><td>objawy zwykle ok. 30–50 r.ż.: <b>pląsawica</b> (mimowolne ruchy), zaburzenia psychiczne, otępienie; nieuleczalna</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><b>AR</b> (autosomalna recesywna): chory ma <b>dwa</b> zmutowane allele (aa); rodzice zwykle są zdrowymi nosicielami (Aa) i wtedy dziecko choruje z prawdopodobieństwem 25%.<br><b>AD</b> (autosomalna dominująca): wystarczy <b>jeden</b> zmutowany allel; dziecko chorego (Aa) i zdrowego (aa) rodzica choruje z prawdopodobieństwem 50%.</div>
+  </section>
+
+  <!-- FISZKI -->
+  <section id="flash" class="card" hidden>
+    <div class="qtop"><span id="f-count"></span><span>Kliknij kartę albo spacja, żeby odwrócić</span></div>
+    <div class="prog"><i id="f-bar"></i></div>
+    <button class="flash" id="f-card"></button>
+    <div class="row">
+      <button class="btn" id="f-again">Jeszcze raz (1)</button>
+      <button class="btn primary" id="f-know">Umiem (2)</button>
+      <button class="btn" id="f-reset">Od nowa</button>
+    </div>
+    <p class="hint">„Umiem” usuwa kartę z talii, „Jeszcze raz” przesuwa ją na koniec.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card" hidden>
+    <div id="q-start">
+      <p class="q" style="margin-bottom:8px">Quiz: mutacje genowe i choroby genetyczne</p>
+      <p class="sub" style="margin-top:0">Pytania i odpowiedzi w losowej kolejności. Błędne wracają na koniec rundy, aż odpowiesz dobrze. Wynik liczy odpowiedzi trafione za pierwszym razem. Klawisze 1–4 wybierają odpowiedź, Enter przechodzi dalej.</p>
+      <div class="row">
+        <button class="btn primary" id="start">Zaczynamy</button>
+        <span class="chk" id="consent-wrap" hidden><label class="chk"><input type="checkbox" id="consent"> zapisuj anonimowo moje postępy</label> <a href="../../prywatnosc/">jak to działa</a></span>
+      </div>
+    </div>
+
+    <div id="q-run" hidden>
+      <div class="qtop"><span id="q-count"></span><span id="q-score"></span></div>
+      <div class="prog"><i id="q-bar"></i></div>
+      <p class="q" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="fb" id="q-fb" hidden></div>
+      <div class="row"><button class="btn primary" id="next" hidden>Dalej</button></div>
+    </div>
+
+    <div id="q-end" hidden>
+      <p class="sub" style="margin:0">Dobrze za pierwszym razem</p>
+      <div class="big" id="end-score"></div>
+      <p id="end-note" style="margin:8px 0 0"></p>
+      <ul class="miss" id="end-miss"></ul>
+      <div class="row">
+        <button class="btn primary" id="again">Jeszcze raz</button>
+        <button class="btn" id="again-miss" hidden>Tylko te, w których był błąd</button>
+        <button class="btn" id="to-sheet">Wróć do ściągi</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Treść na podstawie notatek z lekcji „Mutacje genowe i choroby genetyczne”, uzupełniona własnymi słowami (choroby, mutageny, przykłady). Znalazłeś błąd? Napisz w <a href="https://github.com/VegeSalmon/nauka/issues">zgłoszeniach na GitHubie</a>. <a href="../../prywatnosc/">Prywatność</a>.
+  </footer>
+</div>
+
+<script src="../../track.js"></script>
+<script>
+const T=window.NaukaTrack||{init(){},log(){},enabled(){return false},consent(){return false},setConsent(){}};T.init("bio/mutacje-genowe");
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- zakładki ----------
+const TABS=["sheet","flash","quiz"];
+function tab(which){
+  TABS.forEach(t=>{$("tab-"+t).setAttribute("aria-pressed",t===which);$(t).hidden=t!==which});
+}
+TABS.forEach(t=>$("tab-"+t).onclick=()=>tab(t));
+$("to-sheet").onclick=()=>{tab("sheet");showStart()};
+
+// ---------- symulator kodonów ----------
+const AA={AUG:"Met",CUU:"Leu",CUC:"Leu",GAG:"Glu",GUG:"Val",UGG:"Trp",UGA:"STOP",AAA:"Lys",UAA:"STOP",UUG:"Leu",AGU:"Ser",GGA:"Gly",AAU:"Asn"};
+const MUT=[
+ ["prawidłowa",["AUG","CUU","GAG","UGG","AAA","UAA"],[],"Prawidłowe mRNA i białko: Met–Leu–Glu–Trp–Lys, potem kodon STOP."],
+ ["milcząca",["AUG","CUC","GAG","UGG","AAA","UAA"],[1],"<b>Milcząca</b>: CUU → CUC, ale oba kodony kodują Leu, bo kod genetyczny jest zdegenerowany. Białko się nie zmienia."],
+ ["zmiany sensu",["AUG","CUU","GUG","UGG","AAA","UAA"],[2],"<b>Zmiany sensu</b>: GAG → GUG, więc Glu → Val. W białku zmienia się jeden aminokwas (tak powstaje np. anemia sierpowata)."],
+ ["nonsensowna",["AUG","CUU","GAG","UGA","AAA","UAA"],[3],"<b>Nonsensowna</b>: UGG → UGA, czyli kodon STOP. Translacja kończy się za wcześnie i białko jest skrócone."],
+ ["przesunięcie ramki",["AUG","UUG","AGU","GGA","AAU","AA·"],[1,2,3,4,5],"<b>Przesunięcie ramki odczytu</b>: delecja jednego nukleotydu (C w drugim kodonie). Wszystkie kodony dalej czytają się inaczej, więc białko jest zupełnie inne."]
+];
+function showMut(k){
+  [...$("m-pick").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k));
+  const [,s,ch,t]=MUT[k];let stop=false;
+  $("m-seq").innerHTML=s.map((c,i)=>{const a=AA[c]||"–";let cl="cod";if(stop)cl+=" gone";if(ch.includes(i))cl+=" ch";if(a==="STOP"&&!stop){cl+=" stop";stop=true}return `<div class="${cl}"><b>${c}</b><i>${a}</i></div>`}).join("");
+  $("m-expl").innerHTML=t;
+  if(k)T.log({t:"view",mo:"symulator",it:MUT[k][0]});
+}
+MUT.forEach((m,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=m[0];b.onclick=()=>showMut(i);$("m-pick").appendChild(b)});
+showMut(0);
+
+// ---------- chromosomy ----------
+const CHR=[
+ ["prawidłowy","ABCDEFG","",""],
+ ["delecja","AB×EFG","utrata fragmentu (tu C i D); np. zespół kociego krzyku to delecja fragmentu chromosomu 5",""],
+ ["duplikacja","ABCDCDEFG","podwojenie fragmentu","45"],
+ ["inwersja","ABEDCFG","odwrócenie fragmentu o 180°","234"],
+ ["translokacja","ABCDXYZ","przeniesienie fragmentu na inny, niehomologiczny chromosom (XYZ przyszło z innego chromosomu)","456"]
+];
+$("chr").innerHTML=CHR.map(([n,s,d,y])=>`<div class="chr-row"><b>${n}</b><div class="chr">${[...s].map((c,i)=>`<span class="${c==="×"?"x":y.includes(String(i))?"y":""}">${c}</span>`).join("")}</div>${d?`<small>${d}</small>`:""}</div>`).join("");
+
+// ---------- fiszki ----------
+const CARDS=[
+ ["f-mut","Mutacja — definicja","nagła, trwała zmiana w materiale genetycznym (DNA)"],
+ ["f-rek","3 źródła zmienności rekombinacyjnej","crossing-over, niezależna segregacja chromosomów, losowe łączenie się gamet"],
+ ["f-flu","Zmienność fluktuacyjna","drobne, ciągłe różnice ilościowe (wzrost, masa); niedziedziczna"],
+ ["f-mod","Zmienność modyfikacyjna","zmiana wywołana czynnikiem środowiska (opalenizna); niedziedziczna"],
+ ["f-som","Mutacja somatyczna vs generatywna","somatyczna: komórki ciała, nie dziedziczy się; generatywna: gamety, przechodzi na potomstwo"],
+ ["f-spo","Mutacja spontaniczna","samoistna, głównie błąd replikacji, którego nie naprawiła polimeraza DNA"],
+ ["f-ind","Mutacja indukowana","wywołana przez mutagen: fizyczny, chemiczny lub biologiczny"],
+ ["f-subs","Substytucja","zamiana jednego nukleotydu na inny"],
+ ["f-tranz","Tranzycja","substytucja puryna↔puryna lub pirymidyna↔pirymidyna (A↔G, C↔T)"],
+ ["f-transw","Transwersja","substytucja puryna↔pirymidyna"],
+ ["f-del-ins","Delecja i insercja (genowe)","delecja: utrata nukleotydu; insercja: wstawienie nukleotydu"],
+ ["f-milcz","Mutacja milcząca","kodon się zmienia, ale koduje ten sam aminokwas"],
+ ["f-sens","Mutacja zmiany sensu","zmieniony kodon koduje inny aminokwas"],
+ ["f-nons","Mutacja nonsensowna","kodon zmienia się w STOP, białko jest skrócone"],
+ ["f-ramka","Przesunięcie ramki odczytu","insercja lub delecja nie będąca wielokrotnością 3; zmienia wszystkie kodony dalej"],
+ ["f-strukt","4 mutacje chromosomowe strukturalne","delecja, duplikacja, inwersja, translokacja"],
+ ["f-inw","Inwersja","odwrócenie fragmentu chromosomu o 180°"],
+ ["f-transl","Translokacja","przeniesienie fragmentu na inny, niehomologiczny chromosom"],
+ ["f-aneu","Aneuploidia vs poliploidia","aneuploidia: ± pojedyncze chromosomy; poliploidia: zwielokrotnienie całych zestawów"],
+ ["f-down1","Zespół Downa — przyczyna","trisomia 21 (47,XX,+21 / 47,XY,+21), zwykle nierozejście się chromosomów w mejozie"],
+ ["f-down2","Zespół Downa — co zwiększa ryzyko","wiek matki"],
+ ["f-down3","Zespół Downa — objawy","niepełnosprawność intelektualna, skośne szpary powiekowe, płaska twarz, obniżone napięcie mięśni, wady serca"],
+ ["f-fen1","Fenyloketonuria — dziedziczenie","autosomalne recesywne (chory: aa)"],
+ ["f-fen2","Fenyloketonuria — mechanizm","brak enzymu hydroksylazy fenyloalaniny: fenyloalanina nie zmienia się w tyrozynę i gromadzi się"],
+ ["f-fen3","Fenyloketonuria — wykrywanie i leczenie","badanie przesiewowe noworodków; dieta uboga w fenyloalaninę"],
+ ["f-hun1","Choroba Huntingtona — dziedziczenie","autosomalne dominujące; dziecko chorego rodzica: 50% ryzyka"],
+ ["f-hun2","Choroba Huntingtona — przyczyna","zwielokrotnienie powtórzeń CAG w genie na chromosomie 4"],
+ ["f-hun3","Choroba Huntingtona — objawy","ok. 30–50 r.ż.: pląsawica, zaburzenia psychiczne, otępienie; nieuleczalna"]
+];
+let F={deck:[],back:false,seen:{}};
+function fDraw(){
+  const n=CARDS.length,left=F.deck.length;
+  $("f-count").textContent=`Opanowane ${n-left} / ${n}`;
+  $("f-bar").style.width=(100*(n-left)/n)+"%";
+  const c=$("f-card");c.classList.toggle("back",F.back&&left>0);
+  if(!left){c.innerHTML='<span class="front">Wszystkie fiszki opanowane. Teraz quiz.</span>';return}
+  const k=F.deck[0];
+  if(F.back){c.textContent=k[2]}else{c.innerHTML='<span class="front"></span>';c.firstChild.textContent=k[1]}
+}
+function fReset(){F.deck=shuffle(CARDS.slice());F.back=false;F.seen={};fDraw()}
+function fFlip(){if(F.deck.length){F.back=!F.back;fDraw()}}
+function fMark(ok){
+  if(!F.deck.length)return;const k=F.deck.shift();F.seen[k[0]]=(F.seen[k[0]]||0)+1;
+  T.log({t:"answer",mo:"fiszki",it:k[0],ok:ok,tr:F.seen[k[0]]});
+  if(!ok)F.deck.push(k);F.back=false;fDraw();
+}
+$("f-card").onclick=fFlip;$("f-know").onclick=()=>fMark(true);$("f-again").onclick=()=>fMark(false);$("f-reset").onclick=fReset;
+fReset();
+
+// ---------- quiz ----------
+// Pytania: q, a (dobra), w (złe), e (wyjaśnienie). Wszystkie odpowiedzi podobnej długości.
+const BANK=[
+ {id:"niedz",q:"Która zmienność NIE jest dziedziczna?",a:"modyfikacyjna",w:["rekombinacyjna","mutacyjna","chromosomowa"],e:"Modyfikacyjna i fluktuacyjna to zmienność środowiskowa, nie zmienia DNA."},
+ {id:"rek-nie",q:"Co NIE jest źródłem zmienności rekombinacyjnej?",a:"promieniowanie UV",w:["crossing-over","segregacja chromosomów","łączenie się gamet"],e:"UV to mutagen, czyli źródło zmienności mutacyjnej."},
+ {id:"som",q:"W komórce skóry dorosłego człowieka zaszła mutacja. Jest ona:",a:"somatyczna, nie dziedziczy się",w:["generatywna, dziedziczy się","somatyczna, dziedziczy się","generatywna, nie dziedziczy się"],e:"Skóra to komórki somatyczne. Dziedziczy się tylko to, co zajdzie w gametach."},
+ {id:"gen",q:"Mutacja generatywna zachodzi w:",a:"gametach",w:["komórkach skóry","komórkach wątroby","neuronach"],e:"Dlatego przechodzi na potomstwo."},
+ {id:"spo",q:"Główną przyczyną mutacji spontanicznych są:",a:"błędy replikacji DNA",w:["mutageny chemiczne","wirusy onkogenne","promienie rentgenowskie"],e:"Pozostałe to mutageny, a one wywołują mutacje indukowane."},
+ {id:"chem",q:"Benzo[a]piren z dymu tytoniowego to mutagen:",a:"chemiczny",w:["fizyczny","biologiczny","spontaniczny"],e:""},
+ {id:"fiz",q:"Promieniowanie UV to mutagen:",a:"fizyczny",w:["chemiczny","biologiczny","spontaniczny"],e:""},
+ {id:"tranz",q:"Zamiana A → G w DNA to:",a:"tranzycja",w:["transwersja","delecja","inwersja"],e:"A i G to puryny, więc puryna na purynę."},
+ {id:"transw",q:"Zamiana C → A w DNA to:",a:"transwersja",w:["tranzycja","insercja","duplikacja"],e:"C to pirymidyna, A to puryna."},
+ {id:"subs",q:"Tranzycja i transwersja to rodzaje:",a:"substytucji",w:["delecji","insercji","translokacji"],e:"Obie polegają na zamianie jednego nukleotydu na inny."},
+ {id:"milcz",q:"Kodon się zmienił, ale koduje ten sam aminokwas. To mutacja:",a:"milcząca",w:["nonsensowna","zmiany sensu","przesunięcia ramki"],e:"Kod genetyczny jest zdegenerowany: kilka kodonów koduje ten sam aminokwas."},
+ {id:"nons",q:"Kodon aminokwasu zmienił się w kodon STOP. To mutacja:",a:"nonsensowna",w:["milcząca","zmiany sensu","przesunięcia ramki"],e:"Białko jest skrócone."},
+ {id:"sens",q:"Zmieniony kodon koduje inny aminokwas. To mutacja:",a:"zmiany sensu",w:["milcząca","nonsensowna","przesunięcia ramki"],e:"W białku zmienia się jeden aminokwas."},
+ {id:"ramka",q:"Która zmiana przesunie ramkę odczytu?",a:"insercja 1 nukleotydu",w:["substytucja 1 nukleotydu","delecja 3 nukleotydów","insercja 3 nukleotydów"],e:"Ramkę przesuwa tylko zmiana o liczbę nukleotydów niepodzielną przez 3."},
+ {id:"inw",q:"Odwrócenie fragmentu chromosomu o 180° to:",a:"inwersja",w:["translokacja","duplikacja","delecja"],e:""},
+ {id:"transl",q:"Przeniesienie fragmentu na niehomologiczny chromosom to:",a:"translokacja",w:["inwersja","insercja","duplikacja"],e:""},
+ {id:"poli",q:"Poliploidia to zwielokrotnienie:",a:"całego zestawu (n)",w:["jednego chromosomu","fragmentu chromosomu","jednej pary zasad"],e:"Np. 3n, 4n; częsta u roślin uprawnych."},
+ {id:"down-typ",q:"Zespół Downa to przykład:",a:"trisomii",w:["mutacji genowej","poliploidii","monosomii"],e:"To mutacja chromosomowa liczbowa (aneuploidia)."},
+ {id:"down-kar",q:"Kariotyp chłopca z zespołem Downa to:",a:"47,XY,+21",w:["45,X","47,XXY","46,XY,+21"],e:"46 chromosomów + jeden dodatkowy chromosom 21 = 47."},
+ {id:"down-ryz",q:"Ryzyko urodzenia dziecka z zespołem Downa rośnie wraz z:",a:"wiekiem matki",w:["dietą matki","grupą krwi matki","wzrostem ojca"],e:""},
+ {id:"fen-dz",q:"Fenyloketonuria dziedziczy się:",a:"autosomalnie recesywnie",w:["autosomalnie dominująco","recesywnie z chromosomem X","dominująco z chromosomem X"],e:"Chory to aa; rodzice zwykle są zdrowymi nosicielami."},
+ {id:"fen-mech",q:"W fenyloketonurii fenyloalanina nie jest przekształcana w:",a:"tyrozynę",w:["tryptofan","glukozę","glicynę"],e:""},
+ {id:"fen-lecz",q:"Fenyloketonurię leczy się głównie:",a:"dietą ubogą w fenyloalaninę",w:["dietą bogatą w fenyloalaninę","regularnym przetaczaniem krwi","długą kuracją antybiotykową"],e:"Wykryta wcześnie (badanie przesiewowe noworodków) i leczona dietą nie uszkadza mózgu."},
+ {id:"hun-dz",q:"Choroba Huntingtona dziedziczy się:",a:"autosomalnie dominująco",w:["autosomalnie recesywnie","recesywnie z chromosomem X","dominująco z chromosomem X"],e:"Wystarczy jeden zmutowany allel."},
+ {id:"hun-przy",q:"Przyczyną choroby Huntingtona jest:",a:"zwielokrotnienie trójek CAG",w:["trisomia chromosomu 4","delecja chromosomu 4","nadmiar chromosomu X"],e:"Gen leży na chromosomie 4, ale sam chromosom jest cały: to mutacja genowa."},
+ {id:"hun-ryz",q:"Ojciec ma chorobę Huntingtona (Aa), matka jest zdrowa (aa). Ryzyko choroby u dziecka:",a:"50%",w:["0%","25%","100%"],e:"Połowa gamet ojca niesie allel A."},
+ {id:"hun-wiek",q:"Objawy choroby Huntingtona pojawiają się zwykle:",a:"ok. 30–50 r.ż.",w:["tuż po urodzeniu","w dzieciństwie","po 80 r.ż."],e:""}
+];
+
+let S={round:0,queue:[],total:0,done:0,first:new Set(),missed:new Set(),tries:{},cur:null,opts:[],answered:false,shown:0};
+function showStart(){$("q-start").hidden=false;$("q-run").hidden=true;$("q-end").hidden=true}
+function start(only){
+  const items=only?BANK.filter(b=>only.has(b.id)):BANK;
+  S.round++;S.queue=shuffle(items.slice());S.total=items.length;S.done=0;S.first=new Set();S.missed=new Set();S.tries={};
+  T.log({t:"round_start",r:S.round,mo:only?"bledy":"wszystko"});
+  $("q-start").hidden=true;$("q-end").hidden=true;$("q-run").hidden=false;
+  next();
+}
+$("start").onclick=()=>start();
+$("again").onclick=()=>start();
+$("again-miss").onclick=()=>start(new Set(S.missed));
+
+function next(){
+  if(!S.queue.length) return end();
+  S.cur=S.queue.shift();S.answered=false;S.shown=performance.now();
+  S.tries[S.cur.id]=(S.tries[S.cur.id]||0)+1;
+  S.opts=shuffle([S.cur.a,...S.cur.w]);
+  $("q-text").textContent=S.cur.q;
+  $("q-opts").innerHTML="";
+  S.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<kbd>${i+1}</kbd><span></span>`;b.lastChild.textContent=o;b.onclick=()=>pick(i);$("q-opts").appendChild(b)});
+  $("q-fb").hidden=true;$("next").hidden=true;
+  $("q-count").textContent=`Opanowane ${S.done} / ${S.total}`+(S.tries[S.cur.id]>1?" · powtórka":"");
+  $("q-score").textContent=`za 1. razem: ${S.first.size}`;
+  $("q-bar").style.width=(100*S.done/S.total)+"%";
+}
+function pick(i){
+  if(S.answered) return;S.answered=true;
+  const choice=S.opts[i],ok=choice===S.cur.a,tr=S.tries[S.cur.id];
+  [...$("q-opts").children].forEach((b,j)=>{b.disabled=true;if(S.opts[j]===S.cur.a)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+  if(ok){S.done++;if(tr===1)S.first.add(S.cur.id)}else{S.missed.add(S.cur.id);S.queue.push(S.cur)}
+  T.log({t:"answer",r:S.round,it:S.cur.id,re:choice,ok:ok,tr:tr,rt:Math.round(performance.now()-S.shown)});
+  $("q-fb").innerHTML=(ok?'<b class="ok">Dobrze.</b> ':'<b class="bad">Źle.</b> Dobra odpowiedź: <b></b>. ')+'<span></span>';
+  if(!ok)$("q-fb").querySelector("b:nth-of-type(2)").textContent=S.cur.a;
+  $("q-fb").lastChild.textContent=(S.cur.e||"")+(ok?"":" To pytanie wróci później.");
+  $("q-fb").hidden=false;$("next").hidden=false;$("next").focus();
+  $("q-bar").style.width=(100*S.done/S.total)+"%";
+  $("q-score").textContent=`za 1. razem: ${S.first.size}`;
+}
+$("next").onclick=next;
+function end(){
+  $("q-run").hidden=true;$("q-end").hidden=false;
+  const pct=Math.round(100*S.first.size/S.total);
+  $("end-score").textContent=`${S.first.size}/${S.total}`;
+  T.log({t:"round_end",r:S.round,ok:S.first.size,tr:S.total});
+  $("end-note").textContent=pct>=85?"Prawie bez błędów. Na kartkówkę wystarczy rzut oka na ściągę.":pct>=65?"Nieźle. Przejrzyj pytania poniżej i powtórz same błędy.":"Warto jeszcze raz przeczytać ściągę, przejść fiszki i powtórzyć quiz.";
+  const ul=$("end-miss");ul.innerHTML="";
+  BANK.filter(b=>S.missed.has(b.id)).forEach(b=>{const li=document.createElement("li");li.textContent=`${b.q} → ${b.a}`;ul.appendChild(li)});
+  $("again-miss").hidden=!S.missed.size;
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT") return;
+  if(!$("flash").hidden){
+    if(e.key===" "){e.preventDefault();fFlip()}else if(e.key==="1")fMark(false);else if(e.key==="2")fMark(true);
+    return;
+  }
+  if($("q-run").hidden) return;
+  if(!S.answered&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(i<S.opts.length)pick(i)}
+  else if(S.answered&&e.key==="Enter"&&document.activeElement!==$("next")){e.preventDefault();next()}
+});
+
+if(T.enabled()){$("consent-wrap").hidden=false;$("consent").checked=T.consent();$("consent").onchange=e=>T.setConsent(e.target.checked)}
+</script>
+<script data-goatcounter="https://vegesalmon-nauka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
