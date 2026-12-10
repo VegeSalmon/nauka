@@ -48,8 +48,13 @@ li{margin-bottom:4px}
   <h2>Domyślnie</h2>
   <p>Identyfikator jest losowany przy każdym otwarciu strony i znika po jej zamknięciu. Nic nie jest zapisywane na twoim urządzeniu, więc wyników z różnych wizyt nie da się ze sobą połączyć.</p>
 
-  <h2>Po zaznaczeniu „zapisuj anonimowo moje postępy”</h2>
-  <p>Losowy identyfikator zostaje zapisany w pamięci przeglądarki (localStorage), więc wyniki z różnych dni łączą się w jedną anonimową historię. Tylko w ten sposób da się sprawdzić, jak szybko się zapomina. Odznaczenie usuwa identyfikator z przeglądarki.</p>
+  <h2>Po zgodzie</h2>
+  <p>Po pierwszej skończonej rundzie quizu strona raz pyta, czy zapisać twoje wyniki na następną sesję. Odpowiedź obowiązuje we wszystkich materiałach. Jeśli klikniesz „Tak”, losowy identyfikator zostanie zapisany w pamięci przeglądarki (localStorage), więc wyniki z różnych dni połączą się w jedną anonimową historię. Tylko w ten sposób da się sprawdzić, jak szybko się zapomina. Jeśli klikniesz „Nie”, przeglądarka zapamięta tylko to, żeby nie pytać drugi raz.</p>
+  <p>Zgodę może wyrazić osoba, która ma co najmniej 16 lat, albo młodsza, jeśli ma zgodę rodzica lub opiekuna.</p>
+  <p>Zdanie możesz zmienić w każdej chwili tutaj albo checkboxem „zapisuj anonimowo moje postępy” w materiale. Cofnięcie zgody usuwa identyfikator z przeglądarki.</p>
+  <p id="stan" style="font-weight:700">Ta przeglądarka: sprawdzam…</p>
+  <p><button type="button" id="tak" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid var(--accent);background:transparent;color:var(--ink);cursor:pointer">Zapisuj moje wyniki</button>
+     <button type="button" id="nie" style="font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid var(--accent);background:transparent;color:var(--ink);cursor:pointer">Nie zapisuj (usuń identyfikator)</button></p>
 
   <h2>Czego nie zbieram</h2>
   <ul>
@@ -63,6 +68,16 @@ li{margin-bottom:4px}
 
   <p class="note">Pytania albo prośby: <a href="https://github.com/VegeSalmon/nauka/issues">zgłoszenia na GitHubie</a>.</p>
 </div>
+<script>
+(function(){
+  function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function p(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+  function show(){var c=g("nauka-consent");document.getElementById("stan").textContent="Ta przeglądarka: "+(c==="1"?"wyniki są zapisywane.":c==="0"?"wyniki nie są zapisywane.":"jeszcze nie wybrano, nic nie jest zapisywane.")}
+  document.getElementById("tak").onclick=function(){p("nauka-consent","1");if(!g("nauka-uid")){var a=new Uint8Array(12);crypto.getRandomValues(a);p("nauka-uid",Array.prototype.map.call(a,function(x){return("0"+x.toString(16)).slice(-2)}).join(""))}show()};
+  document.getElementById("nie").onclick=function(){p("nauka-consent","0");p("nauka-uid",null);show()};
+  show();
+})();
+</script>
 <script data-goatcounter="https://vegesalmon-nauka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
