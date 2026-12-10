@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mutacje genowe i choroby genetyczne · Nauka</title>
-<meta name="description" content="Darmowa ściąga, fiszki i quiz: mutacje genowe i ich skutki, mutacje chromosomowe, zespół Downa, fenyloketonuria, choroba Huntingtona. Biologia, liceum i technikum.">
+<meta name="description" content="Darmowa ściąga, fiszki i quiz: mutacje genowe i ich skutki, mutacje chromosomowe, zespół Downa, fenyloketonuria, albinizm, choroba Huntingtona. Biologia, liceum i technikum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:ital,wght@1,600&display=swap">
@@ -111,7 +111,7 @@ footer a{color:var(--accent)}
   <a class="back" href="../../">← Nauka</a>
   <header>
     <h1>Mutacje genowe i <span>choroby genetyczne</span></h1>
-    <p class="sub">Biologia · ściąga, fiszki i quiz na kartkówkę: mutacje genowe i ich skutki, mutacje chromosomowe, zespół Downa, fenyloketonuria, choroba Huntingtona.</p>
+    <p class="sub">Biologia · ściąga, fiszki i quiz na kartkówkę: mutacje genowe i ich skutki, mutacje chromosomowe, zespół Downa, fenyloketonuria, albinizm, choroba Huntingtona.</p>
   </header>
 
   <div class="seg" role="group" aria-label="Tryb">
@@ -178,15 +178,17 @@ footer a{color:var(--accent)}
     </table>
 
     <h2>Choroby genetyczne</h2>
-    <p>Każda z trzech chorób jest z innej grupy: <b>Down</b> to mutacja chromosomowa liczbowa, <b>fenyloketonuria</b> genowa recesywna, <b>Huntington</b> genowa dominująca.</p>
+    <p>Podział na grupy: <b>Down</b> to mutacja chromosomowa liczbowa, <b>fenyloketonuria</b> i <b>albinizm</b> to choroby genowe recesywne, <b>Huntington</b> genowa dominująca.</p>
     <table>
       <thead><tr><th>Choroba</th><th>Przyczyna</th><th>Objawy i leczenie</th></tr></thead>
       <tbody>
         <tr><td><b>Zespół Downa</b><br><span class="pill">chromosomowa</span></td><td><b>trisomia 21</b>, kariotyp 47,XX,+21 lub 47,XY,+21; zwykle przez nierozejście się chromosomów 21 w mejozie (najczęściej u matki); ryzyko rośnie z <b>wiekiem matki</b></td><td>niepełnosprawność intelektualna różnego stopnia, skośne szpary powiekowe, płaski profil twarzy, obniżone napięcie mięśni, częste wady serca; wykrywany prenatalnie (USG, amniopunkcja) i badaniem kariotypu</td></tr>
         <tr><td><b>Fenyloketonuria</b><br><span class="pill">AR</span></td><td>mutacja genu enzymu <b>hydroksylazy fenyloalaniny</b>; fenyloalanina nie jest przekształcana w <b>tyrozynę</b> i gromadzi się w organizmie</td><td>bez leczenia uszkodzenie mózgu i niepełnosprawność intelektualna, jaśniejsza skóra i włosy; wykrywana <b>badaniem przesiewowym noworodków</b> (krew z pięty), leczona <b>dietą ubogą w fenyloalaninę</b></td></tr>
+        <tr><td><b>Albinizm</b><br><span class="pill">AR</span></td><td>mutacja genu enzymu <b>tyrozynazy</b>; tyrozyna nie jest przekształcana w <b>melaninę</b> (barwnik skóry, włosów i oczu)</td><td>bardzo jasna skóra, białe lub jasne włosy, jasne tęczówki, wrażliwość oczu na światło i słabszy wzrok, łatwe oparzenia słoneczne i większe ryzyko raka skóry; nieuleczalny, chroni się skórę i oczy przed słońcem</td></tr>
         <tr><td><b>Choroba Huntingtona</b><br><span class="pill">AD</span></td><td><b>zwielokrotnienie powtórzeń CAG</b> w genie na chromosomie 4; zmienione białko (huntingtyna) niszczy neurony</td><td>objawy zwykle ok. 30–50 r.ż.: <b>pląsawica</b> (mimowolne ruchy), zaburzenia psychiczne, otępienie; nieuleczalna</td></tr>
       </tbody>
     </table>
+    <div class="tip">Fenyloketonuria i albinizm dotyczą tego samego szlaku: <b>fenyloalanina → tyrozyna → melanina</b>. W fenyloketonurii zablokowany jest pierwszy krok, w albinizmie drugi. Dlatego osoby z nieleczoną fenyloketonurią też mają jaśniejszą skórę i włosy.</div>
     <div class="tip"><b>AR</b> (autosomalna recesywna): chory ma <b>dwa</b> zmutowane allele (aa); rodzice zwykle są zdrowymi nosicielami (Aa) i wtedy dziecko choruje z prawdopodobieństwem 25%.<br><b>AD</b> (autosomalna dominująca): wystarczy <b>jeden</b> zmutowany allel; dziecko chorego (Aa) i zdrowego (aa) rodzica choruje z prawdopodobieństwem 50%.</div>
   </section>
 
@@ -311,6 +313,9 @@ const CARDS=[
  ["f-fen1","Fenyloketonuria — dziedziczenie","autosomalne recesywne (chory: aa)"],
  ["f-fen2","Fenyloketonuria — mechanizm","brak enzymu hydroksylazy fenyloalaniny: fenyloalanina nie zmienia się w tyrozynę i gromadzi się"],
  ["f-fen3","Fenyloketonuria — wykrywanie i leczenie","badanie przesiewowe noworodków; dieta uboga w fenyloalaninę"],
+ ["f-alb1","Albinizm — dziedziczenie","autosomalne recesywne (chory: aa)"],
+ ["f-alb2","Albinizm — przyczyna","brak enzymu tyrozynazy: tyrozyna nie zmienia się w melaninę"],
+ ["f-alb3","Albinizm — objawy","bardzo jasna skóra i włosy, jasne oczy, wrażliwość na światło, ryzyko oparzeń i raka skóry"],
  ["f-hun1","Choroba Huntingtona — dziedziczenie","autosomalne dominujące; dziecko chorego rodzica: 50% ryzyka"],
  ["f-hun2","Choroba Huntingtona — przyczyna","zwielokrotnienie powtórzeń CAG w genie na chromosomie 4"],
  ["f-hun3","Choroba Huntingtona — objawy","ok. 30–50 r.ż.: pląsawica, zaburzenia psychiczne, otępienie; nieuleczalna"]
@@ -361,6 +366,10 @@ const BANK=[
  {id:"fen-dz",q:"Fenyloketonuria dziedziczy się:",a:"autosomalnie recesywnie",w:["autosomalnie dominująco","recesywnie z chromosomem X","dominująco z chromosomem X"],e:"Chory to aa; rodzice zwykle są zdrowymi nosicielami."},
  {id:"fen-mech",q:"W fenyloketonurii fenyloalanina nie jest przekształcana w:",a:"tyrozynę",w:["tryptofan","glukozę","glicynę"],e:""},
  {id:"fen-lecz",q:"Fenyloketonurię leczy się głównie:",a:"dietą ubogą w fenyloalaninę",w:["dietą bogatą w fenyloalaninę","regularnym przetaczaniem krwi","długą kuracją antybiotykową"],e:"Wykryta wcześnie (badanie przesiewowe noworodków) i leczona dietą nie uszkadza mózgu."},
+ {id:"alb-dz",q:"Albinizm dziedziczy się:",a:"autosomalnie recesywnie",w:["autosomalnie dominująco","recesywnie z chromosomem X","dominująco z chromosomem X"],e:"Chory to aa, tak jak w fenyloketonurii."},
+ {id:"alb-enz",q:"W albinizmie nie działa enzym, który przekształca tyrozynę w:",a:"melaninę",w:["fenyloalaninę","hemoglobinę","keratynę"],e:"Tym enzymem jest tyrozynaza."},
+ {id:"alb-obj",q:"Typowym objawem albinizmu jest:",a:"wrażliwość oczu na światło",w:["mimowolne ruchy kończyn","dodatkowy chromosom 21","nagromadzenie fenyloalaniny"],e:"Brak melaniny w tęczówce i siatkówce osłabia wzrok. Pozostałe to objawy Huntingtona, Downa i fenyloketonurii."},
+ {id:"alb-nos",q:"Oboje rodzice są zdrowymi nosicielami albinizmu (Aa). Ryzyko albinizmu u dziecka:",a:"25%",w:["0%","50%","100%"],e:"Aa × Aa daje AA, Aa, Aa, aa: chore jest tylko aa, czyli 1 na 4."},
  {id:"hun-dz",q:"Choroba Huntingtona dziedziczy się:",a:"autosomalnie dominująco",w:["autosomalnie recesywnie","recesywnie z chromosomem X","dominująco z chromosomem X"],e:"Wystarczy jeden zmutowany allel."},
  {id:"hun-przy",q:"Przyczyną choroby Huntingtona jest:",a:"zwielokrotnienie trójek CAG",w:["trisomia chromosomu 4","delecja chromosomu 4","nadmiar chromosomu X"],e:"Gen leży na chromosomie 4, ale sam chromosom jest cały: to mutacja genowa."},
  {id:"hun-ryz",q:"Ojciec ma chorobę Huntingtona (Aa), matka jest zdrowa (aa). Ryzyko choroby u dziecka:",a:"50%",w:["0%","25%","100%"],e:"Połowa gamet ojca niesie allel A."},

@@ -10,7 +10,7 @@ Darmowe quizy i materiały do nauki, robione przy okazji własnej nauki do szko�
 |---|---|---|
 | Geografia | Rzeki Polski (48 rzek): nauka, klikanie, wpisywanie; sekcje regionalne + wszystkie naraz | [`geografia/rzeki/`](geografia/rzeki/) |
 | Biologia | Zmienność i mutacje: ściąga + quiz (26 pytań, błędne wracają) | [`biologia/mutacje/`](biologia/mutacje/) |
-| Biologia | Mutacje genowe i choroby genetyczne: ściąga z symulatorem skutków mutacji na kodonach, 28 fiszek, quiz (27 pytań); zespół Downa, fenyloketonuria, choroba Huntingtona | [`biologia/mutacje-genowe/`](biologia/mutacje-genowe/) |
+| Biologia | Mutacje genowe i choroby genetyczne: ściąga z symulatorem skutków mutacji na kodonach, 31 fiszek, quiz (31 pytań); zespół Downa, fenyloketonuria, albinizm, choroba Huntingtona | [`biologia/mutacje-genowe/`](biologia/mutacje-genowe/) |
 | Chemia | Fluorowcopochodne, alkohole, fenole: 6 lekcji, 346 fiszek z powtórkami rozłożonymi w czasie (183 ważne, reszta oznaczona jako mniej ważna), test próbny, atlas 64 związków | [`chemia/pochodne-weglowodorow/`](chemia/pochodne-weglowodorow/) |
 | Chemia | Aldehydy i ketony: 5 lekcji, 194 fiszki z powtórkami rozłożonymi w czasie (150 ważnych), dział „Najważniejsze” (22 pytania), pod podręcznik „To jest chemia 2” (doświadczenia 22–27), karty „co powstanie po utlenieniu alkoholu”, test próbny, sprawdzian na kartce w 4 grupach (A–D) z kluczem i punktacją, atlas 28 związków | [`chemia/aldehydy-ketony/`](chemia/aldehydy-ketony/) |
 | Geografia | Rzeźba, klimat, wody i Bałtyk (środowisko przyrodnicze Polski): fiszki (87), quiz (48 pytań), układanie po kolei, ściąga ze schematem rzeki; filtr „Na pewno na sprawdzianie” z listą tematów od nauczyciela | [`geografia/srodowisko-polski/`](geografia/srodowisko-polski/) |
